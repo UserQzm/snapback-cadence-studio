@@ -1,0 +1,9 @@
+{
+  "name": "SnapBack & Cadence Studio",
+  "short_name": "练琴英文工坊",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#CADAF0",
+  "theme_color": "#0066D6",
+  "lang": "zh-CN"
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="glass-light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#CADAF0" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230066D6%27/%3E%3Cpath d=%27M20 42V20l22-4v24%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2716%27 cy=%2742%27 r=%275%27 fill=%27white%27/%3E%3Ccircle cx=%2738%27 cy=%2738%27 r=%275%27 fill=%27white%27/%3E%3C/svg%3E" />
+  <title>SnapBack & Cadence Studio · 练琴与英文工坊</title>
+  <style>
+    :root {
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --bg: #CADAF0;
+      --wallpaper:
+        radial-gradient(ellipse 72% 58% at 12% 8%, rgba(122, 184, 255, 0.80) 0%, transparent 62%),
+        radial-gradient(ellipse 68% 55% at 88% 12%, rgba(255, 206, 162, 0.72) 0%, transparent 60%),
+        radial-gradient(ellipse 64% 62% at 78% 86%, rgba(136, 224, 200, 0.68) 0%, transparent 62%),
+        radial-gradient(ellipse 68% 58% at 18% 88%, rgba(188, 174, 252, 0.68) 0%, transparent 64%),
+        linear-gradient(145deg, #D5E5F8 0%, #E6E3F5 46%, #F2E4D9 100%);
+      --ink: #0D121C;
+      --ink-2: rgba(13, 18, 28, 0.70);
+      --ink-3: rgba(13, 18, 28, 0.48);
+      --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.50) 0%, rgba(255,255,255,0.24) 55%, rgba(255,255,255,0.36) 100%);
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-shadow:
+        inset 0 1.5px 1px rgba(255,255,255,0.94),
+        inset 0 -1px 1.5px rgba(255,255,255,0.30),
+        0 24px 56px -18px rgba(18, 38, 76, 0.22),
+        0 3px 12px -2px rgba(18, 38, 76, 0.08);
+      --blue: #0066D6;
+      --pill-bg: rgba(255,255,255,0.40);
+      --spring: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+    [data-theme="glass-dark"] {
+      --bg: #070B14;
+      --wallpaper:
+        radial-gradient(ellipse 68% 54% at 14% 10%, rgba(28, 96, 210, 0.48) 0%, transparent 62%),
+        radial-gradient(ellipse 62% 52% at 86% 14%, rgba(188, 120, 44, 0.34) 0%, transparent 60%),
+        radial-gradient(ellipse 64% 60% at 76% 86%, rgba(24, 138, 118, 0.32) 0%, transparent 62%),
+        linear-gradient(155deg, #070C17 0%, #0C1222 50%, #0A0E18 100%);
+      --ink: rgba(246, 249, 255, 0.96);
+      --ink-2: rgba(232, 240, 252, 0.72);
+      --ink-3: rgba(232, 240, 252, 0.46);
+      --glass-bg: linear-gradient(152deg, rgba(42, 50, 70, 0.46) 0%, rgba(18, 23, 34, 0.36) 55%, rgba(28, 35, 50, 0.42) 100%);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-shadow: inset 0 1px 0.5px rgba(255,255,255,0.24), 0 24px 56px -16px rgba(0,0,0,0.68);
+      --blue: #3898FF;
+      --pill-bg: rgba(255,255,255,0.10);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; min-height: 100%; font-family: var(--font-ui);
+      background: var(--bg); color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .bg-layer { position: fixed; inset: 0; background: var(--wallpaper); z-index: 0; pointer-events: none; }
+    .wrap {
+      position: relative; z-index: 1; max-width: 980px; margin: 0 auto;
+      min-height: 100vh; padding: 36px 22px 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 34px; gap: 14px;
+    }
+    .kicker { font-size: 12px; font-weight: 660; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+    h1 { margin: 6px 0 0; font-size: clamp(28px, 4vw, 40px); font-weight: 720; letter-spacing: -0.03em; line-height: 1.15; }
+    .theme-btn {
+      height: 40px; padding: 0 16px; border-radius: 9999px;
+      border: 1px solid var(--glass-border); background: var(--pill-bg);
+      backdrop-filter: blur(28px) saturate(200%); -webkit-backdrop-filter: blur(28px) saturate(200%);
+      color: var(--ink); font-family: inherit; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: transform 0.2s var(--spring);
+    }
+    .theme-btn:hover { transform: scale(1.04); }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .card {
+      position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      padding: 28px 30px; border-radius: 30px; text-decoration: none; color: inherit;
+      background: var(--glass-bg);
+      backdrop-filter: blur(36px) saturate(210%) brightness(1.04);
+      -webkit-backdrop-filter: blur(36px) saturate(210%) brightness(1.04);
+      border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+      transition: transform 0.32s var(--spring), box-shadow 0.32s var(--spring);
+    }
+    .card:hover { transform: translateY(-4px) scale(1.008); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; width: fit-content;
+      height: 28px; padding: 0 12px; border-radius: 9999px;
+      background: var(--pill-bg); border: 0.5px solid var(--glass-border);
+      font-size: 12px; font-weight: 640; color: var(--ink-2);
+    }
+    .card h2 { margin: 12px 0 8px; font-size: 24px; font-weight: 700; letter-spacing: -0.025em; }
+    .card p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .tag {
+      font-size: 11.5px; font-weight: 580; padding: 4px 10px; border-radius: 9999px;
+      background: var(--pill-bg); color: var(--ink-2);
+    }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 42px; padding: 0 20px; border-radius: 9999px; width: fit-content;
+      background: linear-gradient(180deg, #1682F6 0%, #0066D6 100%);
+      color: #FFF; font-size: 13.5px; font-weight: 620;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 20px -6px rgba(0,102,214,0.52);
+    }
+    .foot { margin-top: 28px; font-size: 12.5px; color: var(--ink-3); text-align: center; }
+    @media (max-width: 760px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { padding: 22px; border-radius: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <main class="wrap">
+    <div class="top">
+      <div>
+        <div class="kicker">iOS 26 Liquid Glass · Personal Studio</div>
+        <h1>练琴专注 &amp; 实战英文双工坊</h1>
+      </div>
+      <button class="theme-btn" id="btnToggle" type="button">切换深浅透玻</button>
+    </div>
+
+    <section class="cards">
+      <a class="card" href="./piano.html">
+        <div>
+          <span class="badge">回神 SnapBack</span>
+          <h2>演奏家级练琴与专注系统</h2>
+          <p>专注计时、5 秒回神门禁、防息屏常亮、精密节拍器与双计数器、25 条核心心得、4 条上台防崩链条、本地真实音频暗房盲听幕布与 12 周热力复盘。</p>
+          <div class="tags">
+            <span class="tag">透玻 / 暗玻 / 扁平</span>
+            <span class="tag">本地真实音频导入</span>
+            <span class="tag">评委 90s / 盲听幕布</span>
+            <span class="tag">12 首曲目模板</span>
+          </div>
+        </div>
+        <span class="cta">进入练琴与专注系统 →</span>
+      </a>
+
+      <a class="card" href="./cadence.html">
+        <div>
+          <span class="badge">Cadence Studio</span>
+          <h2>听说读写全维度实战英文工坊</h2>
+          <p>覆盖国际音乐赛事、雅思 IELTS 与六级 CET-6：38 篇精听、40 组连读盲测、24 个口语实战与即兴题卡、60 组升格、18 篇精读写作与 150 条 FSRS 语块。</p>
+          <div class="tags">
+            <span class="tag">免费 Gemini Helium API</span>
+            <span class="tag">3.8 神经真人声</span>
+            <span class="tag">Mission Chips</span>
+            <span class="tag">3D 翻转 FSRS</span>
+          </div>
+        </div>
+        <span class="cta">进入实战英文工坊 →</span>
+      </a>
+    </section>
+
+    <div class="foot">全部学习数据与 API Key 均仅保存在你的本地浏览器 · 离线可用 · 支持 Safari「添加到主屏幕」</div>
+  </main>
+  <script>
+    const btn = document.getElementById('btnToggle');
+    const saved = localStorage.getItem('portal_theme') || 'glass-light';
+    document.documentElement.setAttribute('data-theme', saved);
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'glass-dark' ? 'glass-light' : 'glass-dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('portal_theme', next);
+    });
+  </script>
+</body>
+</html>

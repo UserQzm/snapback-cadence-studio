@@ -1,0 +1,672 @@
+  <!-- Living Painterly Apple Silk Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="silk-wave sw-1"></div>
+    <div class="silk-wave sw-2"></div>
+    <div class="silk-wave sw-3"></div>
+    <div class="silk-grain"></div>
+  </div>
+
+  <!-- Inline SF-Symbols-Style SVG Sprite -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 12v0M8 8v8M12 4v16M16 7v10M20 11v2" stroke-width="2.2"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v4.5l3 2"/></symbol>
+      <symbol id="i-listen" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13" width="4" height="7" rx="1.5"/><rect x="16.5" y="13" width="4" height="7" rx="1.5"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H19"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20.5 11.5l-6.3 2.3L12 20l-2.2-6.2L3.5 11.5l6.3-2.3L12 3z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7V5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 24 24"><path d="M16 5l-9 7 9 7V5z" fill="currentColor" stroke="none"/><path d="M5 5v14" stroke-width="2.2"/></symbol>
+      <symbol id="i-next" viewBox="0 0 24 24"><path d="M8 5l9 7-9 7V5z" fill="currentColor" stroke="none"/><path d="M19 5v14" stroke-width="2.2"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke-width="2.2"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></symbol>
+      <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 4h12v16l-6-4-6 4V4z"/></symbol>
+      <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Floating Top Liquid Glass Chrome -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <span class="brand-mark"><svg class="ico ico-sm"><use href="#i-wave"/></svg></span>
+        <span class="brand-name">Cadence</span>
+        <select id="globalTrackSel" class="track-sel" aria-label="切换目标赛道">
+          <option value="competition">出国参赛</option>
+          <option value="ielts">雅思冲刺</option>
+          <option value="cet6">六级提分</option>
+        </select>
+      </div>
+
+      <nav class="nav-dock" id="mainNav" aria-label="主导航">
+        <div class="nav-thumb" id="navThumb"></div>
+        <button class="nav-btn active" data-tab="today" type="button"><svg class="ico ico-sm"><use href="#i-home"/></svg><span>今日</span></button>
+        <button class="nav-btn" data-tab="listening" type="button"><svg class="ico ico-sm"><use href="#i-listen"/></svg><span>精听</span></button>
+        <button class="nav-btn" data-tab="speaking" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>口语</span></button>
+        <button class="nav-btn" data-tab="rw" type="button"><svg class="ico ico-sm"><use href="#i-book"/></svg><span>读写</span></button>
+        <button class="nav-btn" data-tab="deck" type="button"><svg class="ico ico-sm"><use href="#i-layers"/></svg><span>语块</span><span class="nav-count" id="badgeDue">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill helium" id="btnOpenTutor" type="button" title="打开 Gemini Helium AI 英语助教">
+          <svg class="ico ico-sm"><use href="#i-spark"/></svg><span class="hide-sm" id="aiEnginePill">Helium 助教</span>
+        </button>
+        <button class="icon-pill" id="btnTheme" type="button" title="切换视觉质感：透玻浅 / 透玻暗 / 极简扁平">
+          <svg class="ico ico-sm" id="themeIco"><use href="#i-layers"/></svg><span class="hide-sm" id="themeLabel">透玻</span>
+        </button>
+        <button class="icon-pill" id="btnSettings" type="button" title="语音引擎、Helium API 与数据">
+          <svg class="ico ico-sm"><use href="#i-settings"/></svg>
+          <span id="backupNudgeDot" class="nudge-dot hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: TODAY'S GUIDED FLOW                                       -->
+    <!-- ================================================================ -->
+    <section id="tab-today" class="view-panel active">
+      <div class="glass-surface today-hero">
+        <div>
+          <div class="kicker" id="todayTrackKicker">国际赛事与海外沟通 · 四维闭环</div>
+          <h1 class="today-title">把每一句输入，都炼成脱口而出的表达</h1>
+          <p class="today-desc">38 篇全真精听 · 40 组连读盲测 · 24 个实战口语场景 · 60 组升格训练 · 18 篇深度精读与写作 · 150 条 FSRS 语块。支持接入免费 Google AI Studio Gemini Helium API 与高自然度神经人声。</p>
+          <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btnStartToday" type="button">开始今日精听</button>
+            <button class="btn" id="btnJumpDue" type="button">复习待到期语块</button>
+            <button class="btn btn-teal" id="btnTodayApi" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>配置免费 Helium API</span></button>
+          </div>
+        </div>
+
+        <div class="rings-panel">
+          <svg class="rings-svg" viewBox="0 0 168 168" aria-label="今日四环完成度">
+            <circle cx="84" cy="84" r="72" fill="none" stroke="var(--blue-soft)" stroke-width="11"/>
+            <circle id="ringListen" cx="84" cy="84" r="72" fill="none" stroke="var(--blue)" stroke-width="11" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="452.39"/>
+            <circle cx="84" cy="84" r="57" fill="none" stroke="var(--green-soft)" stroke-width="11"/>
+            <circle id="ringSpeak" cx="84" cy="84" r="57" fill="none" stroke="var(--green)" stroke-width="11" stroke-linecap="round" stroke-dasharray="358.14" stroke-dashoffset="358.14"/>
+            <circle cx="84" cy="84" r="42" fill="none" stroke="var(--amber-soft)" stroke-width="11"/>
+            <circle id="ringRW" cx="84" cy="84" r="42" fill="none" stroke="var(--amber)" stroke-width="11" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"/>
+            <circle cx="84" cy="84" r="27" fill="none" stroke="var(--coral-soft)" stroke-width="11"/>
+            <circle id="ringDeck" cx="84" cy="84" r="27" fill="none" stroke="var(--coral)" stroke-width="11" stroke-linecap="round" stroke-dasharray="169.65" stroke-dashoffset="169.65"/>
+          </svg>
+          <div class="rings-legend">
+            <span><i class="legend-dot" style="background:var(--blue)"></i>精听</span>
+            <span><i class="legend-dot" style="background:var(--green)"></i>口语</span>
+            <span><i class="legend-dot" style="background:var(--amber)"></i>读写</span>
+            <span><i class="legend-dot" style="background:var(--coral)"></i>语块</span>
+          </div>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-item"><div class="stat-val" id="stMatCount">38</div><div class="stat-label">精听深度语料</div></div>
+          <div class="stat-item"><div class="stat-val" id="stScenCount">24</div><div class="stat-label">实战口语场景</div></div>
+          <div class="stat-item"><div class="stat-val" id="stPhraseCount">150</div><div class="stat-label">核心语块储备</div></div>
+          <div class="stat-item"><div class="stat-val" id="stDueCount">0</div><div class="stat-label">今日待复习</div></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="glass-surface">
+          <div class="head-row"><div><h2 class="card-title">按失分痛点对症下药</h2><p class="card-sub">随顶部赛道自动切换，点击直达对应工坊</p></div></div>
+          <div id="countermeasureList" class="inset-list"></div>
+        </div>
+
+        <div class="glass-surface" style="display:flex;flex-direction:column;align-items:center;">
+          <div class="head-row" style="width:100%;">
+            <div><h2 class="card-title">四维实战能力雷达</h2><p class="card-sub" id="voiceCountLabel">精选高自然度人声就绪</p></div>
+          </div>
+          <canvas id="radarCanvas" width="290" height="250" style="max-width:100%;height:auto;"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-surface">
+        <div class="head-row" style="margin-bottom:10px;"><div><h2 class="card-title">今日 4 步实战路径</h2><p class="card-sub">按顺序推进 25 分钟完成输入→内化→输出闭环</p></div></div>
+        <div id="todayFlowList" class="inset-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: LISTENING STUDIO (38 Lessons + 40 Phonetics + Natural TTS) -->
+    <!-- ================================================================ -->
+    <section id="tab-listening" class="view-panel">
+      <div class="section-header">
+        <div><div class="kicker">Listening Studio</div><h1 class="page-title">沉浸精听与连读盲测</h1></div>
+        <div class="pill-row">
+          <div class="segmented" id="listenSubTabs">
+            <button class="seg-btn active" data-lsub="materials" type="button">语料精听 (38)</button>
+            <button class="seg-btn" data-lsub="phonetics" type="button">连读弱读盲测 (40)</button>
+          </div>
+          <button class="btn btn-sm" id="btnImportMat" type="button"><svg class="ico ico-sm"><use href="#i-plus"/></svg><span>导入文本/音频</span></button>
+        </div>
+      </div>
+
+      <div id="listenMaterialsPane" class="studio-split">
+        <div class="glass-surface" style="padding:16px;">
+          <input id="matSearch" class="input" type="text" placeholder="搜索 38 篇精听语料…" style="width:100%;margin-bottom:10px;border-radius:var(--r-pill);padding:7px 12px;font-size:12.5px;" />
+          <div id="materialList" class="inset-list playlist-box"></div>
+        </div>
+
+        <div>
+          <div class="glass-surface">
+            <div class="head-row" style="flex-wrap:wrap;">
+              <div>
+                <div class="kicker" id="matMeta">赛道 · 难度</div>
+                <h2 class="card-title" id="matTitle" style="font-size:20px;">选择语料开始精听</h2>
+              </div>
+              <div class="segmented" id="listenModes">
+                <button class="seg-btn" data-lmode="blind" type="button">盲听理解</button>
+                <button class="seg-btn active" data-lmode="sync" type="button">逐句精听</button>
+                <button class="seg-btn" data-lmode="cloze" type="button">挖空听写</button>
+                <button class="seg-btn" data-lmode="shadow" type="button">影子跟读</button>
+              </div>
+            </div>
+
+            <!-- Restored Utility Toolbar: Toggle Zh + Jump to Speaking with Phrases + Attach Local Audio + Ask Helium -->
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;padding-bottom:12px;border-bottom:0.5px solid var(--hairline);">
+              <button id="btnToggleZh" class="btn btn-xs btn-primary" type="button">中文参考：开</button>
+              <button id="btnJumpSpeakWithPhrases" class="btn btn-xs btn-green" type="button">带本篇语块去口语实战 →</button>
+              <button id="btnAttachAudio" class="btn btn-xs" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-upload"/></svg>绑定本地真声 MP3</button>
+              <input id="attachAudioInput" type="file" accept="audio/*" class="hidden" />
+              <button id="btnAskHeliumListen" class="btn btn-xs btn-teal" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-spark"/></svg>Helium 解析本句连读</button>
+              <span id="attachedAudioBadge" class="tag-mini green hidden">已绑定真实音频</span>
+            </div>
+
+            <audio id="attachedAudioEl" controls class="hidden" style="width:100%;margin-bottom:12px;"></audio>
+
+            <div id="blindQuizBox" class="hidden" style="margin-bottom:16px;padding:16px;border-radius:var(--r-group);background:var(--blue-soft);">
+              <div id="blindQ" style="font-size:14.5px;font-weight:640;margin-bottom:10px;"></div>
+              <div id="blindOpts" class="inset-list"></div>
+              <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
+                <button id="btnRevealBlind" class="btn btn-sm" type="button">显隐原文</button>
+                <span id="blindFeedback" style="font-size:12.5px;font-weight:620;"></span>
+              </div>
+            </div>
+
+            <div id="lyricsBox"></div>
+
+            <!-- Shadowing with REAL AnalyserNode Live Mic Waveform + Helium Multimodal Audio Review -->
+            <div id="shadowBox" class="hidden" style="margin-top:16px;padding-top:14px;border-top:0.5px solid var(--hairline-strong);">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div class="pill-row">
+                  <button id="btnShadowRec" class="btn btn-coral btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>录跟读并看声波</span></button>
+                  <button id="btnShadowPlayMine" class="btn btn-sm hidden" type="button">听我的录音对比</button>
+                  <button id="btnShadowHelium" class="btn btn-helium btn-sm hidden" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音评发音</span></button>
+                </div>
+                <label style="font-size:12.5px;color:var(--ink-2);">停顿间隙
+                  <select id="selShadowGap" class="select" style="padding:4px 8px;font-size:12px;">
+                    <option value="1800">1.8 秒</option><option value="2500" selected>2.5 秒</option><option value="3500">3.5 秒</option>
+                  </select>
+                </label>
+              </div>
+              <canvas id="shadowWave" class="mic-wave"></canvas>
+              <div id="shadowReviewBox" class="audio-review-box hidden"></div>
+            </div>
+
+            <div id="clozeActions" class="hidden" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button id="btnCheckCloze" class="btn btn-primary btn-sm" type="button">核对听写</button>
+              <button id="btnHintCloze" class="btn btn-sm" type="button">首字母提示</button>
+              <button id="btnHarvestCloze" class="btn btn-amber btn-sm" type="button">错词入语块库</button>
+              <span id="clozeScore" style="font-size:13px;font-weight:620;color:var(--ink-2);"></span>
+            </div>
+          </div>
+
+          <div class="transport-dock">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button id="btnTrPrev" class="btn btn-icon" type="button" title="上一句"><svg class="ico ico-sm"><use href="#i-prev"/></svg></button>
+              <button id="btnTrPlay" class="btn btn-primary btn-icon" style="width:40px;height:40px;" type="button" title="播放/暂停"><svg class="ico ico-sm"><use href="#i-play"/></svg></button>
+              <button id="btnTrNext" class="btn btn-icon" type="button" title="下一句"><svg class="ico ico-sm"><use href="#i-next"/></svg></button>
+              <button id="btnTrLoop" class="btn btn-icon" type="button" title="单句循环"><svg class="ico ico-sm"><use href="#i-loop"/></svg></button>
+            </div>
+            <div id="trLabel" style="font-size:12.5px;color:var(--ink-2);font-weight:600;flex:1;min-width:110px;text-align:center;">第 1 句</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="ttsBadge" class="tag-mini teal">精选人声</span>
+              <select id="selSpeed" class="select" style="padding:5px 10px;font-size:12px;">
+                <option value="0.76">0.76×</option><option value="0.88">0.88×</option><option value="0.96" selected>自然原速</option><option value="1.12">1.12×</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="listenPhoneticsPane" class="hidden">
+        <div class="glass-surface">
+          <div class="head-row">
+            <div><h2 class="card-title">高频连读 / 弱读 / 失爆 / 同化盲测（40 组）</h2><p class="card-sub">按语音现象分类耳训，先盲听再揭晓连读规律</p></div>
+            <span id="phonScore" class="tag-mini blue tabular">已练 0 / 40</span>
+          </div>
+          <div id="phonCatFilters" class="pill-row" style="margin-bottom:14px;"></div>
+          <div id="phoneticsList" class="inset-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: SPEAKING ARENA (4 Complete Modes: Roleplay + Imitation + Upgrades + Cue) -->
+    <!-- ================================================================ -->
+    <section id="tab-speaking" class="view-panel">
+      <div class="section-header">
+        <div><div class="kicker">Speaking Arena</div><h1 class="page-title">口语实战、跟读评测与即兴计时</h1></div>
+        <div class="segmented" id="speakSubTabs">
+          <button class="seg-btn active" data-ssub="roleplay" type="button">实战对话 (24)</button>
+          <button class="seg-btn" data-ssub="imitation" type="button">逐句跟读打分</button>
+          <button class="seg-btn" data-ssub="upgrades" type="button">中式升格 (60)</button>
+          <button class="seg-btn" data-ssub="cue" type="button">即兴计时 (24)</button>
+        </div>
+      </div>
+
+      <!-- Mode 1: iMessage Roleplay + Restored Mission Chips + Helium AI / 17-Rule Coach -->
+      <div id="speakRoleplayPane" class="studio-split">
+        <div class="glass-surface" style="padding:16px;">
+          <div style="font-size:12px;font-weight:650;color:var(--ink-3);padding:0 6px 10px;">24 个高频实战场景</div>
+          <div id="scenarioList" class="inset-list playlist-box"></div>
+        </div>
+
+        <div class="glass-surface chat-shell">
+          <div class="head-row" style="padding-bottom:10px;border-bottom:0.5px solid var(--hairline-strong);margin-bottom:10px;">
+            <div><h2 class="card-title" id="scTitle">选择场景开始模拟</h2><p class="card-sub" id="scRole"></p></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btnScHint" class="btn btn-xs" type="button">卡壳提示</button>
+              <button id="btnScReset" class="btn btn-xs" type="button">重置对话</button>
+            </div>
+          </div>
+
+          <!-- Restored Mission Chips (Force Active Output of Target Phrases!) -->
+          <div class="mission-bar">
+            <span style="font-size:11.5px;font-weight:660;color:var(--ink-3);">本轮目标语块（说中自动点亮）：</span>
+            <div id="missionChips" class="pill-row" style="flex:1;"></div>
+            <button id="btnRefreshMissions" class="btn btn-xs" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-refresh"/></svg>换一批</button>
+          </div>
+
+          <div id="scHintBox" class="hidden" style="margin-bottom:10px;padding:11px 14px;border-radius:14px;background:var(--amber-soft);font-size:13px;line-height:1.5;"></div>
+          <div id="chatFeed" class="chat-feed"></div>
+          <div id="coachBox" class="hidden" style="margin-bottom:10px;padding:12px 15px;border-radius:16px;background:var(--glass-inset);font-size:12.5px;line-height:1.6;"></div>
+
+          <div class="composer-bar">
+            <button id="btnChatMic" class="btn btn-icon" type="button" title="语音输入"><svg class="ico ico-sm"><use href="#i-mic"/></svg></button>
+            <textarea id="chatInput" rows="1" placeholder="用英文回应面试官 / 评委（Enter 发送；接入 Helium API 后享真实追问与深度润色）…"></textarea>
+            <button id="btnChatSend" class="btn btn-primary btn-icon" type="button" title="发送"><svg class="ico ico-sm"><use href="#i-send"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 2: Restored Sentence-by-Sentence Imitation & Voice Recognition Scorer -->
+      <div id="speakImitationPane" class="hidden">
+        <div class="glass-surface" style="max-width:780px;margin:0 auto;">
+          <div class="head-row">
+            <div><h2 class="card-title">逐句跟读模仿评测</h2><p class="card-sub">听自然示范 → 麦克风跟读或手打复述 → 逐词准确度打分</p></div>
+            <span id="drillIdxLabel" class="tag-mini blue tabular">1 / 60</span>
+          </div>
+          <div style="padding:20px;border-radius:var(--r-group);background:var(--glass-inset);margin-bottom:14px;">
+            <div id="drillTargetEn" style="font-size:21px;font-weight:660;line-height:1.48;letter-spacing:-0.015em;"></div>
+            <div id="drillTargetZh" style="font-size:13.5px;color:var(--ink-2);margin-top:6px;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button id="btnDrillPrev" class="btn btn-sm" type="button">上一句</button>
+            <button id="btnDrillListen" class="btn btn-primary btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>听原声示范</span></button>
+            <button id="btnDrillRecord" class="btn btn-coral btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>语音跟读评测</span></button>
+            <button id="btnDrillAudioRec" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>录制真声</span></button>
+            <button id="btnDrillPlayMine" class="btn btn-sm hidden" type="button">听我读</button>
+            <button id="btnDrillHelium" class="btn btn-helium btn-sm hidden" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音评发音</span></button>
+            <button id="btnDrillNext" class="btn btn-sm" type="button">下一句</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input id="drillManualInput" class="input" type="text" placeholder="语音识别结果将显示在此，也可手动键入后点「比对打分」…" style="flex:1;" />
+            <button id="btnDrillScore" class="btn btn-dark btn-sm" type="button" style="height:38px;">比对打分</button>
+          </div>
+          <div id="drillResultBox" class="hidden" style="padding:14px 16px;border-radius:16px;background:var(--glass-inset);font-size:14px;line-height:1.65;"></div>
+          <div id="drillAudioReviewBox" class="audio-review-box hidden"></div>
+        </div>
+      </div>
+
+      <!-- Mode 3: 60 Chinglish -> Native Upgrade Drills -->
+      <div id="speakUpgradesPane" class="hidden">
+        <div class="glass-surface">
+          <div class="head-row">
+            <div><h2 class="card-title">中式表达 → 母语级升格对比（60 组）</h2><p class="card-sub">先写你的改写版本，再揭晓词级 LCS 差异对比</p></div>
+            <div class="segmented" id="upTrackFilter">
+              <button class="seg-btn active" data-ut="all" type="button">全部 (60)</button>
+              <button class="seg-btn" data-ut="competition" type="button">国际赛事</button>
+              <button class="seg-btn" data-ut="ielts" type="button">IELTS</button>
+              <button class="seg-btn" data-ut="cet6" type="button">CET-6</button>
+            </div>
+          </div>
+          <div id="upgradesList" class="inset-list"></div>
+        </div>
+      </div>
+
+      <!-- Mode 4: 24 Impromptu Cue Cards -->
+      <div id="speakCuePane" class="hidden">
+        <div class="studio-split">
+          <div class="glass-surface" style="padding:16px;">
+            <div style="font-size:12px;font-weight:650;color:var(--ink-3);padding:0 6px 10px;">24 张即兴题卡</div>
+            <div id="cueList" class="inset-list playlist-box"></div>
+          </div>
+          <div class="glass-surface" style="text-align:center;">
+            <div class="kicker" id="cueMeta">PREP 15s · SPEAK 120s</div>
+            <h2 id="cueTitle" style="margin:6px 0 10px;font-size:22px;letter-spacing:-0.02em;">选择一张即兴题卡</h2>
+            <p id="cuePrompt" style="font-family:var(--font-serif);font-size:17px;line-height:1.65;max-width:560px;margin:0 auto 14px;color:var(--ink-2);"></p>
+            <div id="cueBullets" style="text-align:left;max-width:500px;margin:0 auto 18px;" class="inset-list"></div>
+            <div id="cueClock" class="cue-clock">02:00</div>
+            <div id="cuePhase" style="font-size:13px;color:var(--blue);font-weight:620;margin:6px 0 16px;">点击下方开始 15 秒准备倒计时</div>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+              <button id="btnCuePrep" class="btn btn-primary" type="button">15 秒准备后开讲</button>
+              <button id="btnCueSpeak" class="btn btn-dark" type="button">直接计时开讲</button>
+              <button id="btnCueStop" class="btn btn-coral hidden" type="button">停止</button>
+              <button id="btnCuePlay" class="btn btn-green hidden" type="button">回放录音</button>
+              <button id="btnCueHelium" class="btn btn-helium hidden" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音批改</span></button>
+            </div>
+            <div id="cueReviewBox" class="audio-review-box hidden" style="max-width:560px;margin:14px auto 0;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: READING & WRITING EDITORIAL STUDIO (18 Readings + 18 Writings) -->
+    <!-- ================================================================ -->
+    <section id="tab-rw" class="view-panel">
+      <div class="section-header">
+        <div><div class="kicker">Editorial Studio</div><h1 class="page-title">深度精读与写作升格</h1></div>
+        <div class="segmented" id="rwSubTabs">
+          <button class="seg-btn active" data-rw="reading" type="button">深度精读 (18)</button>
+          <button class="seg-btn" data-rw="writing" type="button">写作升格 (18)</button>
+        </div>
+      </div>
+
+      <div id="rwReadingPane" class="studio-split">
+        <div class="glass-surface" style="padding:16px;">
+          <div id="readingList" class="inset-list playlist-box"></div>
+        </div>
+        <div class="glass-surface">
+          <div class="reading-sheet">
+            <div class="head-row" style="flex-wrap:wrap;">
+              <div><div class="kicker" id="rdMeta">精读篇章</div><h2 id="rdTitle" style="margin:2px 0 0;font-size:24px;font-family:var(--font-serif);"></h2></div>
+              <div style="display:flex;gap:6px;">
+                <button id="btnSyntaxXray" class="btn btn-sm" type="button">句法透视</button>
+                <button id="btnAskHeliumRead" class="btn btn-sm btn-teal" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg>Helium 精析</button>
+              </div>
+            </div>
+            <div id="rdBody" class="reading-prose"></div>
+
+            <!-- Restored Paraphrases Synonym Table -->
+            <div style="margin-top:20px;padding-top:16px;border-top:0.5px solid var(--hairline-strong);">
+              <div class="kicker" style="margin-bottom:8px;">高分同义替换对照表（点按收入语块库）</div>
+              <div id="rdParaphrases" class="inset-list"></div>
+            </div>
+
+            <div style="margin-top:20px;padding-top:16px;border-top:0.5px solid var(--hairline-strong);">
+              <div class="kicker" style="margin-bottom:10px;">理解检验</div>
+              <div id="rdQuiz" style="display:flex;flex-direction:column;gap:12px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="rwWritingPane" class="hidden">
+        <div class="studio-split">
+          <div class="glass-surface" style="padding:16px;">
+            <div id="writingList" class="inset-list playlist-box"></div>
+          </div>
+          <div class="glass-surface">
+            <div class="kicker" id="wrMeta">写作任务</div>
+            <h2 id="wrTitle" style="margin:2px 0 8px;font-size:21px;letter-spacing:-0.02em;"></h2>
+            <p id="wrPrompt" style="font-size:14px;color:var(--ink-2);line-height:1.6;margin:0 0 12px;"></p>
+
+            <!-- Restored Clickable Suggested Band-8 Phrase Chips -->
+            <div style="margin-bottom:12px;">
+              <div style="font-size:11.5px;font-weight:650;color:var(--ink-3);margin-bottom:6px;">推荐高分语块（点击直接插入正文）：</div>
+              <div id="wrSuggested" class="pill-row"></div>
+            </div>
+
+            <textarea id="wrInput" class="writing-sheet" placeholder="在这里起草你的英文段落或邮件，下方实时扫描 24 组可升格弱词…"></textarea>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;flex-wrap:wrap;">
+              <span id="wrWordCount" class="tag-mini tabular">0 词</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="btnWrGrade" class="btn btn-primary btn-sm" type="button">四维诊断与 AI 升格批改</button>
+                <button id="btnWrModel" class="btn btn-sm" type="button">查看 Band 8.5 范文对照</button>
+              </div>
+            </div>
+
+            <div id="lexicalRadar" style="margin-top:12px;padding:12px 14px;border-radius:16px;background:var(--glass-inset);font-size:13px;"></div>
+            <div id="wrFeedback" class="hidden" style="margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--blue-soft);font-size:13.5px;line-height:1.65;white-space:pre-wrap;"></div>
+            <div id="wrModelBox" class="hidden" style="margin-top:12px;padding:16px 18px;border-radius:16px;background:var(--green-soft);font-family:var(--font-serif);font-size:16px;line-height:1.78;white-space:pre-wrap;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 5: FSRS 3D-FLIP MEMORY DECK + 150 PHRASES + 20 GRAMMAR TRAPS -->
+    <!-- ================================================================ -->
+    <section id="tab-deck" class="view-panel">
+      <div class="section-header">
+        <div><div class="kicker">Spaced Retrieval · FSRS</div><h1 class="page-title">语块记忆库与语法避坑手册</h1></div>
+        <div class="pill-row">
+          <div class="segmented" id="deckSubTabs">
+            <button class="seg-btn active" data-dsub="review" type="button">今日复习</button>
+            <button class="seg-btn" data-dsub="vault" type="button">语块库 (150)</button>
+            <button class="seg-btn" data-dsub="traps" type="button">语法避坑 (20)</button>
+            <button class="seg-btn" data-dsub="curve" type="button">记忆曲线</button>
+          </div>
+          <button id="btnAddPhrase" class="btn btn-dark btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-plus"/></svg><span>新增语块</span></button>
+        </div>
+      </div>
+
+      <div id="deckReviewPane" class="glass-surface" style="text-align:center;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;flex-wrap:wrap;">
+          <span id="reviewQueueLabel" class="tag-mini blue tabular">待复习 0</span>
+          <div class="segmented" id="reviewModes">
+            <button class="seg-btn active" data-rmode="classic" type="button">翻转回忆</button>
+            <button class="seg-btn" data-rmode="cloze" type="button">填空默写</button>
+          </div>
+        </div>
+
+        <div id="reviewEmpty" class="hidden" style="padding:48px 16px;">
+          <h2 style="margin:0 0 8px;">今日待复习语块已全部清空</h2>
+          <p style="color:var(--ink-2);font-size:14px;margin:0 0 16px;">明天继续保持，或点击下方随机温习全部 150 条语块。</p>
+          <button id="btnPracticeAll" class="btn btn-primary" type="button">随机温习全部语块</button>
+        </div>
+
+        <div id="reviewStage">
+          <div class="flip-stage">
+            <div id="flipCard" class="flip-card">
+              <div class="flip-face">
+                <span id="fcTrack" class="tag-mini blue" style="margin-bottom:14px;">TRACK</span>
+                <div id="fcFrontText" style="font-size:27px;font-weight:710;letter-spacing:-0.025em;line-height:1.3;"></div>
+                <div id="fcPhonetic" style="font-family:var(--font-mono);font-size:13px;color:var(--teal);margin-top:8px;"></div>
+                <div id="fcClozeWrap" class="hidden" style="margin-top:14px;width:100%;max-width:360px;">
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <input id="fcClozeInput" class="input" type="text" placeholder="键入对应英文语块后按 Enter…" style="flex:1;text-align:center;" />
+                    <button id="btnFcClozeCheck" class="btn btn-primary btn-sm" type="button">核对</button>
+                    <button id="btnFcClozeHint" class="btn btn-sm" type="button" title="首词提示">提示</button>
+                  </div>
+                  <div id="fcClozeFb" style="font-size:12.5px;min-height:18px;margin-top:7px;font-weight:600;"></div>
+                </div>
+                <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                  <button id="btnFcSpeak" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>朗读 (A)</span></button>
+                  <button id="btnFcFlip" class="btn btn-dark btn-sm" type="button">查看释义 (Space)</button>
+                </div>
+              </div>
+              <div class="flip-face flip-back">
+                <div id="fcMeaning" style="font-size:21px;font-weight:680;margin-bottom:12px;"></div>
+                <div id="fcExample" style="font-family:var(--font-serif);font-size:16.5px;line-height:1.65;color:var(--ink-2);max-width:460px;"></div>
+                <button id="btnFcFlipBack" class="btn btn-xs" style="margin-top:16px;" type="button">翻回正面</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fsrs-bar">
+            <button class="fsrs-btn" data-rate="1" style="background:var(--coral-soft);color:var(--coral);" type="button"><strong>重来 (1)</strong><span id="iv1">10 分钟</span></button>
+            <button class="fsrs-btn" data-rate="2" style="background:var(--amber-soft);color:var(--amber);" type="button"><strong>困难 (2)</strong><span id="iv2">1 天</span></button>
+            <button class="fsrs-btn" data-rate="3" style="background:var(--green-soft);color:var(--green);" type="button"><strong>良好 (3)</strong><span id="iv3">3 天</span></button>
+            <button class="fsrs-btn" data-rate="4" style="background:var(--blue-soft);color:var(--blue);" type="button"><strong>简单 (4)</strong><span id="iv4">6 天</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="deckVaultPane" class="hidden glass-surface">
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+          <input id="vaultSearch" class="input" type="text" placeholder="搜索 150 条语块或中文释义…" style="flex:1;min-width:200px;border-radius:var(--r-pill);" />
+          <div class="segmented" id="vaultTrackFilter">
+            <button class="seg-btn active" data-vt="all" type="button">全部</button>
+            <button class="seg-btn" data-vt="competition" type="button">国际赛事</button>
+            <button class="seg-btn" data-vt="ielts" type="button">IELTS</button>
+            <button class="seg-btn" data-vt="cet6" type="button">CET-6</button>
+          </div>
+          <button id="btnExportPhrases" class="btn btn-sm" type="button">导出 JSON</button>
+        </div>
+        <div id="vaultList" class="inset-list" style="max-height:560px;overflow-y:auto;"></div>
+      </div>
+
+      <div id="deckTrapsPane" class="hidden glass-surface">
+        <div class="head-row"><div><h2 class="card-title">高频中式语法与搭配避坑（20 条）</h2><p class="card-sub">雅思 / 六级 / 海外邮件最易失分的隐蔽雷区对照</p></div></div>
+        <div id="trapsList" class="inset-list"></div>
+      </div>
+
+      <div id="deckCurvePane" class="hidden glass-surface">
+        <div class="head-row"><div><h2 class="card-title">未来 7 天到期预测</h2><p class="card-sub">基于 FSRS 稳定度模型自动安排提取间隔</p></div></div>
+        <div id="forecastSvgWrap" style="width:100%;overflow-x:auto;"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Phrase Inspector Popover -->
+  <div id="phraseBackdrop" class="backdrop">
+    <div class="modal-card">
+      <div class="kicker">语块解析</div>
+      <h3 id="piText" style="margin:4px 0 6px;font-size:22px;"></h3>
+      <div id="piPhon" style="font-family:var(--font-mono);font-size:12.5px;color:var(--teal);margin-bottom:12px;"></div>
+      <div id="piMean" style="font-size:15.5px;font-weight:640;margin-bottom:8px;"></div>
+      <div id="piTip" style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin-bottom:18px;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+        <button id="btnPiSpeakSlow" class="btn btn-sm" type="button">0.76× 慢读</button>
+        <button id="btnPiAskAi" class="btn btn-teal btn-sm" type="button">问 Helium 例句</button>
+        <button id="btnPiSave" class="btn btn-primary btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-bookmark"/></svg><span>收入语块库</span></button>
+        <button id="btnPiClose" class="btn btn-sm" type="button">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="genBackdrop" class="backdrop">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="genTitle" style="margin:0;font-size:18px;">编辑</h3>
+        <button id="btnGenClose" class="btn btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="genBody" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button id="btnGenCancel" class="btn" type="button">取消</button>
+        <button id="btnGenSave" class="btn btn-primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Gemini Helium AI Teaching Assistant Slide-Over Drawer -->
+  <div id="tutorBackdrop" class="sheet-backdrop">
+    <aside class="slide-sheet" aria-label="Gemini Helium AI 英语助教">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:19px;">Gemini Helium AI 助教</h2>
+          <div id="tutorModeBadge" style="font-size:11.5px;color:var(--teal);font-weight:600;margin-top:2px;">本地 17 条规则模式（配置免费 Helium Key 即可解锁全能教学）</div>
+        </div>
+        <button id="btnCloseTutor" class="btn btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="pill-row" style="margin-bottom:12px;">
+        <button class="pill-chip" data-tquick="请帮我拆解当前精听句的连读、弱读与重音节奏" type="button">拆连读节奏</button>
+        <button class="pill-chip" data-tquick="请用 Band 8.5 英语给我 3 个赛后采访表达变体" type="button">3 个高分变体</button>
+        <button class="pill-chip" data-tquick="帮我把一段中式英文改写得自然地道并逐条解释" type="button">地道改写</button>
+      </div>
+
+      <div id="tutorFeed" class="chat-feed" style="max-height:none;flex:1;margin-bottom:12px;"></div>
+
+      <div class="composer-bar">
+        <textarea id="tutorInput" rows="2" placeholder="向 Helium 提问：语法、连读、雅思思路、音乐英语表达…"></textarea>
+        <button id="btnTutorSend" class="btn btn-primary btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-send"/></svg></button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Settings Slide-Over Sheet (Visual Preset + Natural 3-Tier Voice + Real Helium API + Test + Reset) -->
+  <div id="sheetBackdrop" class="sheet-backdrop">
+    <aside class="slide-sheet" aria-label="语音引擎与 Helium API 设置">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h2 style="margin:0;font-size:20px;">材质、自然人声与 Helium API</h2>
+        <button id="btnCloseSheet" class="btn btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="kicker" style="margin-bottom:8px;">视觉材质预设</div>
+      <div class="segmented" id="themeSegSheet" style="width:100%;justify-content:space-between;margin-bottom:18px;">
+        <button class="seg-btn active" data-th="glass-light" type="button" style="flex:1;">晨雾透玻</button>
+        <button class="seg-btn" data-th="glass-dark" type="button" style="flex:1;">曜石暗玻</button>
+        <button class="seg-btn" data-th="flat-light" type="button" style="flex:1;">极简扁平</button>
+      </div>
+
+      <div class="kicker" style="margin-bottom:8px;">自然人声引擎（精选高拟真音色 · 本地缓存零延迟）</div>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
+        <select id="selTtsEngine" class="select">
+          <option value="auto">智能优选（有 Gemini Key 时自动用神经真人声 + 本地缓存）</option>
+          <option value="gemini-tts">强制 Gemini 神经人声（2.5 Flash TTS）</option>
+          <option value="browser">精选系统自然人声（离线可用）</option>
+        </select>
+        <select id="selGeminiVoice" class="select">
+          <option value="Kore">Kore · 知性自然美音（语气连读流畅）</option>
+          <option value="Puck">Puck · 温暖叙事英音（自然呼吸感）</option>
+          <option value="Aoede">Aoede · 从容评委/面试官女声</option>
+          <option value="Zephyr">Zephyr · 明朗播客自然男声</option>
+        </select>
+        <select id="selVoice" class="select" aria-label="本地精选自然发音人"></select>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btnTestVoice" class="btn btn-sm" type="button" style="flex:1;"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>试听自然连读示范</span></button>
+          <button id="btnClearTtsCache" class="btn btn-sm" type="button" title="清理本地 IndexedDB 真声音频缓存">清缓存</button>
+        </div>
+        <div id="ttsCacheInfo" style="font-size:11.5px;color:var(--ink-3);">本地真声缓存：0 条 · 二次播放零延迟零额度</div>
+      </div>
+
+      <div class="kicker" style="margin-bottom:6px;">免费 Gemini Helium API / OpenAI 兼容接口</div>
+      <p style="font-size:12px;color:var(--ink-2);margin:0 0 10px;line-height:1.5;">
+        支持 Google AI Studio 免费额度调用 <strong>gemini-helium</strong>（及同 Key 驱动神经 TTS 与多模态口语听音批改），密钥仅保存在你的本地浏览器。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
+        <select id="selAiProvider" class="select">
+          <option value="gemini-helium">Google Gemini Helium（免费层级推荐 · gemini-helium）</option>
+          <option value="openai">OpenAI 兼容接口（自定义 Base URL）</option>
+          <option value="local">仅本地 17 条规则引擎（完全离线）</option>
+        </select>
+        <input id="inpAiKey" class="input" type="password" placeholder="粘贴 Google AI Studio API Key (AIza...) 或 OpenAI Key" />
+        <input id="inpAiModel" class="input" type="text" placeholder="模型名（默认 gemini-helium）" value="gemini-helium" />
+        <input id="inpAiBase" class="input" type="text" placeholder="自定义 Base URL（OpenAI 兼容时填，Gemini 可留空）" />
+        <select id="selThinking" class="select">
+          <option value="low">Helium 思考深度：Low（最快响应 · 适合实时口语）</option>
+          <option value="medium" selected>Helium 思考深度：Medium（平衡 · 推荐）</option>
+          <option value="high">Helium 思考深度：High（深度作文与长难句解析）</option>
+        </select>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button id="btnTestApi" class="btn btn-primary btn-sm" type="button" style="flex:1;">测试 API 连接</button>
+          <button id="btnSyncSnapKey" class="btn btn-sm" type="button" title="从回神 SnapBack 同步已保存的 Helium API Key">同步回神 Key</button>
+        </div>
+        <div id="apiTestStatus" style="font-size:12px;color:var(--ink-2);min-height:16px;"></div>
+      </div>
+
+      <div class="kicker" style="margin-bottom:8px;">学习数据与题库管理</div>
+      <div class="inset-list">
+        <div class="inset-row"><div><div style="font-size:13.5px;">导出全部进度 JSON</div><div id="backupStatusLabel" style="font-size:11.5px;color:var(--ink-3);">建议每 7 天备份一次以防浏览器清缓存</div></div><button id="btnExportAll" class="btn btn-sm" type="button">导出</button></div>
+        <div class="inset-row"><span style="font-size:13.5px;">导入历史进度 JSON</span><button id="btnImportAll" class="btn btn-sm" type="button">导入</button><input id="importAllInput" type="file" accept=".json" class="hidden" /></div>
+        <div class="inset-row"><span style="font-size:13.5px;color:var(--coral);">恢复初始全量题库</span><button id="btnResetDemo" class="btn btn-coral btn-sm" type="button">恢复初始</button></div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>

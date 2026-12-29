@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="Cadence Studio · 听说读写全维度实战英文工坊（iOS 26 光透液态玻璃 · Gemini Helium API 全量版）" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230066D6%27/%3E%3Cpath d=%27M16 32v0M24 22v20M32 14v36M40 20v24M48 28v8%27 stroke=%27white%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#C5D7EE" />
+  <meta name="description" content="Cadence Studio · 听说读写全维度实战英文工坊（Apple Liquid Glass · 神经真人声缓存 · 免费 Gemini Helium 多模态口语批改）" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230071E3%27/%3E%3Cpath d=%27M16 32v0M24 22v20M32 14v36M40 20v24M48 28v8%27 stroke=%27white%27 stroke-width=%275%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
   <title>Cadence Studio · 听说读写全维度实战英文工坊</title>
   <style>
 /* ==========================================================================
-   Cadence Studio · Crystalline iOS 26 Liquid Glass & Apple Flat Craft Edition
+   Cadence Studio · Authentic Apple iOS 26 / macOS Tahoe Liquid Glass Edition
    3 Visual Presets: 晨雾透玻 (glass-light) · 曜石暗玻 (glass-dark) · 苹果极简扁平 (flat-light)
    ========================================================================== */
 
@@ -17,117 +20,130 @@
   --font-serif: "New York", "Songti SC", "STSong", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Default: Crystalline Light Liquid Glass over Luminous Apple Silk Wallpaper */
-  --bg: #C8DDF4;
+  /* Preset 1: Authentic Apple Daylight Liquid Glass (Tahoe Optical Depth) */
+  --bg: #C5D7EE;
   --wallpaper:
-    radial-gradient(ellipse 74% 58% at 10% 8%, rgba(114, 186, 255, 0.80) 0%, transparent 62%),
-    radial-gradient(ellipse 68% 56% at 88% 10%, rgba(132, 224, 198, 0.72) 0%, transparent 60%),
-    radial-gradient(ellipse 66% 62% at 80% 88%, rgba(255, 204, 166, 0.72) 0%, transparent 62%),
-    radial-gradient(ellipse 68% 56% at 16% 88%, rgba(186, 178, 252, 0.66) 0%, transparent 64%),
-    linear-gradient(145deg, #D2E6FA 0%, #E1EBF5 48%, #F0E6DC 100%);
+    radial-gradient(ellipse 84% 64% at 14% 6%, rgba(112, 168, 248, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse 72% 58% at 88% 12%, rgba(164, 212, 245, 0.68) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 60% at 78% 88%, rgba(226, 206, 188, 0.62) 0%, transparent 62%),
+    radial-gradient(ellipse 74% 60% at 16% 86%, rgba(154, 178, 232, 0.58) 0%, transparent 64%),
+    linear-gradient(152deg, #B8D0ED 0%, #D5E2F2 42%, #E5E8F0 72%, #E8DFD8 100%);
 
-  --ink: #0D131E;
-  --ink-2: rgba(13, 19, 30, 0.72);
-  --ink-3: rgba(13, 19, 30, 0.50);
-  --ink-4: rgba(13, 19, 30, 0.28);
+  --ink: #0B1220;
+  --ink-2: rgba(11, 18, 32, 0.74);
+  --ink-3: rgba(11, 18, 32, 0.52);
+  --ink-4: rgba(11, 18, 32, 0.26);
 
-  --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.22) 55%, rgba(255,255,255,0.34) 100%);
-  --glass-strong: linear-gradient(160deg, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.48) 100%);
-  --glass-dock: linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.30) 100%);
-  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.90) 0%, rgba(255,255,255,0.68) 100%);
-  --glass-inset: rgba(255, 255, 255, 0.28);
-  --glass-inset-hover: rgba(255, 255, 255, 0.44);
-  --glass-subtle: rgba(255, 255, 255, 0.34);
-  --glass-subtle-hover: rgba(255, 255, 255, 0.52);
+  /* Layered Optical Glass Materials */
+  --glass-bg: linear-gradient(156deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.36) 52%, rgba(255,255,255,0.48) 100%);
+  --glass-strong: linear-gradient(160deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.62) 100%);
+  --glass-dock: linear-gradient(180deg, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0.38) 100%);
+  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.74) 100%);
+  --glass-inset: rgba(255, 255, 255, 0.36);
+  --glass-inset-hover: rgba(255, 255, 255, 0.54);
+  --glass-subtle: rgba(255, 255, 255, 0.44);
+  --glass-subtle-hover: rgba(255, 255, 255, 0.66);
 
-  --glass-border: rgba(255, 255, 255, 0.66);
-  --hairline: rgba(15, 25, 45, 0.09);
-  --hairline-strong: rgba(15, 25, 45, 0.14);
+  /* Directional Specular Fresnel Rims */
+  --glass-border: rgba(255, 255, 255, 0.52);
+  --rim-grad: linear-gradient(138deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.30) 34%, rgba(255,255,255,0.10) 68%, rgba(255,255,255,0.62) 100%);
+  --hairline: rgba(12, 24, 48, 0.08);
+  --hairline-strong: rgba(12, 24, 48, 0.13);
 
   --glass-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,0.92),
-    inset 0 -1px 1.5px rgba(255,255,255,0.30),
-    inset 1px 0 1px rgba(255,255,255,0.46),
-    0 20px 48px -18px rgba(18, 38, 76, 0.20),
-    0 3px 12px -2px rgba(18, 38, 76, 0.08);
+    inset 0 1px 0.5px rgba(255,255,255,0.92),
+    inset 0 -1px 1px rgba(15,35,75,0.06),
+    0 24px 52px -20px rgba(14, 34, 72, 0.22),
+    0 4px 14px -4px rgba(14, 34, 72, 0.09);
   --dock-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,0.94),
-    inset 0 -1px 1px rgba(255,255,255,0.28),
-    0 14px 36px -10px rgba(18, 38, 76, 0.22),
-    0 2px 8px rgba(18, 38, 76, 0.08);
+    inset 0 1px 0.5px rgba(255,255,255,0.96),
+    inset 0 -1px 1px rgba(15,35,75,0.06),
+    0 16px 38px -12px rgba(14, 34, 72, 0.24),
+    0 2px 10px -2px rgba(14, 34, 72, 0.10);
   --thumb-shadow:
     inset 0 1px 0.5px rgba(255,255,255,1),
-    0 4px 14px -3px rgba(18, 38, 76, 0.18),
-    0 1px 3px rgba(18, 38, 76, 0.08);
+    0 4px 14px -3px rgba(14, 34, 72, 0.18),
+    0 1px 3px rgba(14, 34, 72, 0.09);
 
-  --blue: #0066D6;
-  --blue-soft: rgba(0, 102, 214, 0.14);
-  --green: #148344;
-  --green-soft: rgba(20, 131, 68, 0.15);
-  --amber: #B96B08;
-  --amber-soft: rgba(185, 107, 8, 0.15);
-  --coral: #C8362B;
-  --coral-soft: rgba(200, 54, 43, 0.14);
-  --teal: #0B7A7E;
-  --teal-soft: rgba(11, 122, 126, 0.14);
+  /* Apple System Refined Semantic Palette */
+  --blue: #0071E3;
+  --blue-soft: rgba(0, 113, 227, 0.13);
+  --green: #168046;
+  --green-soft: rgba(22, 128, 70, 0.13);
+  --amber: #A96206;
+  --amber-soft: rgba(185, 112, 14, 0.14);
+  --coral: #D43429;
+  --coral-soft: rgba(212, 52, 41, 0.12);
+  --teal: #0B7A8A;
+  --teal-soft: rgba(11, 122, 138, 0.13);
 
   --r-sheet: 28px;
   --r-group: 18px;
   --r-ctrl: 13px;
   --r-pill: 9999px;
   --spring: cubic-bezier(0.32, 0.72, 0, 1);
-  --blur: blur(34px) saturate(210%) brightness(1.04);
-  --blur-heavy: blur(46px) saturate(220%) brightness(1.05);
+  --blur: blur(26px) saturate(190%) brightness(1.03);
+  --blur-heavy: blur(36px) saturate(210%) brightness(1.04);
 }
 
+/* Preset 2: Dark Obsidian Liquid Glass (macOS Tahoe Midnight / visionOS Sapphire) */
 [data-theme="glass-dark"] {
-  --bg: #070B14;
+  --bg: #070B13;
   --wallpaper:
-    radial-gradient(ellipse 68% 54% at 12% 10%, rgba(28, 104, 218, 0.48) 0%, transparent 62%),
-    radial-gradient(ellipse 62% 52% at 88% 12%, rgba(20, 146, 118, 0.34) 0%, transparent 60%),
-    radial-gradient(ellipse 64% 60% at 78% 88%, rgba(184, 114, 48, 0.30) 0%, transparent 62%),
-    radial-gradient(ellipse 62% 54% at 16% 88%, rgba(68, 66, 168, 0.36) 0%, transparent 64%),
-    linear-gradient(155deg, #070C17 0%, #0C1324 50%, #0A0E19 100%);
+    radial-gradient(ellipse 76% 58% at 14% 8%, rgba(28, 102, 224, 0.44) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(22, 148, 142, 0.30) 0%, transparent 58%),
+    radial-gradient(ellipse 64% 58% at 78% 88%, rgba(168, 118, 56, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 66% 54% at 16% 88%, rgba(64, 72, 174, 0.30) 0%, transparent 64%),
+    linear-gradient(156deg, #060A14 0%, #0B1222 48%, #080C16 100%);
 
   --ink: rgba(246, 249, 255, 0.96);
-  --ink-2: rgba(232, 240, 252, 0.72);
-  --ink-3: rgba(232, 240, 252, 0.46);
+  --ink-2: rgba(232, 240, 252, 0.74);
+  --ink-3: rgba(232, 240, 252, 0.48);
   --ink-4: rgba(232, 240, 252, 0.24);
 
-  --glass-bg: linear-gradient(152deg, rgba(40, 50, 72, 0.44) 0%, rgba(18, 24, 36, 0.34) 55%, rgba(28, 36, 52, 0.40) 100%);
-  --glass-strong: linear-gradient(160deg, rgba(36, 45, 64, 0.78) 0%, rgba(20, 26, 40, 0.70) 100%);
-  --glass-dock: linear-gradient(180deg, rgba(42, 52, 74, 0.50) 0%, rgba(22, 28, 42, 0.38) 100%);
-  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.12) 100%);
+  --glass-bg: linear-gradient(154deg, rgba(44, 56, 80, 0.48) 0%, rgba(18, 24, 38, 0.38) 54%, rgba(28, 36, 54, 0.44) 100%);
+  --glass-strong: linear-gradient(160deg, rgba(36, 46, 68, 0.82) 0%, rgba(18, 24, 38, 0.74) 100%);
+  --glass-dock: linear-gradient(180deg, rgba(44, 56, 80, 0.56) 0%, rgba(20, 27, 42, 0.44) 100%);
+  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.12) 100%);
   --glass-inset: rgba(255, 255, 255, 0.055);
   --glass-inset-hover: rgba(255, 255, 255, 0.095);
   --glass-subtle: rgba(255, 255, 255, 0.085);
   --glass-subtle-hover: rgba(255, 255, 255, 0.145);
 
-  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --rim-grad: linear-gradient(138deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.08) 38%, rgba(255,255,255,0.03) 72%, rgba(255,255,255,0.20) 100%);
   --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.15);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
 
-  --glass-shadow: inset 0 1px 0.5px rgba(255,255,255,0.24), inset 0 -1px 1px rgba(255,255,255,0.05), 0 22px 52px -16px rgba(0,0,0,0.66);
-  --dock-shadow: inset 0 1px 0.8px rgba(255,255,255,0.26), 0 16px 40px -10px rgba(0,0,0,0.68);
-  --thumb-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 3px 12px rgba(0,0,0,0.38);
+  --glass-shadow:
+    inset 0 1px 0.5px rgba(255,255,255,0.26),
+    inset 0 -1px 1px rgba(0,0,0,0.28),
+    0 24px 56px -18px rgba(0,0,0,0.72);
+  --dock-shadow:
+    inset 0 1px 0.8px rgba(255,255,255,0.28),
+    0 18px 42px -12px rgba(0,0,0,0.72);
+  --thumb-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    0 3px 12px rgba(0,0,0,0.42);
 
-  --blue: #3898FF; --blue-soft: rgba(56, 152, 255, 0.20);
+  --blue: #409CFF; --blue-soft: rgba(64, 156, 255, 0.20);
   --green: #32D75E; --green-soft: rgba(50, 215, 94, 0.18);
-  --amber: #FFA726; --amber-soft: rgba(255, 167, 38, 0.18);
-  --coral: #FF554A; --coral-soft: rgba(255, 85, 74, 0.18);
-  --teal: #4CD4E8; --teal-soft: rgba(76, 212, 232, 0.18);
-  --blur: blur(34px) saturate(190%);
-  --blur-heavy: blur(46px) saturate(200%);
+  --amber: #FFB340; --amber-soft: rgba(255, 179, 64, 0.18);
+  --coral: #FF5B52; --coral-soft: rgba(255, 91, 82, 0.18);
+  --teal: #5AC8FA; --teal-soft: rgba(90, 200, 250, 0.18);
+  --blur: blur(26px) saturate(185%);
+  --blur-heavy: blur(36px) saturate(195%);
 }
 
+/* Preset 3: Apple HIG Minimalist Flat */
 [data-theme="flat-light"] {
-  --bg: #F2F2F7;
-  --wallpaper: linear-gradient(180deg, #F2F2F7 0%, #ECECF2 100%);
-  --ink: #1C1C1E; --ink-2: rgba(28,28,30,0.68); --ink-3: rgba(28,28,30,0.44); --ink-4: rgba(28,28,30,0.24);
-  --glass-bg: #FFFFFF; --glass-strong: #FFFFFF; --glass-dock: rgba(255,255,255,0.94); --glass-thumb: #F2F2F7;
-  --glass-inset: #F7F7FA; --glass-inset-hover: #EFEFF5; --glass-subtle: #EFEFF4; --glass-subtle-hover: #E5E5EA;
-  --glass-border: rgba(60,60,67,0.09); --hairline: rgba(60,60,67,0.09); --hairline-strong: rgba(60,60,67,0.14);
-  --glass-shadow: 0 2px 12px -4px rgba(0,0,0,0.05), 0 0.5px 1px rgba(0,0,0,0.04);
+  --bg: #F5F5F7;
+  --wallpaper: linear-gradient(180deg, #F5F5F7 0%, #EFEFF4 100%);
+  --ink: #1D1D1F; --ink-2: rgba(29,29,31,0.70); --ink-3: rgba(29,29,31,0.46); --ink-4: rgba(29,29,31,0.24);
+  --glass-bg: #FFFFFF; --glass-strong: #FFFFFF; --glass-dock: rgba(255,255,255,0.95); --glass-thumb: #F2F2F7;
+  --glass-inset: #F7F7FA; --glass-inset-hover: #EFEFF5; --glass-subtle: #F0F0F5; --glass-subtle-hover: #E5E5EC;
+  --glass-border: rgba(60,60,67,0.10); --rim-grad: none; --hairline: rgba(60,60,67,0.09); --hairline-strong: rgba(60,60,67,0.14);
+  --glass-shadow: 0 2px 12px -4px rgba(0,0,0,0.06), 0 0.5px 1px rgba(0,0,0,0.04);
   --dock-shadow: 0 8px 24px -8px rgba(0,0,0,0.09), 0 0 0 0.5px rgba(60,60,67,0.08);
   --thumb-shadow: 0 1px 4px rgba(0,0,0,0.08);
   --blur: blur(12px); --blur-heavy: blur(18px);
@@ -136,20 +152,37 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body {
   margin: 0; padding: 0; font-family: var(--font-ui); background: var(--bg); color: var(--ink);
-  min-height: 100%; -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: color 0.3s var(--spring);
+  min-height: 100%; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; transition: color 0.28s var(--spring);
 }
 
-.ambient-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: var(--wallpaper); }
-.silk-wave { position: absolute; border-radius: 50%; filter: blur(66px); opacity: 0.72; animation: silkDrift 30s ease-in-out infinite alternate; }
-[data-theme="flat-light"] .silk-wave, [data-theme="flat-light"] .silk-grain { opacity: 0; }
-.sw-1 { width: 54vw; height: 42vw; top: -12vw; left: 8vw; background: radial-gradient(circle, rgba(96,174,255,0.52), transparent 68%); }
-.sw-2 { width: 48vw; height: 48vw; top: 18vh; right: -8vw; background: radial-gradient(circle, rgba(110,224,192,0.48), transparent 68%); animation-delay: -10s; }
-.sw-3 { width: 52vw; height: 40vw; bottom: -10vw; left: 26vw; background: radial-gradient(circle, rgba(255,194,148,0.46), transparent 68%); animation-delay: -18s; }
-[data-theme="glass-dark"] .sw-1 { background: radial-gradient(circle, rgba(36,118,245,0.34), transparent 68%); }
-[data-theme="glass-dark"] .sw-2 { background: radial-gradient(circle, rgba(22,168,136,0.24), transparent 68%); }
-[data-theme="glass-dark"] .sw-3 { background: radial-gradient(circle, rgba(208,128,48,0.22), transparent 68%); }
-.silk-grain { position: absolute; inset: 0; opacity: 0.032; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-@keyframes silkDrift { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(3vw, 2vw, 0) scale(1.06); } }
+/* Crisp Architectural Optical Backdrop (Zero GPU-stalling blur(64px) loops!) */
+.ambient-canvas {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: var(--wallpaper);
+}
+.ambient-canvas::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 52% at 18% -6%, rgba(255,255,255,0.48) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 46% at 88% 106%, rgba(255,232,202,0.34) 0%, transparent 60%),
+    radial-gradient(ellipse 56% 42% at 52% 48%, rgba(255,255,255,0.20) 0%, transparent 70%);
+  opacity: 0.9;
+}
+[data-theme="glass-dark"] .ambient-canvas::before {
+  background:
+    radial-gradient(ellipse 84% 52% at 16% -4%, rgba(84,164,255,0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 46% at 88% 104%, rgba(44,210,192,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 58% 42% at 84% 10%, rgba(196,144,74,0.15) 0%, transparent 62%);
+  opacity: 0.92;
+}
+[data-theme="flat-light"] .ambient-canvas::before,
+[data-theme="flat-light"] .silk-grain { opacity: 0; }
+.silk-wave { display: none; }
+.silk-grain {
+  position: absolute; inset: 0; opacity: 0.026; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 .ico { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .ico-sm { width: 15px; height: 15px; }
@@ -158,15 +191,20 @@ html, body {
 
 .app-shell { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; padding: 16px 22px 112px; }
 
-/* Floating Top Chrome */
+/* Floating Liquid Glass Top Chrome */
 .topbar { position: sticky; top: 14px; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 24px; }
 .brand-pill {
-  display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 12px 0 8px;
+  position: relative; display: inline-flex; align-items: center; gap: 9px; height: 46px; padding: 0 12px 0 8px;
   border-radius: var(--r-pill); background: var(--glass-dock); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
   border: 1px solid var(--glass-border); box-shadow: var(--dock-shadow); flex-shrink: 0;
 }
-.brand-mark { width: 30px; height: 30px; border-radius: 50%; background: var(--blue); color: #FFF; display: grid; place-items: center; }
-.brand-name { font-size: 14.5px; font-weight: 670; letter-spacing: -0.02em; white-space: nowrap; }
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(180deg, #1E8BFF 0%, #0066D6 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.45), 0 4px 12px -3px rgba(0,113,227,0.48);
+  color: #FFF; display: grid; place-items: center;
+}
+.brand-name { font-size: 14.5px; font-weight: 680; letter-spacing: -0.022em; white-space: nowrap; }
 .track-sel { border: 0; background: var(--glass-subtle); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 620; padding: 5px 10px; border-radius: var(--r-pill); cursor: pointer; outline: none; }
 
 .nav-dock {
@@ -174,86 +212,153 @@ html, body {
   border-radius: var(--r-pill); background: var(--glass-dock); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy);
   border: 1px solid var(--glass-border); box-shadow: var(--dock-shadow);
 }
-.nav-thumb { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: var(--r-pill); background: var(--glass-thumb); box-shadow: var(--thumb-shadow); transition: transform 0.42s var(--spring), width 0.42s var(--spring); pointer-events: none; z-index: 0; }
-.nav-btn { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 15px; border: 0; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 13.5px; font-weight: 560; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: color 0.22s; }
+.nav-thumb {
+  position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: var(--r-pill);
+  background: var(--glass-thumb); box-shadow: var(--thumb-shadow);
+  transition: transform 0.36s var(--spring), width 0.36s var(--spring); pointer-events: none; z-index: 0;
+}
+.nav-btn { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 15px; border: 0; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 13.5px; font-weight: 560; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: color 0.2s; }
 .nav-btn:hover, .nav-btn.active { color: var(--ink); }
 .nav-btn.active { font-weight: 650; }
-.nav-count { font-size: 11px; font-weight: 640; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--glass-subtle); color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; }
+.nav-count { font-size: 11px; font-weight: 650; min-width: 18px; height: 18px; padding: 0 5px; border-radius: var(--r-pill); background: var(--glass-subtle); color: var(--ink-2); display: inline-flex; align-items: center; justify-content: center; }
 .nav-btn.active .nav-count { background: var(--blue-soft); color: var(--blue); }
 
 .topbar-actions { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
 .icon-pill {
-  height: 40px; min-width: 40px; padding: 0 11px; border-radius: var(--r-pill);
+  position: relative;
+  height: 40px; min-width: 40px; padding: 0 12px; border-radius: var(--r-pill);
   border: 1px solid var(--glass-border); background: var(--glass-dock); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-  box-shadow: var(--dock-shadow); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600;
+  box-shadow: var(--dock-shadow); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 620;
   display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; white-space: nowrap;
-  transition: transform 0.2s var(--spring);
+  transition: transform 0.2s var(--spring), background 0.2s;
 }
 .icon-pill:hover { transform: scale(1.04); }
 .icon-pill:active { transform: scale(0.95); }
-.icon-pill.helium { background: linear-gradient(135deg, rgba(0,102,214,0.22), rgba(11,122,126,0.20)); color: var(--blue); }
+.icon-pill.helium {
+  background: linear-gradient(135deg, rgba(0,113,227,0.18) 0%, rgba(11,122,138,0.16) 100%);
+  color: var(--blue); border-color: rgba(0,113,227,0.28);
+}
+[data-theme="glass-dark"] .icon-pill.helium {
+  background: linear-gradient(135deg, rgba(64,156,255,0.24) 0%, rgba(90,200,250,0.18) 100%);
+  border-color: rgba(90,200,250,0.34);
+}
+.nudge-dot {
+  position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--coral); box-shadow: 0 0 0 2px var(--glass-strong), 0 0 8px var(--coral);
+  pointer-events: none;
+}
+.audio-review-box {
+  margin-top: 12px; padding: 14px 16px; border-radius: 16px;
+  background: var(--blue-soft); border: 0.5px solid rgba(0,113,227,0.18);
+  font-size: 13.5px; line-height: 1.66; color: var(--ink);
+  text-align: left; white-space: pre-wrap;
+}
 
-.view-panel { display: none; animation: viewIn 0.36s var(--spring) both; }
-.view-panel.active { display: block; }
-@keyframes viewIn { from { opacity: 0; transform: translateY(10px) scale(0.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+/* Instant Zero-Blank View Switching */
+.view-panel { display: none; }
+.view-panel.active { display: block; animation: viewGlide 0.22s var(--spring) both; }
+@keyframes viewGlide { from { opacity: 0.92; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Crystalline Liquid Glass Sheet */
+/* True Directional-Rim Apple Liquid Glass Sheet */
 .glass-surface {
-  position: relative; background: var(--glass-bg); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-  border: 1px solid var(--glass-border); border-radius: var(--r-sheet); box-shadow: var(--glass-shadow); padding: 24px 26px;
+  position: relative; background: var(--glass-bg);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-border); border-radius: var(--r-sheet);
+  box-shadow: var(--glass-shadow); padding: 24px 26px; overflow: hidden;
 }
+/* Specular Top-Left Caustic Sheen + Subtle Pointer-Tracking Gleam */
 .glass-surface::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(125deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 36%); opacity: 0.7;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(520px circle at var(--mx, 18%) var(--my, 12%), rgba(255,255,255,0.34) 0%, transparent 56%),
+    linear-gradient(132deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 42%);
 }
-[data-theme="glass-dark"] .glass-surface::before { background: linear-gradient(125deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 36%); }
-[data-theme="flat-light"] .glass-surface::before { display: none; }
+/* Razor-Sharp Directional Fresnel Glass Rim */
+.glass-surface::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 0;
+  background: var(--rim-grad);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.9;
+}
+[data-theme="glass-dark"] .glass-surface::before {
+  background:
+    radial-gradient(520px circle at var(--mx, 18%) var(--my, 12%), rgba(160,210,255,0.11) 0%, transparent 56%),
+    linear-gradient(132deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 40%);
+}
+[data-theme="flat-light"] .glass-surface::before,
+[data-theme="flat-light"] .glass-surface::after { display: none; }
 .glass-surface > * { position: relative; z-index: 1; }
 
 .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
-.kicker { font-size: 11.5px; font-weight: 660; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); margin-bottom: 4px; }
-.page-title { margin: 0; font-size: 26px; font-weight: 710; letter-spacing: -0.03em; line-height: 1.15; }
-.card-title { margin: 0; font-size: 16.5px; font-weight: 660; letter-spacing: -0.02em; }
-.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.kicker { font-size: 11px; font-weight: 680; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 4px; }
+.page-title { margin: 0; font-size: 26px; font-weight: 720; letter-spacing: -0.032em; line-height: 1.15; }
+.card-title { margin: 0; font-size: 16.5px; font-weight: 670; letter-spacing: -0.022em; }
+.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.48; }
 .head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 
-.inset-list { background: var(--glass-inset); border-radius: var(--r-group); overflow: hidden; }
-.inset-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 15px; position: relative; transition: background 0.18s; }
+/* Etched Recessed Glass Wells */
+.inset-list {
+  background: var(--glass-inset); border-radius: var(--r-group); overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(12, 24, 48, 0.05), 0 0.5px 0 rgba(255,255,255,0.55);
+}
+[data-theme="glass-dark"] .inset-list { box-shadow: inset 0 1px 3px rgba(0,0,0,0.28), 0 0.5px 0 rgba(255,255,255,0.08); }
+.inset-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 15px; position: relative; transition: background 0.16s; }
 .inset-row + .inset-row::before { content: ""; position: absolute; top: 0; left: 15px; right: 15px; height: 0.5px; background: var(--hairline-strong); }
 .inset-row:hover { background: var(--glass-inset-hover); }
 .inset-row-col { flex-direction: column; align-items: stretch; gap: 8px; }
 .inset-row.clickable { cursor: pointer; }
 .inset-row.selected { background: var(--blue-soft); }
+.inset-row.opt-ok { background: var(--green-soft); color: var(--green); font-weight: 620; }
+.inset-row.opt-bad { background: var(--coral-soft); color: var(--coral); font-weight: 620; }
 
-/* Buttons & Controls */
+/* Liquid Glass Pill Buttons & Controls */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 36px; padding: 0 15px; border-radius: var(--r-pill);
   border: 0.5px solid var(--glass-border); background: var(--glass-subtle); color: var(--ink);
-  font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45); transition: transform 0.16s var(--spring), background 0.2s;
+  font-family: inherit; font-size: 13px; font-weight: 610; letter-spacing: -0.01em; cursor: pointer; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 6px -2px rgba(14,34,72,0.08);
+  transition: transform 0.16s var(--spring), background 0.18s, box-shadow 0.18s;
 }
+[data-theme="glass-dark"] .btn { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 8px rgba(0,0,0,0.24); }
 .btn:hover { background: var(--glass-subtle-hover); }
 .btn:active { transform: scale(0.96); }
-.btn-primary { background: linear-gradient(180deg, #1682F6 0%, #0066D6 100%); color: #FFF; border-color: rgba(255,255,255,0.28); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 20px -6px rgba(0,102,214,0.52); }
-.btn-primary:hover { background: linear-gradient(180deg, #258EFF 0%, #0A74E6 100%); color: #FFF; }
-.btn-dark { background: var(--ink); color: #FFF; border-color: transparent; }
+.btn-primary {
+  background: linear-gradient(180deg, #1F8BFF 0%, #0071E3 100%); color: #FFF; border-color: rgba(255,255,255,0.32);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 10px 22px -7px rgba(0,113,227,0.52);
+}
+.btn-primary:hover { background: linear-gradient(180deg, #3396FF 0%, #0A7CF0 100%); color: #FFF; }
+.btn-dark { background: var(--ink); color: #FFF; border-color: transparent; box-shadow: 0 6px 16px -6px rgba(11,18,32,0.40); }
 .btn-dark:hover { background: var(--ink); opacity: 0.90; color: #FFF; }
-[data-theme="glass-dark"] .btn-dark, [data-theme="glass-dark"] .btn-dark:hover { background: rgba(255,255,255,0.92); color: #0B101C; }
-.btn-green { background: var(--green-soft); color: var(--green); border-color: rgba(20,131,68,0.22); }
-.btn-green:hover { background: rgba(20, 131, 68, 0.22); color: var(--green); }
-.btn-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(185,107,8,0.22); }
-.btn-amber:hover { background: rgba(185, 107, 8, 0.22); color: var(--amber); }
-.btn-coral { background: var(--coral-soft); color: var(--coral); border-color: rgba(200,54,43,0.22); }
-.btn-coral:hover { background: rgba(200, 54, 43, 0.22); color: var(--coral); }
-.btn-teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(11,122,126,0.22); }
-.btn-teal:hover { background: rgba(11, 122, 126, 0.22); color: var(--teal); }
+[data-theme="glass-dark"] .btn-dark, [data-theme="glass-dark"] .btn-dark:hover { background: rgba(255,255,255,0.92); color: #0B1220; }
+.btn-green { background: var(--green-soft); color: var(--green); border-color: rgba(22,128,70,0.22); }
+.btn-green:hover { background: rgba(22, 128, 70, 0.21); color: var(--green); }
+.btn-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(185,112,14,0.24); }
+.btn-amber:hover { background: rgba(185, 112, 14, 0.22); color: var(--amber); }
+.btn-coral { background: var(--coral-soft); color: var(--coral); border-color: rgba(212,52,41,0.24); }
+.btn-coral:hover { background: rgba(212, 52, 41, 0.20); color: var(--coral); }
+.btn-teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(11,122,138,0.24); }
+.btn-teal:hover { background: rgba(11, 122, 138, 0.21); color: var(--teal); }
+.btn-helium {
+  background: linear-gradient(135deg, rgba(0,113,227,0.15) 0%, rgba(11,122,138,0.14) 100%);
+  color: var(--blue); border-color: rgba(0,113,227,0.28);
+}
+.btn-helium:hover { background: linear-gradient(135deg, rgba(0,113,227,0.24) 0%, rgba(11,122,138,0.22) 100%); color: var(--blue); }
+[data-theme="glass-dark"] .btn-helium {
+  background: linear-gradient(135deg, rgba(64,156,255,0.24) 0%, rgba(90,200,250,0.18) 100%);
+  color: #7CC4FF; border-color: rgba(90,200,250,0.34);
+}
 .btn-sm { height: 30px; padding: 0 12px; font-size: 12.5px; }
-.btn-xs { height: 25px; padding: 0 9px; font-size: 11.5px; }
+.btn-xs { height: 26px; padding: 0 10px; font-size: 11.5px; }
 .btn-icon { width: 34px; height: 34px; padding: 0; }
 
-.segmented { display: inline-flex; align-items: center; padding: 3px; border-radius: var(--r-pill); background: var(--glass-subtle); border: 0.5px solid var(--glass-border); gap: 2px; flex-wrap: wrap; }
-.seg-btn { border: 0; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 12.5px; font-weight: 560; height: 30px; padding: 0 13px; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: all 0.24s var(--spring); }
+.segmented {
+  display: inline-flex; align-items: center; padding: 3px; border-radius: var(--r-pill);
+  background: var(--glass-subtle); border: 0.5px solid var(--glass-border); gap: 2px; flex-wrap: wrap;
+  box-shadow: inset 0 1px 2px rgba(12,24,48,0.06);
+}
+.seg-btn { border: 0; background: transparent; color: var(--ink-2); font-family: inherit; font-size: 12.5px; font-weight: 560; height: 30px; padding: 0 13px; border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: all 0.22s var(--spring); }
 .seg-btn:hover { color: var(--ink); }
 .seg-btn.active { background: var(--glass-thumb); color: var(--ink); font-weight: 650; box-shadow: var(--thumb-shadow); }
 
@@ -261,9 +366,9 @@ html, body {
 .pill-chip { height: 28px; padding: 0 12px; border-radius: var(--r-pill); border: 0.5px solid var(--glass-border); background: var(--glass-subtle); color: var(--ink-2); font-family: inherit; font-size: 12px; font-weight: 560; cursor: pointer; white-space: nowrap; transition: all 0.18s var(--spring); }
 .pill-chip:hover { color: var(--ink); background: var(--glass-subtle-hover); }
 .pill-chip.active { background: var(--ink); color: #FFF; border-color: transparent; }
-[data-theme="glass-dark"] .pill-chip.active { background: rgba(255,255,255,0.92); color: #0B101C; }
+[data-theme="glass-dark"] .pill-chip.active { background: rgba(255,255,255,0.92); color: #0B1220; }
 
-.tag-mini { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; background: var(--glass-subtle); color: var(--ink-2); }
+.tag-mini { display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill); font-size: 11px; font-weight: 620; background: var(--glass-subtle); color: var(--ink-2); }
 .tag-mini.blue { background: var(--blue-soft); color: var(--blue); }
 .tag-mini.green { background: var(--green-soft); color: var(--green); }
 .tag-mini.amber { background: var(--amber-soft); color: var(--amber); }
@@ -281,16 +386,16 @@ html, body {
 
 /* TAB 1: TODAY */
 .today-hero { display: grid; grid-template-columns: 1.35fr 0.65fr; align-items: center; gap: 24px; margin-bottom: 18px; padding: 28px 32px; }
-.today-title { margin: 4px 0 10px; font-size: clamp(25px, 3vw, 33px); font-weight: 720; letter-spacing: -0.03em; line-height: 1.18; }
-.today-desc { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.6; max-width: 560px; }
+.today-title { margin: 4px 0 10px; font-size: clamp(25px, 3vw, 33px); font-weight: 730; letter-spacing: -0.032em; line-height: 1.18; }
+.today-desc { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.62; max-width: 560px; }
 .rings-panel { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-.rings-svg { width: 168px; height: 168px; transform: rotate(-90deg); }
+.rings-svg { width: 168px; height: 168px; transform: rotate(-90deg); filter: drop-shadow(0 6px 14px rgba(0,113,227,0.14)); }
 .rings-legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 11.5px; color: var(--ink-2); }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
 .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 20px; margin-top: 18px; border-top: 0.5px solid var(--hairline-strong); grid-column: 1 / -1; }
 .stat-item { position: relative; text-align: center; padding: 0 14px; }
 .stat-item + .stat-item::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 0.5px; background: var(--hairline-strong); }
-.stat-val { font-size: 28px; font-weight: 710; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.stat-val { font-size: 29px; font-weight: 720; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
 .stat-label { font-size: 12px; color: var(--ink-3); margin-top: 4px; }
 .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; margin-bottom: 18px; align-items: start; }
 
@@ -298,18 +403,18 @@ html, body {
 .studio-split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
 .studio-split > * { min-width: 0; max-width: 100%; }
 .playlist-box { max-height: 580px; overflow-y: auto; }
-.lyrics-line { padding: 13px 16px; border-radius: 16px; cursor: pointer; transition: background 0.2s, opacity 0.25s, transform 0.26s var(--spring); }
+.lyrics-line { padding: 13px 16px; border-radius: 16px; cursor: pointer; transition: background 0.2s, opacity 0.22s, transform 0.22s var(--spring); }
 .lyrics-line + .lyrics-line { margin-top: 4px; }
 .lyrics-line:hover { background: var(--glass-subtle); }
-.lyrics-line.active { background: var(--glass-strong); box-shadow: 0 8px 22px -12px rgba(15,30,60,0.16), inset 0 1px 0 rgba(255,255,255,0.65); transform: scale(1.006); }
-.lyrics-line.dim { opacity: 0.54; }
-.lyrics-en { font-size: 17.5px; font-weight: 560; line-height: 1.52; letter-spacing: -0.012em; }
-.lyrics-line.active .lyrics-en { font-size: 19.5px; font-weight: 650; }
-.lyrics-zh { font-size: 13px; color: var(--ink-2); margin-top: 5px; line-height: 1.45; }
+.lyrics-line.active { background: var(--glass-strong); box-shadow: 0 10px 24px -12px rgba(14,34,72,0.18), inset 0 1px 0 rgba(255,255,255,0.75); transform: scale(1.005); }
+.lyrics-line.dim { opacity: 0.56; }
+.lyrics-en { font-size: 17.5px; font-weight: 560; line-height: 1.54; letter-spacing: -0.012em; }
+.lyrics-line.active .lyrics-en { font-size: 19px; font-weight: 650; }
+.lyrics-zh { font-size: 13px; color: var(--ink-2); margin-top: 5px; line-height: 1.48; }
 .lyrics-phon { font-family: var(--font-mono); font-size: 11.5px; color: var(--teal); margin-top: 4px; }
 .blur-blind { filter: blur(6px); user-select: none; }
 .phrase-hl { display: inline; padding: 1px 6px; border-radius: 7px; background: var(--blue-soft); color: var(--blue); font-weight: 620; cursor: pointer; }
-.phrase-hl:hover { background: rgba(0,102,214,0.22); }
+.phrase-hl:hover { background: rgba(0,113,227,0.22); }
 .cloze-input { display: inline-block; width: 112px; max-width: 45vw; font-family: inherit; font-size: 16px; font-weight: 620; color: var(--ink); background: transparent; border: 0; border-bottom: 2px solid var(--blue); padding: 1px 4px; margin: 0 3px; text-align: center; outline: none; }
 .cloze-input.ok { border-color: var(--green); color: var(--green); }
 .cloze-input.bad { border-color: var(--coral); color: var(--coral); }
@@ -323,7 +428,7 @@ html, body {
 
 /* TAB 3: SPEAKING */
 .mission-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px; border-radius: 16px; background: var(--glass-inset); margin-bottom: 12px; }
-.mission-chip { display: inline-flex; align-items: center; gap: 5px; height: 27px; padding: 0 11px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; background: var(--blue-soft); color: var(--blue); }
+.mission-chip { display: inline-flex; align-items: center; gap: 5px; height: 27px; padding: 0 11px; border-radius: var(--r-pill); font-size: 12px; font-weight: 610; background: var(--blue-soft); color: var(--blue); }
 .mission-chip.hit { background: var(--green-soft); color: var(--green); }
 
 .chat-shell { display: flex; flex-direction: column; min-height: 480px; }
@@ -331,58 +436,68 @@ html, body {
 .bubble-row { display: flex; flex-direction: column; max-width: 80%; gap: 4px; }
 .bubble-row.ai { align-self: flex-start; }
 .bubble-row.user { align-self: flex-end; align-items: flex-end; }
-.bubble { padding: 12px 16px; font-size: 14.5px; line-height: 1.55; border-radius: 20px; }
-.bubble-row.ai .bubble { background: var(--glass-strong); color: var(--ink); border-bottom-left-radius: 6px; border: 0.5px solid var(--glass-border); box-shadow: 0 4px 14px -6px rgba(15,30,60,0.12); }
-.bubble-row.user .bubble { background: linear-gradient(180deg, #1682F6 0%, #0066D6 100%); color: #FFF; border-bottom-right-radius: 6px; box-shadow: 0 8px 18px -6px rgba(0,102,214,0.45); }
+.bubble { padding: 12px 16px; font-size: 14.5px; line-height: 1.56; border-radius: 20px; }
+.bubble-row.ai .bubble { background: var(--glass-strong); color: var(--ink); border-bottom-left-radius: 6px; border: 0.5px solid var(--glass-border); box-shadow: 0 4px 14px -6px rgba(14,34,72,0.12); }
+.bubble-row.user .bubble { background: linear-gradient(180deg, #1F8BFF 0%, #0071E3 100%); color: #FFF; border-bottom-right-radius: 6px; box-shadow: 0 8px 18px -6px rgba(0,113,227,0.45); }
 .bubble-meta { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--ink-3); padding: 0 4px; }
 .composer-bar { display: flex; align-items: flex-end; gap: 8px; padding: 8px; border-radius: 22px; background: var(--glass-inset); border: 0.5px solid var(--glass-border); }
 .composer-bar textarea { flex: 1; border: 0; background: transparent; color: var(--ink); font-family: inherit; font-size: 14px; line-height: 1.45; resize: none; padding: 6px 8px; outline: none; max-height: 110px; }
 
 .diff-ins { background: var(--green-soft); color: var(--green); padding: 0 4px; border-radius: 5px; font-weight: 620; }
 .diff-del { background: var(--coral-soft); color: var(--coral); text-decoration: line-through; padding: 0 4px; border-radius: 5px; }
-.cue-clock { font-size: 54px; font-weight: 710; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
+.cue-clock { font-size: 54px; font-weight: 720; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1; }
 
-/* TAB 4: READING & WRITING */
+/* TAB 4: READING & WRITING — Fixed BOTH .syn-* AND .syntax-* class schemes! */
 .reading-sheet { max-width: 72ch; margin: 0 auto; }
-.reading-prose { font-family: var(--font-serif); font-size: 18px; line-height: 1.85; color: var(--ink); }
+.reading-prose { font-family: var(--font-serif); font-size: 18px; line-height: 1.86; color: var(--ink); }
 .reading-prose p { margin: 0 0 18px; }
-.syntax-on .syn-subj { background: rgba(0,102,214,0.15); border-bottom: 2px solid var(--blue); border-radius: 4px; padding: 0 2px; }
-.syntax-on .syn-verb { background: rgba(185,107,8,0.17); border-bottom: 2px solid var(--amber); border-radius: 4px; padding: 0 2px; }
-.syntax-on .syn-clause { background: rgba(20,131,68,0.14); border-bottom: 1.5px dashed var(--green); border-radius: 4px; padding: 0 2px; }
+.syntax-on .syn-subj, .syntax-on .syntax-subj { background: rgba(0,113,227,0.14); border-bottom: 2px solid var(--blue); border-radius: 4px; padding: 0 3px; }
+.syntax-on .syn-verb, .syntax-on .syntax-verb { background: rgba(185,112,14,0.16); border-bottom: 2px solid var(--amber); border-radius: 4px; padding: 0 3px; }
+.syntax-on .syn-clause, .syntax-on .syntax-clause { background: rgba(22,128,70,0.13); border-bottom: 1.5px dashed var(--green); border-radius: 4px; padding: 0 3px; }
 .writing-sheet { font-family: var(--font-serif); font-size: 16.5px; line-height: 1.8; min-height: 230px; padding: 18px 20px; border-radius: var(--r-group); background: var(--glass-strong); border: 1px solid var(--glass-border); width: 100%; color: var(--ink); outline: none; resize: vertical; }
 .writing-sheet:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
 
 /* TAB 5: 3D-FLIP FSRS */
 .flip-stage { perspective: 1400px; max-width: 620px; margin: 14px auto 18px; }
-.flip-card { position: relative; width: 100%; min-height: 270px; transform-style: preserve-3d; transition: transform 0.6s var(--spring); cursor: pointer; }
+.flip-card { position: relative; width: 100%; min-height: 290px; transform-style: preserve-3d; transition: transform 0.56s var(--spring); cursor: pointer; }
 .flip-card.flipped { transform: rotateY(180deg); }
 .flip-face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   border-radius: var(--r-sheet); background: var(--glass-strong); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy);
   border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-  padding: 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 28px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
 }
 .flip-back { transform: rotateY(180deg); }
 .fsrs-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 620px; margin: 0 auto; }
-.fsrs-btn { border: 0.5px solid var(--glass-border); border-radius: 16px; padding: 12px 8px; font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; transition: transform 0.16s var(--spring); }
-.fsrs-btn:hover { transform: translateY(-2px); }
+.fsrs-btn {
+  border: 0.5px solid var(--glass-border); border-radius: 18px; padding: 12px 8px;
+  font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 12px -4px rgba(14,34,72,0.10);
+  transition: transform 0.16s var(--spring), filter 0.18s;
+}
+[data-theme="glass-dark"] .fsrs-btn { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 6px 16px rgba(0,0,0,0.32); }
+.fsrs-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
 
 /* Drawers, Modals & Toast */
-.sheet-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(10,18,34,0.28); backdrop-filter: blur(8px); display: none; justify-content: flex-end; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(10,18,34,0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; justify-content: flex-end; }
 .sheet-backdrop.open { display: flex; }
 .slide-sheet {
   width: min(440px, 100vw); height: 100%; padding: 24px; overflow-y: auto;
   background: var(--glass-strong); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy);
   border-left: 1px solid var(--glass-border); box-shadow: -20px 0 60px -18px rgba(0,0,0,0.28);
-  animation: slideR 0.34s var(--spring) both; display: flex; flex-direction: column;
+  animation: slideR 0.30s var(--spring) both; display: flex; flex-direction: column;
 }
 @keyframes slideR { from { transform: translateX(100%); } to { transform: translateX(0); } }
-.backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(10,18,34,0.34); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
+.backdrop { position: fixed; inset: 0; z-index: 120; background: rgba(10,18,34,0.34); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
 .backdrop.open { display: flex; }
 .modal-card { width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto; padding: 24px 26px; background: var(--glass-strong); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy); border: 1px solid var(--glass-border); border-radius: var(--r-sheet); box-shadow: 0 26px 64px -16px rgba(0,0,0,0.34); }
-.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 220; padding: 10px 18px; border-radius: var(--r-pill); background: var(--ink); color: #FFF; font-size: 13px; font-weight: 560; opacity: 0; pointer-events: none; transition: all 0.25s var(--spring); white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
-[data-theme="glass-dark"] .toast { background: rgba(255,255,255,0.94); color: #0B101C; }
+.toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 220; padding: 10px 18px; border-radius: var(--r-pill); background: var(--ink); color: #FFF; font-size: 13px; font-weight: 560; opacity: 0; pointer-events: none; transition: all 0.24s var(--spring); white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; box-shadow: 0 12px 30px -8px rgba(0,0,0,0.36); }
+[data-theme="glass-dark"] .toast { background: rgba(255,255,255,0.94); color: #0B1220; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  .view-panel.active, .slide-sheet, .flip-card { animation: none !important; transition-duration: 0.01ms !important; }
+}
 
 @media (max-width: 960px) {
   .today-hero, .grid-2, .studio-split { grid-template-columns: 1fr; }
@@ -478,6 +593,7 @@ html, body {
         </button>
         <button class="icon-pill" id="btnSettings" type="button" title="语音引擎、Helium API 与数据">
           <svg class="ico ico-sm"><use href="#i-settings"/></svg>
+          <span id="backupNudgeDot" class="nudge-dot hidden" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -604,12 +720,13 @@ html, body {
 
             <div id="lyricsBox"></div>
 
-            <!-- Shadowing with REAL AnalyserNode Live Mic Waveform -->
+            <!-- Shadowing with REAL AnalyserNode Live Mic Waveform + Helium Multimodal Audio Review -->
             <div id="shadowBox" class="hidden" style="margin-top:16px;padding-top:14px;border-top:0.5px solid var(--hairline-strong);">
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
                 <div class="pill-row">
                   <button id="btnShadowRec" class="btn btn-coral btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>录跟读并看声波</span></button>
                   <button id="btnShadowPlayMine" class="btn btn-sm hidden" type="button">听我的录音对比</button>
+                  <button id="btnShadowHelium" class="btn btn-helium btn-sm hidden" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音评发音</span></button>
                 </div>
                 <label style="font-size:12.5px;color:var(--ink-2);">停顿间隙
                   <select id="selShadowGap" class="select" style="padding:4px 8px;font-size:12px;">
@@ -618,6 +735,7 @@ html, body {
                 </label>
               </div>
               <canvas id="shadowWave" class="mic-wave"></canvas>
+              <div id="shadowReviewBox" class="audio-review-box hidden"></div>
             </div>
 
             <div id="clozeActions" class="hidden" style="margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
@@ -722,6 +840,9 @@ html, body {
             <button id="btnDrillPrev" class="btn btn-sm" type="button">上一句</button>
             <button id="btnDrillListen" class="btn btn-primary btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>听原声示范</span></button>
             <button id="btnDrillRecord" class="btn btn-coral btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>语音跟读评测</span></button>
+            <button id="btnDrillAudioRec" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>录制真声</span></button>
+            <button id="btnDrillPlayMine" class="btn btn-sm hidden" type="button">听我读</button>
+            <button id="btnDrillHelium" class="btn btn-helium btn-sm hidden" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音评发音</span></button>
             <button id="btnDrillNext" class="btn btn-sm" type="button">下一句</button>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:12px;">
@@ -729,6 +850,7 @@ html, body {
             <button id="btnDrillScore" class="btn btn-dark btn-sm" type="button" style="height:38px;">比对打分</button>
           </div>
           <div id="drillResultBox" class="hidden" style="padding:14px 16px;border-radius:16px;background:var(--glass-inset);font-size:14px;line-height:1.65;"></div>
+          <div id="drillAudioReviewBox" class="audio-review-box hidden"></div>
         </div>
       </div>
 
@@ -767,7 +889,9 @@ html, body {
               <button id="btnCueSpeak" class="btn btn-dark" type="button">直接计时开讲</button>
               <button id="btnCueStop" class="btn btn-coral hidden" type="button">停止</button>
               <button id="btnCuePlay" class="btn btn-green hidden" type="button">回放录音</button>
+              <button id="btnCueHelium" class="btn btn-helium hidden" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音批改</span></button>
             </div>
+            <div id="cueReviewBox" class="audio-review-box hidden" style="max-width:560px;margin:14px auto 0;"></div>
           </div>
         </div>
       </div>
@@ -887,8 +1011,13 @@ html, body {
                 <span id="fcTrack" class="tag-mini blue" style="margin-bottom:14px;">TRACK</span>
                 <div id="fcFrontText" style="font-size:27px;font-weight:710;letter-spacing:-0.025em;line-height:1.3;"></div>
                 <div id="fcPhonetic" style="font-family:var(--font-mono);font-size:13px;color:var(--teal);margin-top:8px;"></div>
-                <div id="fcClozeWrap" class="hidden" style="margin-top:14px;width:100%;max-width:320px;">
-                  <input id="fcClozeInput" class="input" type="text" placeholder="键入对应英文语块…" style="width:100%;text-align:center;" />
+                <div id="fcClozeWrap" class="hidden" style="margin-top:14px;width:100%;max-width:360px;">
+                  <div style="display:flex;gap:6px;align-items:center;">
+                    <input id="fcClozeInput" class="input" type="text" placeholder="键入对应英文语块后按 Enter…" style="flex:1;text-align:center;" />
+                    <button id="btnFcClozeCheck" class="btn btn-primary btn-sm" type="button">核对</button>
+                    <button id="btnFcClozeHint" class="btn btn-sm" type="button" title="首词提示">提示</button>
+                  </div>
+                  <div id="fcClozeFb" style="font-size:12.5px;min-height:18px;margin-top:7px;font-weight:600;"></div>
                 </div>
                 <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
                   <button id="btnFcSpeak" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>朗读 (A)</span></button>
@@ -1011,25 +1140,30 @@ html, body {
         <button class="seg-btn" data-th="flat-light" type="button" style="flex:1;">极简扁平</button>
       </div>
 
-      <div class="kicker" style="margin-bottom:8px;">自然人声引擎（精选高拟真音色，不堆砌机械音）</div>
+      <div class="kicker" style="margin-bottom:8px;">自然人声引擎（精选高拟真音色 · 本地缓存零延迟）</div>
       <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
         <select id="selTtsEngine" class="select">
-          <option value="auto">智能优选（有 Gemini Key 时自动用 3.8 Flash 神经真人声）</option>
-          <option value="gemini-tts">强制 Gemini 神经人声（gemini-3.8-flash-tts）</option>
+          <option value="auto">智能优选（有 Gemini Key 时自动用神经真人声 + 本地缓存）</option>
+          <option value="gemini-tts">强制 Gemini 神经人声（2.5 Flash TTS）</option>
           <option value="browser">精选系统自然人声（离线可用）</option>
         </select>
         <select id="selGeminiVoice" class="select">
           <option value="Kore">Kore · 知性自然美音（语气连读流畅）</option>
           <option value="Puck">Puck · 温暖叙事英音（自然呼吸感）</option>
           <option value="Aoede">Aoede · 从容评委/面试官女声</option>
+          <option value="Zephyr">Zephyr · 明朗播客自然男声</option>
         </select>
         <select id="selVoice" class="select" aria-label="本地精选自然发音人"></select>
-        <button id="btnTestVoice" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>试听自然连读示范</span></button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button id="btnTestVoice" class="btn btn-sm" type="button" style="flex:1;"><svg class="ico ico-sm"><use href="#i-volume"/></svg><span>试听自然连读示范</span></button>
+          <button id="btnClearTtsCache" class="btn btn-sm" type="button" title="清理本地 IndexedDB 真声音频缓存">清缓存</button>
+        </div>
+        <div id="ttsCacheInfo" style="font-size:11.5px;color:var(--ink-3);">本地真声缓存：0 条 · 二次播放零延迟零额度</div>
       </div>
 
       <div class="kicker" style="margin-bottom:6px;">免费 Gemini Helium API / OpenAI 兼容接口</div>
       <p style="font-size:12px;color:var(--ink-2);margin:0 0 10px;line-height:1.5;">
-        支持 Google AI Studio 免费额度调用 <strong>gemini-helium</strong>（及同 Key 驱动神经 TTS），密钥仅保存在你的本地浏览器。
+        支持 Google AI Studio 免费额度调用 <strong>gemini-helium</strong>（及同 Key 驱动神经 TTS 与多模态口语听音批改），密钥仅保存在你的本地浏览器。
       </p>
       <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
         <select id="selAiProvider" class="select">
@@ -1045,15 +1179,16 @@ html, body {
           <option value="medium" selected>Helium 思考深度：Medium（平衡 · 推荐）</option>
           <option value="high">Helium 思考深度：High（深度作文与长难句解析）</option>
         </select>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
           <button id="btnTestApi" class="btn btn-primary btn-sm" type="button" style="flex:1;">测试 API 连接</button>
-          <span id="apiTestStatus" style="font-size:12px;color:var(--ink-2);"></span>
+          <button id="btnSyncSnapKey" class="btn btn-sm" type="button" title="从回神 SnapBack 同步已保存的 Helium API Key">同步回神 Key</button>
         </div>
+        <div id="apiTestStatus" style="font-size:12px;color:var(--ink-2);min-height:16px;"></div>
       </div>
 
       <div class="kicker" style="margin-bottom:8px;">学习数据与题库管理</div>
       <div class="inset-list">
-        <div class="inset-row"><span style="font-size:13.5px;">导出全部进度 JSON</span><button id="btnExportAll" class="btn btn-sm" type="button">导出</button></div>
+        <div class="inset-row"><div><div style="font-size:13.5px;">导出全部进度 JSON</div><div id="backupStatusLabel" style="font-size:11.5px;color:var(--ink-3);">建议每 7 天备份一次以防浏览器清缓存</div></div><button id="btnExportAll" class="btn btn-sm" type="button">导出</button></div>
         <div class="inset-row"><span style="font-size:13.5px;">导入历史进度 JSON</span><button id="btnImportAll" class="btn btn-sm" type="button">导入</button><input id="importAllInput" type="file" accept=".json" class="hidden" /></div>
         <div class="inset-row"><span style="font-size:13.5px;color:var(--coral);">恢复初始全量题库</span><button id="btnResetDemo" class="btn btn-coral btn-sm" type="button">恢复初始</button></div>
       </div>
@@ -1062,9 +1197,10 @@ html, body {
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+
   <script>
-  (() => {
-    "use strict";
+(() => {
+  "use strict";
     const TRACK_META = {
       competition: { label: '国际赛事与海外沟通', short: '国际赛事', cls: 'tb-competition' },
       ielts: { label: '雅思 IELTS', short: 'IELTS', cls: 'tb-ielts' },
@@ -2700,6 +2836,7 @@ const WEAK_WORDS_FULL = [
   { re: /\bstart\b/gi, word: 'start', sugg: ['initiate', 'embark on', 'launch', 'trigger'] }
 ];
 
+
     // ===================================================================
     // MERGED FULL EXPANDED CORPUS (100% Original + Expanded High-Value Data)
     // ===================================================================
@@ -2728,6 +2865,11 @@ const WEAK_WORDS_FULL = [
     const STORAGE_KEY = 'cadence_crystalline_v5_state';
     const LEGACY_KEYS = ['cadence_liquid_v4_state', 'cadence_editorial_v3_state', 'cadence_studio_v2_state'];
 
+    const todayKey = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
     function freshState() {
       return {
         theme: 'glass-light',
@@ -2736,8 +2878,10 @@ const WEAK_WORDS_FULL = [
         materials: ALL_MATERIALS.map(m => ({ ...m })),
         phrases: ALL_PHRASES.map(p => ({ ...p })),
         scores: { listen: 72, speak: 66, read: 75, write: 70 },
+        dailyDate: todayKey(),
         daily: { listen: 0, speak: 0, rw: 0, deck: 0 },
         upgradeDrafts: {},
+        writingDrafts: {},
         showZh: true,
         ttsEngine: 'auto',
         geminiVoice: 'Kore',
@@ -2746,7 +2890,9 @@ const WEAK_WORDS_FULL = [
         aiKey: '',
         aiModel: 'gemini-helium',
         aiBaseUrl: '',
-        thinkingLevel: 'medium'
+        thinkingLevel: 'medium',
+        firstSeenAt: Date.now(),
+        lastBackupAt: 0
       };
     }
 
@@ -2768,9 +2914,12 @@ const WEAK_WORDS_FULL = [
           const existingPhTexts = new Set((m.phrases || []).map(x => String(x.text || '').toLowerCase()));
           ALL_PHRASES.forEach(x => { if (!existingPhTexts.has(x.text.toLowerCase())) m.phrases.push({ ...x }); });
           if (!m.scores) m.scores = base.scores;
-          if (!m.daily) m.daily = base.daily;
+          if (!m.daily || m.dailyDate !== todayKey()) { m.daily = { listen: 0, speak: 0, rw: 0, deck: 0 }; m.dailyDate = todayKey(); }
           if (!m.upgradeDrafts) m.upgradeDrafts = {};
+          if (!m.writingDrafts) m.writingDrafts = {};
           if (typeof m.showZh !== 'boolean') m.showZh = true;
+          if (!m.firstSeenAt) m.firstSeenAt = Date.now();
+          if (typeof m.lastBackupAt !== 'number') m.lastBackupAt = 0;
           return m;
         }
       } catch (e) {}
@@ -2809,33 +2958,40 @@ const WEAK_WORDS_FULL = [
         ? `神经人声 · ${state.geminiVoice}` : '精选自然人声';
     }
 
-    async function callByokAi(systemPrompt, userPrompt, temp = 0.6) {
+    async function callByokAi(systemPrompt, userPrompt, temp = 0.6, audioPart = null) {
       const key = (state.aiKey || '').trim();
       if (!key || state.aiProvider === 'local') return null;
 
       if (state.aiProvider === 'gemini-helium') {
         const model = (state.aiModel || 'gemini-helium').trim();
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-        const body = {
-          system_instruction: { parts: [{ text: systemPrompt }] },
-          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-          generationConfig: {
-            temperature: temp,
-            maxOutputTokens: 1024,
-            thinkingConfig: { thinkingLevel: state.thinkingLevel || 'medium' }
-          }
+        const parts = [{ text: userPrompt }];
+        if (audioPart && audioPart.data) parts.push({ inline_data: audioPart });
+        const sendReq = async (includeThinking) => {
+          const genCfg = { temperature: temp, maxOutputTokens: audioPart ? 1600 : 1200 };
+          if (includeThinking) genCfg.thinkingConfig = { thinkingLevel: state.thinkingLevel || 'medium' };
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: 'user', parts }],
+              generationConfig: genCfg
+            })
+          });
         };
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-          body: JSON.stringify(body)
-        });
+        let res = await sendReq(true);
+        if (!res.ok && res.status === 400) {
+          const errTxt = await res.text().catch(() => '');
+          if (/thinking/i.test(errTxt)) res = await sendReq(false);
+          else throw new Error(`Helium API 400: ${errTxt.slice(0, 140)}`);
+        }
         if (!res.ok) {
           const errTxt = await res.text().catch(() => '');
           throw new Error(`Helium API ${res.status}: ${errTxt.slice(0, 140)}`);
         }
         const data = await res.json();
-        const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+        const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
         if (!text) throw new Error('Empty response from Gemini Helium');
         return text;
       } else {
@@ -2858,6 +3014,7 @@ const WEAK_WORDS_FULL = [
     $('btnTestApi').addEventListener('click', async () => {
       if (!hasLiveAi()) { $('apiTestStatus').textContent = '请先粘贴 API Key'; return; }
       $('apiTestStatus').textContent = '连接测试中…';
+      $('apiTestStatus').style.color = 'var(--ink-2)';
       const t0 = performance.now();
       try {
         const reply = await callByokAi('Reply with exactly: OK', 'Ping', 0.1);
@@ -2867,17 +3024,121 @@ const WEAK_WORDS_FULL = [
         updateEngineBadge();
         showToast(`API 连接成功：${reply.slice(0, 24)}`);
       } catch (err) {
-        $('apiTestStatus').textContent = '失败：' + err.message.slice(0, 42);
+        $('apiTestStatus').textContent = '失败：' + err.message.slice(0, 56);
         $('apiTestStatus').style.color = 'var(--coral)';
       }
     });
 
+    $('btnSyncSnapKey')?.addEventListener('click', () => {
+      try {
+        const raw = localStorage.getItem('snapback_crystalline_v5_state');
+        if (!raw) return showToast('未在同域浏览器找到回神 SnapBack 的已存 Key');
+        const snap = JSON.parse(raw);
+        if (!snap?.aiKey) return showToast('回神 SnapBack 中尚未填写 API Key');
+        state.aiProvider = snap.aiProvider || 'gemini-helium';
+        state.aiKey = snap.aiKey;
+        state.aiModel = snap.aiModel || 'gemini-helium';
+        state.aiBaseUrl = snap.aiBaseUrl || '';
+        state.thinkingLevel = snap.thinkingLevel || 'medium';
+        $('selAiProvider').value = state.aiProvider;
+        $('inpAiKey').value = state.aiKey;
+        $('inpAiModel').value = state.aiModel;
+        $('inpAiBase').value = state.aiBaseUrl;
+        $('selThinking').value = state.thinkingLevel;
+        saveState(); updateEngineBadge(); loadVoices();
+        showToast('已从回神 SnapBack 同步 Helium API 配置');
+      } catch (e) { showToast('读取同步失败'); }
+    });
+
     // ===================================================================
-    // 3-TIER NATURAL HUMAN VOICE ENGINE (Gemini Neural TTS + Curated OS Voices)
+    // 3-TIER NATURAL HUMAN VOICE ENGINE + INDEXEDDB ZERO-LATENCY CACHE
+    // (Clean verbatim TTS input — NEVER leaks prompt instructions aloud!)
     // ===================================================================
+    const TTS_IDB_NAME = 'cadence_tts_cache_db';
+    const TTS_IDB_STORE = 'clips';
+    const TTS_MAX_CLIPS = 300;
     let curatedVoices = [];
     const ttsAudioCache = new Map();
     let activeAudioPlayer = null;
+    let listenStepTimer = null;
+
+    function openTtsDb() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) return reject(new Error('no idb'));
+        const req = indexedDB.open(TTS_IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(TTS_IDB_STORE)) db.createObjectStore(TTS_IDB_STORE, { keyPath: 'key' });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function ttsIdbGet(key) {
+      try {
+        const db = await openTtsDb();
+        return await new Promise(resolve => {
+          const tx = db.transaction(TTS_IDB_STORE, 'readonly');
+          const r = tx.objectStore(TTS_IDB_STORE).get(key);
+          r.onsuccess = () => resolve(r.result?.blob || null);
+          r.onerror = () => resolve(null);
+        });
+      } catch (e) { return null; }
+    }
+    async function ttsIdbPut(key, blob) {
+      try {
+        const db = await openTtsDb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(TTS_IDB_STORE, 'readwrite');
+          tx.objectStore(TTS_IDB_STORE).put({ key, blob, createdAt: Date.now() });
+          tx.oncomplete = resolve; tx.onerror = reject;
+        });
+        // Prune oldest clips if cache exceeds cap
+        const tx2 = db.transaction(TTS_IDB_STORE, 'readwrite');
+        const store = tx2.objectStore(TTS_IDB_STORE);
+        const allReq = store.getAll();
+        allReq.onsuccess = () => {
+          const rows = allReq.result || [];
+          if (rows.length > TTS_MAX_CLIPS) {
+            rows.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+            rows.slice(0, rows.length - TTS_MAX_CLIPS).forEach(r => store.delete(r.key));
+          }
+        };
+        refreshTtsCacheInfo();
+      } catch (e) {}
+    }
+    async function ttsIdbCount() {
+      try {
+        const db = await openTtsDb();
+        return await new Promise(resolve => {
+          const tx = db.transaction(TTS_IDB_STORE, 'readonly');
+          const r = tx.objectStore(TTS_IDB_STORE).count();
+          r.onsuccess = () => resolve(r.result || 0);
+          r.onerror = () => resolve(0);
+        });
+      } catch (e) { return 0; }
+    }
+    async function ttsIdbClear() {
+      ttsAudioCache.forEach(url => { try { URL.revokeObjectURL(url); } catch (e) {} });
+      ttsAudioCache.clear();
+      try {
+        const db = await openTtsDb();
+        await new Promise(resolve => {
+          const tx = db.transaction(TTS_IDB_STORE, 'readwrite');
+          tx.objectStore(TTS_IDB_STORE).clear();
+          tx.oncomplete = resolve; tx.onerror = resolve;
+        });
+      } catch (e) {}
+      refreshTtsCacheInfo();
+    }
+    async function refreshTtsCacheInfo() {
+      const cnt = await ttsIdbCount();
+      if ($('ttsCacheInfo')) $('ttsCacheInfo').textContent = `本地真声缓存：${cnt} 条 · 二次播放零延迟、零额度且离线可用`;
+    }
+    $('btnClearTtsCache')?.addEventListener('click', async () => {
+      await ttsIdbClear();
+      showToast('已清理本地 TTS 真声音频缓存');
+    });
 
     function scoreVoiceNaturalness(v) {
       const n = (v.name || '').toLowerCase();
@@ -2892,7 +3153,7 @@ const WEAK_WORDS_FULL = [
 
     function loadVoices() {
       if (!('speechSynthesis' in window)) {
-        $('voiceCountLabel').textContent = '支持接入 Gemini 3.8 神经真人声';
+        $('voiceCountLabel').textContent = '支持接入 Gemini 神经真人声';
         return;
       }
       const allEn = (window.speechSynthesis.getVoices() || []).filter(v => /^en/i.test(v.lang));
@@ -2906,20 +3167,22 @@ const WEAK_WORDS_FULL = [
         if (state.voiceName && curatedVoices.some(v => v.name === state.voiceName)) sel.value = state.voiceName;
       }
       $('voiceCountLabel').textContent = hasLiveAi() && state.aiProvider === 'gemini-helium'
-        ? `Gemini 3.8 神经真人声 (${state.geminiVoice}) 就绪`
+        ? `Gemini 神经真人声 (${state.geminiVoice}) 就绪 · 已开启本地缓存`
         : (curatedVoices.length ? `已自动优选 ${curatedVoices.length} 个高自然度人声` : '精选人声就绪');
     }
     if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = loadVoices;
 
-    function pcmBase64ToWavUrl(b64, sampleRate = 24000) {
+    function pcmBase64ToWavBlob(b64, mimeType = '') {
       const bin = atob(b64);
-      // If already a RIFF WAV, wrap directly
-      if (bin.slice(0, 4) === 'RIFF') {
-        const u8 = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
-        return URL.createObjectURL(new Blob([u8], { type: 'audio/wav' }));
+      const u8 = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+      // If already encoded WAV/MP3/OGG/MP4 container, serve directly
+      if (bin.slice(0, 4) === 'RIFF' || /audio\/(wav|mpeg|mp3|ogg|mp4|webm)/i.test(mimeType)) {
+        return new Blob([u8], { type: mimeType || 'audio/wav' });
       }
-      const pcmLen = bin.length;
+      const rateMatch = String(mimeType || '').match(/rate=(\d+)/i);
+      const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+      const pcmLen = u8.length;
       const ab = new ArrayBuffer(44 + pcmLen);
       const dv = new DataView(ab);
       const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
@@ -2927,24 +3190,39 @@ const WEAK_WORDS_FULL = [
       dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
       dv.setUint32(24, sampleRate, true); dv.setUint32(28, sampleRate * 2, true);
       dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, pcmLen, true);
-      const out = new Uint8Array(ab, 44);
-      for (let i = 0; i < pcmLen; i++) out[i] = bin.charCodeAt(i);
-      return URL.createObjectURL(new Blob([ab], { type: 'audio/wav' }));
+      new Uint8Array(ab, 44).set(u8);
+      return new Blob([ab], { type: 'audio/wav' });
     }
 
     async function fetchGeminiTtsUrl(text) {
       const voice = state.geminiVoice || 'Kore';
-      const cacheKey = `${voice}::${text}`;
-      if (ttsAudioCache.has(cacheKey)) return ttsAudioCache.get(cacheKey);
+      const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!cleanText) return null;
+      const cacheKey = `${voice}::${cleanText}`;
+
+      // Tier A: Instant in-memory hit
+      if (ttsAudioCache.has(cacheKey)) {
+        return { url: ttsAudioCache.get(cacheKey), cached: true };
+      }
+      // Tier B: Persistent IndexedDB hit (works offline & saves API quota!)
+      const idbBlob = await ttsIdbGet(cacheKey);
+      if (idbBlob) {
+        const url = URL.createObjectURL(idbBlob);
+        ttsAudioCache.set(cacheKey, url);
+        return { url, cached: true };
+      }
+
       const key = (state.aiKey || '').trim();
-      const models = ['gemini-3.8-flash-tts', 'gemini-2.5-flash-preview-tts'];
+      if (!key) return null;
+      // Send ONLY the clean verbatim target text — NEVER prepend style prompt text that TTS would read aloud!
+      const models = ['gemini-2.5-flash-preview-tts', 'gemini-2.5-pro-preview-tts'];
       for (const m of models) {
         try {
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: `Read naturally with authentic native cadence, smooth connected speech, and warm conversational intonation: ${text}` }] }],
+              contents: [{ parts: [{ text: cleanText }] }],
               generationConfig: {
                 responseModalities: ['AUDIO'],
                 speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } }
@@ -2955,9 +3233,11 @@ const WEAK_WORDS_FULL = [
           const data = await res.json();
           const part = (data.candidates?.[0]?.content?.parts || []).find(p => p.inlineData?.data);
           if (part?.inlineData?.data) {
-            const url = pcmBase64ToWavUrl(part.inlineData.data, 24000);
+            const blob = pcmBase64ToWavBlob(part.inlineData.data, part.inlineData.mimeType || '');
+            const url = URL.createObjectURL(blob);
             ttsAudioCache.set(cacheKey, url);
-            return url;
+            ttsIdbPut(cacheKey, blob);
+            return { url, cached: false };
           }
         } catch (e) {}
       }
@@ -2965,22 +3245,23 @@ const WEAK_WORDS_FULL = [
     }
 
     function stopSpeak() {
+      clearTimeout(listenStepTimer); listenStepTimer = null;
       if (activeAudioPlayer) { try { activeAudioPlayer.pause(); activeAudioPlayer = null; } catch (e) {} }
       if ('speechSynthesis' in window) try { window.speechSynthesis.cancel(); } catch (e) {}
     }
 
     async function speakEn(text, rate = 0.96, onEnd = null) {
       stopSpeak();
-      const clean = String(text || '').trim();
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
       if (!clean) { if (onEnd) onEnd(); return; }
 
-      // Tier 1: Studio Gemini Neural TTS when Google AI Studio key is configured
-      const useGeminiTts = (state.ttsEngine === 'gemini-tts' || state.ttsEngine === 'auto')
-        && state.aiProvider === 'gemini-helium' && (state.aiKey || '').trim();
-      if (useGeminiTts) {
-        const url = await fetchGeminiTtsUrl(clean);
-        if (url) {
-          activeAudioPlayer = new Audio(url);
+      // Tier 1: Studio Gemini Neural TTS (checks local IndexedDB cache first — works offline if cached!)
+      const allowGeminiTts = state.ttsEngine !== 'browser';
+      if (allowGeminiTts && (state.aiProvider === 'gemini-helium' || ttsAudioCache.size > 0)) {
+        const hit = await fetchGeminiTtsUrl(clean);
+        if (hit?.url) {
+          if ($('ttsBadge')) $('ttsBadge').textContent = hit.cached ? `缓存真声 · ${state.geminiVoice}` : `神经人声 · ${state.geminiVoice}`;
+          activeAudioPlayer = new Audio(hit.url);
           activeAudioPlayer.playbackRate = Math.max(0.65, Math.min(1.4, rate));
           activeAudioPlayer.onended = () => { activeAudioPlayer = null; if (onEnd) onEnd(); };
           activeAudioPlayer.onerror = () => { activeAudioPlayer = null; if (onEnd) onEnd(); };
@@ -2997,8 +3278,162 @@ const WEAK_WORDS_FULL = [
       u.pitch = 1.0;
       const picked = curatedVoices.find(v => v.name === state.voiceName) || curatedVoices[0];
       if (picked) u.voice = picked;
-      if (onEnd) u.onend = onEnd;
+      let done = false;
+      const finish = () => { if (!done) { done = true; if (onEnd) onEnd(); } };
+      u.onend = finish;
+      u.onerror = finish;
       window.speechSynthesis.speak(u);
+    }
+
+    // ===================================================================
+    // SHARED MULTIMODAL 16kHz WAV ENCODER & REAL PRONUNCIATION REVIEWER
+    // (Reuses SnapBack's compact WAV channel so Helium hears real English!)
+    // ===================================================================
+    let speakAudioCtx = null;
+    function getSpeakAudioCtx() {
+      if (!speakAudioCtx) speakAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (speakAudioCtx.state === 'suspended') speakAudioCtx.resume().catch(() => {});
+      return speakAudioCtx;
+    }
+
+    function encodeMono16kWavBase64(buf, maxSec = 75) {
+      const targetSr = 16000;
+      const dur = Math.min(buf.duration, maxSec);
+      const outLen = Math.max(1, Math.floor(dur * targetSr));
+      const ratio = buf.sampleRate / targetSr;
+      const numCh = buf.numberOfChannels;
+      const chs = Array.from({ length: numCh }, (_, c) => buf.getChannelData(c));
+      const mono = new Float32Array(outLen);
+      let peak = 0.0001;
+      for (let i = 0; i < outLen; i++) {
+        const pos = i * ratio;
+        const i0 = Math.min(buf.length - 1, Math.floor(pos));
+        const i1 = Math.min(buf.length - 1, i0 + 1);
+        const frac = pos - i0;
+        let sum = 0;
+        for (let c = 0; c < numCh; c++) sum += chs[c][i0] * (1 - frac) + chs[c][i1] * frac;
+        const v = sum / numCh;
+        mono[i] = v;
+        if (Math.abs(v) > peak) peak = Math.abs(v);
+      }
+      const normGain = Math.min(6, 0.90 / peak);
+      const ab = new ArrayBuffer(44 + outLen * 2);
+      const dv = new DataView(ab);
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, 'RIFF'); dv.setUint32(4, 36 + outLen * 2, true); ws(8, 'WAVE'); ws(12, 'fmt ');
+      dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+      dv.setUint32(24, targetSr, true); dv.setUint32(28, targetSr * 2, true);
+      dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, outLen * 2, true);
+      let off = 44;
+      for (let i = 0; i < outLen; i++) {
+        const s = Math.max(-1, Math.min(1, mono[i] * normGain));
+        dv.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+        off += 2;
+      }
+      const bytes = new Uint8Array(ab);
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      return { base64: btoa(bin), durSec: dur, sizeKb: Math.round(bytes.length / 1024) };
+    }
+
+    function analyzeEnglishSpeechLocal(buf, targetText = '') {
+      const ch = buf.getChannelData(0), sr = buf.sampleRate, dur = buf.duration;
+      const win = Math.max(1, Math.floor(sr * 0.04)); // 40ms frames
+      const frames = Math.floor(ch.length / win);
+      const rmsArr = [];
+      let peak = 0, sq = 0;
+      for (let f = 0; f < frames; f++) {
+        let s2 = 0;
+        for (let i = f * win; i < (f + 1) * win; i++) { const v = ch[i]; s2 += v * v; if (Math.abs(v) > peak) peak = Math.abs(v); }
+        const r = Math.sqrt(s2 / win);
+        rmsArr.push(r); sq += r * r;
+      }
+      const meanRms = Math.sqrt(sq / Math.max(1, frames));
+      const peakDb = peak > 0 ? 20 * Math.log10(peak) : -90;
+      const rmsDb = meanRms > 0 ? 20 * Math.log10(meanRms) : -90;
+      const stressContrastDb = Math.max(0, peakDb - rmsDb);
+      const thr = Math.max(0.012, meanRms * 0.34);
+      let activeFrames = 0, pauses = 0, inPause = false, curPause = 0, bursts = 0, prevUp = false;
+      for (let f = 0; f < frames; f++) {
+        const isActive = rmsArr[f] > thr;
+        if (isActive) {
+          activeFrames++;
+          if (inPause && curPause >= 6) pauses++; // >= 240ms noticeable pause
+          inPause = false; curPause = 0;
+        } else {
+          inPause = true; curPause++;
+        }
+        if (f > 0) {
+          const rising = rmsArr[f] > rmsArr[f - 1] * 1.35 && rmsArr[f] > thr * 1.4;
+          if (rising && !prevUp) bursts++;
+          prevUp = rising;
+        }
+      }
+      const activePct = Math.round((activeFrames / Math.max(1, frames)) * 100);
+      const burstsPerSec = (bursts / Math.max(0.5, dur)).toFixed(1);
+      const targetWords = String(targetText || '').trim().split(/\s+/).filter(Boolean).length;
+      const estWpm = targetWords >= 4 && dur >= 1.2 ? Math.round((targetWords / dur) * 60) : null;
+      return { dur, peakDb, rmsDb, stressContrastDb, activePct, pauses, burstsPerSec, estWpm };
+    }
+
+    async function reviewSpokenAudio({ blob, targetBoxId, modeLabel, targetText = '', extraContext = '' }) {
+      const box = $(targetBoxId);
+      if (!box) return;
+      if (!blob) return showToast('请先完成一段真实录音');
+      box.classList.remove('hidden');
+      box.textContent = '正在本地提取语音声学特征（重音起伏、气口停顿与语速）…';
+
+      let buf;
+      try {
+        buf = await getSpeakAudioCtx().decodeAudioData(await blob.arrayBuffer());
+      } catch (e) {
+        box.textContent = '录音解码失败，请重新录制一次（建议使用 Chrome / Safari 标准麦克风）。';
+        return;
+      }
+
+      const st = analyzeEnglishSpeechLocal(buf, targetText);
+      const localSummary = [
+        `【本地语音韵律体检 · ${modeLabel}】`,
+        `· 时长 ${st.dur.toFixed(1)}s | 发声占比 ${st.activePct}% | 明显气口/停顿 ${st.pauses} 处 | 音节能量脉冲 ${st.burstsPerSec}/s`,
+        `· 重音动态反差 ${st.stressContrastDb.toFixed(1)} dB` + (st.estWpm ? ` | 按目标句估算语速约 ${st.estWpm} WPM` : '')
+      ].join('\n');
+
+      if (hasLiveAi() && state.aiProvider === 'gemini-helium') {
+        try {
+          const wav = encodeMono16kWavBase64(buf, 85);
+          box.textContent = `${localSummary}\n\n正在将 ${wav.durSec.toFixed(1)}s 真声 WAV（${wav.sizeKb} KB）发送给 Gemini Helium 亲耳聆听并点评发音、连读与语调…`;
+          const sys = 'You are an elite English pronunciation, prosody, and IELTS/competition speaking coach. You are directly listening to the user\'s real spoken audio WAV. Respond in concise, structured Chinese with exact English phonetic examples (IPA or linking underscores). Evaluate: 1) 元音/辅音清晰度与易混音; 2) 连读、弱读与失去爆破; 3) 句子重音起伏与语调; 4) 流利度、停顿节奏与预估口语档位(Band); 5) 立刻能改好的 2 处具体抓手。Never fabricate words the user did not say.';
+          const prompt = `训练模式：${modeLabel}\n${targetText ? `参考目标句/题干：${targetText}\n` : ''}${extraContext ? `补充背景：${extraContext}\n` : ''}\n本地声学预检：\n${localSummary}\n\n请直接聆听附带音频并给出精准发音与表达批改：`;
+          const reply = await callByokAi(sys, prompt, 0.45, { mime_type: 'audio/wav', data: wav.base64 });
+          box.textContent = `${localSummary}\n\n【Gemini Helium 亲耳听音批改】\n${reply}`;
+          state.daily.speak = (state.daily.speak || 0) + 1;
+          state.scores.speak = Math.min(99, state.scores.speak + 1);
+          saveState();
+          return;
+        } catch (err) {
+          box.textContent = `${localSummary}\n\nHelium 多模态听音暂不可用（${err.message}），已切换本地韵律诊断：\n` + buildLocalSpeechTips(st, targetText);
+          return;
+        }
+      }
+
+      box.textContent = `${localSummary}\n\n【本地发音节奏建议】\n${buildLocalSpeechTips(st, targetText)}\n\n提示：在右上角设置中粘贴免费 Google AI Studio Key（gemini-helium），即可让 Helium 真正亲耳聆听你的发音、连读、弱读与语调！`;
+    }
+
+    function buildLocalSpeechTips(st, targetText = '') {
+      const tips = [];
+      if (st.stressContrastDb < 9.5) tips.push('1. 重音起伏偏平（动态反差 < 9.5 dB）：英语是重音计时语言，实词（名词/动词/形容词）要加重拉长，功能词（to/of/for/the）要明显弱读轻带。');
+      else tips.push('1. 重音反差健康（>= 9.5 dB）：句子具备清晰的强弱起伏，可重点打磨句尾降调或升调的收束感。');
+      if (st.activePct < 55 || st.pauses >= 4) tips.push(`2. 停顿偏多（发声占比 ${st.activePct}%，停顿 ${st.pauses} 处）：尝试按“意群（chunk）”一口气连读 4–6 个词，再在逗号/连接词处自然换气。`);
+      else if (st.activePct > 88 && st.dur > 4) tips.push('2. 全程较紧凑、气口偏少：关键转折词前留出 0.3 秒微停顿，会比一口气赶完更有母语者的从容感。');
+      else tips.push('2. 语流连贯度良好，呼吸气口分布自然。');
+      if (st.estWpm) {
+        if (st.estWpm > 175) tips.push(`3. 估算语速偏快（~${st.estWpm} WPM）：容易吞掉尾音和连读，建议压到 135–155 WPM 让每个辅元连读落稳。`);
+        else if (st.estWpm < 105) tips.push(`3. 估算语速偏慢（~${st.estWpm} WPM）：逐词朗读感略强，试着把相邻的“辅音+元音”词连成一个整体念出来。`);
+        else tips.push(`3. 语速落在实际面试/演讲的黄金区间（~${st.estWpm} WPM）。`);
+      } else if (targetText) {
+        tips.push('3. 建议对照原声再录一遍，重点听自己是否把弱读介词与连读滑音带出来了。');
+      }
+      return tips.join('\n');
     }
 
     $('btnTestVoice').addEventListener('click', () => {
@@ -3035,6 +3470,11 @@ const WEAK_WORDS_FULL = [
       thumb.style.width = `${ar.width}px`; thumb.style.transform = `translateX(${ar.left - nr.left}px)`;
     }
     function switchTab(tab) {
+      if (state.activeTab === 'listening' && tab !== 'listening') {
+        playingAll = false; stopSpeak();
+        $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`;
+        try { $('attachedAudioEl').pause(); } catch (e) {}
+      }
       state.activeTab = tab;
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tab}`));
@@ -3199,10 +3639,26 @@ const WEAK_WORDS_FULL = [
     $('countermeasureList').addEventListener('click', e => {
       const b = e.target.closest('[data-cmidx]'); if (!b) return;
       const cm = (COUNTERMEASURES[state.track] || [])[Number(b.dataset.cmidx)]; if (!cm?.nav) return;
-      if (cm.nav.materialId) curMatId = cm.nav.materialId;
-      if (cm.nav.scenarioId) curScId = cm.nav.scenarioId;
-      if (cm.nav.smode) curSpeakSub = cm.nav.smode;
-      switchTab(cm.nav.tab === 'reading' || cm.nav.tab === 'writing' ? 'rw' : cm.nav.tab === 'phrasebook' ? 'deck' : cm.nav.tab);
+      const nav = cm.nav;
+      if (nav.materialId) { curMatId = nav.materialId; curSentIdx = 0; curListenSub = 'materials'; blindPickedIdx = null; blindRevealed = false; }
+      if (nav.openPhonetics) { curListenSub = 'phonetics'; }
+      if (nav.scenarioId) { curScId = nav.scenarioId; resetScenario(); }
+      if (nav.smode) { curSpeakSub = nav.smode === 'upgrade' ? 'upgrades' : nav.smode; }
+      if (nav.rwmode) { curRwSub = nav.rwmode; }
+      if (nav.writeId) {
+        const wIdx = ALL_WRITINGS.findIndex(w => w.id === nav.writeId);
+        if (wIdx >= 0) curWrIdx = wIdx;
+        curRwSub = 'writing';
+      }
+      if (nav.readId) {
+        const rIdx = ALL_READINGS.findIndex(r => r.id === nav.readId);
+        if (rIdx >= 0) curRdIdx = rIdx;
+        curRwSub = 'reading';
+      }
+      const targetTab = (nav.tab === 'reading' || nav.tab === 'writing') ? 'rw' : nav.tab === 'phrasebook' ? 'deck' : nav.tab;
+      if (nav.tab === 'reading') curRwSub = 'reading';
+      if (nav.tab === 'writing') curRwSub = 'writing';
+      switchTab(targetTab);
     });
     $('todayFlowList').addEventListener('click', e => { const r = e.target.closest('[data-gotab]'); if (r) switchTab(r.dataset.gotab); });
 
@@ -3210,20 +3666,45 @@ const WEAK_WORDS_FULL = [
     // TAB 2: LISTENING STUDIO (38 Lessons + Toggle Zh + Real Shadow Wave + 40 Phonetics)
     // ===================================================================
     let curMatId = state.materials[0]?.id, curSentIdx = 0, curListenMode = 'sync', curListenSub = 'materials';
-    let loopSent = false, playingAll = false, blindRevealed = false, phonDone = 0, activePhonCat = '全部';
-    let activePopoverPhrase = null, shadowRec = null, shadowStream = null, shadowUrl = null, shadowRaf = null, shadowCtx = null;
+    let loopSent = false, playingAll = false, blindRevealed = false, blindPickedIdx = null, phonDone = 0, activePhonCat = '全部';
+    let activePopoverPhrase = null, shadowRec = null, shadowStream = null, shadowUrl = null, shadowBlob = null, shadowRaf = null, shadowCtx = null;
     const attachedAudios = {}; // { matId: objectUrl }
 
     function getMat() { return state.materials.find(m => m.id === curMatId) || state.materials[0]; }
+    // Token-protected phrase highlighter (prevents corrupting already-inserted HTML tags)
     function highlightPhrases(text, phrases) {
-      let out = esc(text);
+      let work = String(text || '');
+      const tokens = [];
       (phrases || []).forEach((p, idx) => {
-        const needle = esc(p.text);
-        if (out.toLowerCase().includes(needle.toLowerCase())) {
-          const re = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-          out = out.replace(re, m => `<span class="phrase-hl" data-pidx="${idx}">${m}</span>`);
-        }
+        const rawNeedle = String(p.text || '').trim();
+        if (!rawNeedle) return;
+        const re = new RegExp(rawNeedle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+        work = work.replace(re, m => {
+          const tok = `\uE000P${tokens.length}\uE001`;
+          tokens.push(`<span class="phrase-hl" data-pidx="${idx}">${esc(m)}</span>`);
+          return tok;
+        });
       });
+      let out = esc(work);
+      tokens.forEach((html, i) => { out = out.replace(`\uE000P${i}\uE001`, html); });
+      return out;
+    }
+    // Token-protected cloze builder (prevents blanks colliding with HTML attributes)
+    function buildClozeLine(text, blanks) {
+      let work = String(text || '');
+      const tokens = [];
+      (blanks || []).forEach(b => {
+        const clean = String(b || '').trim();
+        if (!clean) return;
+        const re = new RegExp(`\\b${clean.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
+        work = work.replace(re, () => {
+          const tok = `\uE000C${tokens.length}\uE001`;
+          tokens.push(`<input class="cloze-input" data-ans="${esc(clean)}" placeholder="___" />`);
+          return tok;
+        });
+      });
+      let out = esc(work);
+      tokens.forEach((html, i) => { out = out.replace(`\uE000C${i}\uE001`, html); });
       return out;
     }
 
@@ -3243,6 +3724,7 @@ const WEAK_WORDS_FULL = [
     $('matSearch').addEventListener('input', renderMaterialList);
 
     function renderListening() {
+      $('listenSubTabs').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.lsub === curListenSub));
       $('listenMaterialsPane').classList.toggle('hidden', curListenSub !== 'materials');
       $('listenPhoneticsPane').classList.toggle('hidden', curListenSub !== 'phonetics');
       if (curListenSub === 'phonetics') { renderPhonetics(); return; }
@@ -3259,26 +3741,25 @@ const WEAK_WORDS_FULL = [
       const hasAtt = Boolean(attachedAudios[mat.id]);
       $('attachedAudioBadge').classList.toggle('hidden', !hasAtt);
       $('attachedAudioEl').classList.toggle('hidden', !hasAtt);
-      if (hasAtt && $('attachedAudioEl').src !== attachedAudios[mat.id]) $('attachedAudioEl').src = attachedAudios[mat.id];
+      if (hasAtt) {
+        if ($('attachedAudioEl').src !== attachedAudios[mat.id]) $('attachedAudioEl').src = attachedAudios[mat.id];
+      } else {
+        try { $('attachedAudioEl').pause(); } catch (e) {}
+      }
 
       $('blindQuizBox').classList.toggle('hidden', curListenMode !== 'blind');
       $('clozeActions').classList.toggle('hidden', curListenMode !== 'cloze');
       $('shadowBox').classList.toggle('hidden', curListenMode !== 'shadow');
       if (curListenMode === 'blind') {
         $('blindQ').textContent = mat.question || 'Listen carefully and choose the main idea.';
-        $('blindOpts').innerHTML = (mat.options || []).map((o, i) => `<div class="inset-row clickable" data-bopt="${i}"><span style="font-size:13.5px;">${String.fromCharCode(65 + i)}. ${esc(o)}</span></div>`).join('');
+        $('blindOpts').innerHTML = (mat.options || []).map((o, i) => {
+          const cls = blindPickedIdx === i ? (i === mat.answerIdx ? 'opt-ok' : 'opt-bad') : (blindRevealed && i === mat.answerIdx ? 'opt-ok' : '');
+          return `<div class="inset-row clickable ${cls}" data-bopt="${i}"><span style="font-size:13.5px;">${String.fromCharCode(65 + i)}. ${esc(o)}</span></div>`;
+        }).join('');
       }
 
       $('lyricsBox').innerHTML = mat.sentences.map((s, i) => {
-        let enHtml = '';
-        if (curListenMode === 'cloze') {
-          let line = esc(s.en);
-          (s.blanks || []).forEach(b => {
-            const re = new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i');
-            line = line.replace(re, `<input class="cloze-input" data-ans="${esc(b)}" placeholder="___" />`);
-          });
-          enHtml = line;
-        } else enHtml = highlightPhrases(s.en, s.phrases);
+        const enHtml = curListenMode === 'cloze' ? buildClozeLine(s.en, s.blanks) : highlightPhrases(s.en, s.phrases);
         const blurCls = curListenMode === 'blind' && !blindRevealed ? 'blur-blind' : '';
         return `
           <div class="lyrics-line ${i === curSentIdx ? 'active' : 'dim'}" data-sidx="${i}">
@@ -3297,12 +3778,19 @@ const WEAK_WORDS_FULL = [
       playingAll = true;
       speakEn(sent.en, speed, () => {
         if (!playingAll) return;
-        if (loopSent) { setTimeout(playCurrentSent, 360); return; }
-        if (curListenMode === 'shadow') {
-          setTimeout(() => {
-            if (curSentIdx < mat.sentences.length - 1) { curSentIdx++; renderListening(); playCurrentSent(); }
-            else { playingAll = false; $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`; }
-          }, Number($('selShadowGap').value) || 2500);
+        if (loopSent) {
+          listenStepTimer = setTimeout(() => { if (playingAll) playCurrentSent(); }, 360);
+          return;
+        }
+        const gapMs = curListenMode === 'shadow' ? (Number($('selShadowGap').value) || 2500) : 380;
+        if (curSentIdx < mat.sentences.length - 1) {
+          listenStepTimer = setTimeout(() => {
+            if (!playingAll) return;
+            curSentIdx++;
+            renderListening();
+            $('lyricsBox').querySelector('.lyrics-line.active')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            playCurrentSent();
+          }, gapMs);
           return;
         }
         playingAll = false; $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`;
@@ -3334,35 +3822,43 @@ const WEAK_WORDS_FULL = [
 
     $('listenSubTabs').addEventListener('click', e => {
       const b = e.target.closest('.seg-btn'); if (!b) return;
-      $('listenSubTabs').querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); curListenSub = b.dataset.lsub; renderListening();
+      stopSpeak(); playingAll = false; $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`;
+      curListenSub = b.dataset.lsub; renderListening();
     });
     $('listenModes').addEventListener('click', e => {
       const b = e.target.closest('.seg-btn'); if (!b) return;
+      stopSpeak(); playingAll = false; $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`;
       $('listenModes').querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
-      b.classList.add('active'); curListenMode = b.dataset.lmode; blindRevealed = false; renderListening();
+      b.classList.add('active'); curListenMode = b.dataset.lmode; blindRevealed = false; blindPickedIdx = null;
+      $('blindFeedback').textContent = ''; renderListening();
     });
     $('materialList').addEventListener('click', e => {
       const r = e.target.closest('[data-mid]'); if (!r) return;
-      stopSpeak(); playingAll = false; curMatId = r.dataset.mid; curSentIdx = 0; blindRevealed = false; renderListening();
+      stopSpeak(); playingAll = false; $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`;
+      try { $('attachedAudioEl').pause(); } catch (err) {}
+      curMatId = r.dataset.mid; curSentIdx = 0; blindRevealed = false; blindPickedIdx = null;
+      $('blindFeedback').textContent = ''; renderListening();
     });
     $('lyricsBox').addEventListener('click', e => {
       if (e.target.classList.contains('cloze-input')) return;
       const ph = e.target.closest('.phrase-hl'), line = e.target.closest('[data-sidx]');
       if (ph && line) { const s = getMat().sentences[Number(line.dataset.sidx)]; const p = s.phrases?.[Number(ph.dataset.pidx)]; if (p) openPhrasePopover(p, s.en); return; }
-      if (line) { curSentIdx = Number(line.dataset.sidx); renderListening(); playCurrentSent(); }
+      if (line) { stopSpeak(); curSentIdx = Number(line.dataset.sidx); renderListening(); playCurrentSent(); }
     });
     $('blindOpts').addEventListener('click', e => {
       const r = e.target.closest('[data-bopt]'); if (!r) return;
-      const ok = Number(r.dataset.bopt) === getMat().answerIdx;
-      $('blindFeedback').textContent = ok ? '判断正确！' : '再听一遍抓关键词';
+      const idx = Number(r.dataset.bopt);
+      blindPickedIdx = idx;
+      const ok = idx === getMat().answerIdx;
+      $('blindFeedback').textContent = ok ? '判断正确！已为你揭晓原文' : '再听一遍抓关键词';
       $('blindFeedback').style.color = ok ? 'var(--green)' : 'var(--coral)';
-      if (ok) { blindRevealed = true; renderListening(); }
+      if (ok) { blindRevealed = true; state.daily.listen = (state.daily.listen || 0) + 1; saveState(); }
+      renderListening();
     });
     $('btnRevealBlind').addEventListener('click', () => { blindRevealed = !blindRevealed; renderListening(); });
     $('btnTrPlay').addEventListener('click', () => { if (playingAll) { playingAll = false; stopSpeak(); $('btnTrPlay').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg>`; } else playCurrentSent(); });
-    $('btnTrPrev').addEventListener('click', () => { curSentIdx = Math.max(0, curSentIdx - 1); renderListening(); playCurrentSent(); });
-    $('btnTrNext').addEventListener('click', () => { curSentIdx = Math.min(getMat().sentences.length - 1, curSentIdx + 1); renderListening(); playCurrentSent(); });
+    $('btnTrPrev').addEventListener('click', () => { stopSpeak(); curSentIdx = Math.max(0, curSentIdx - 1); renderListening(); playCurrentSent(); });
+    $('btnTrNext').addEventListener('click', () => { stopSpeak(); curSentIdx = Math.min(getMat().sentences.length - 1, curSentIdx + 1); renderListening(); playCurrentSent(); });
     $('btnTrLoop').addEventListener('click', () => { loopSent = !loopSent; $('btnTrLoop').classList.toggle('btn-primary', loopSent); showToast(loopSent ? '单句循环开' : '单句循环关'); });
 
     $('btnCheckCloze').addEventListener('click', () => {
@@ -3418,12 +3914,29 @@ const WEAK_WORDS_FULL = [
         shadowCtx.createMediaStreamSource(shadowStream).connect(analyser);
         const chunks = []; shadowRec = new MediaRecorder(shadowStream);
         shadowRec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-        shadowRec.onstop = () => { shadowUrl = URL.createObjectURL(new Blob(chunks, { type: shadowRec.mimeType || 'audio/webm' })); $('btnShadowPlayMine').classList.remove('hidden'); showToast('跟读已录制，点击对比原声'); };
+        shadowRec.onstop = () => {
+          shadowBlob = new Blob(chunks, { type: shadowRec.mimeType || 'audio/webm' });
+          shadowUrl = URL.createObjectURL(shadowBlob);
+          $('btnShadowPlayMine').classList.remove('hidden');
+          $('btnShadowHelium')?.classList.remove('hidden');
+          $('shadowReviewBox')?.classList.add('hidden');
+          showToast('跟读已录制，可回放对比或点「Helium 听音评发音」');
+        };
         shadowRec.start(); drawShadowWave(analyser);
         $('btnShadowRec').innerHTML = `<svg class="ico ico-sm"><use href="#i-pause"/></svg><span>停止录制</span>`;
       } catch (e) { showToast('未获得麦克风权限'); }
     });
     $('btnShadowPlayMine').addEventListener('click', () => { if (shadowUrl) new Audio(shadowUrl).play(); });
+    $('btnShadowHelium')?.addEventListener('click', () => {
+      const m = getMat(), s = m?.sentences?.[curSentIdx];
+      reviewSpokenAudio({
+        blob: shadowBlob,
+        targetBoxId: 'shadowReviewBox',
+        modeLabel: '精听影子跟读',
+        targetText: s?.en || '',
+        extraContext: s?.link ? `本句重点连读与弱读现象：${s.link}` : ''
+      });
+    });
 
     // 40 Categorized Phonetics Drills
     function renderPhonetics() {
@@ -3502,7 +4015,8 @@ const WEAK_WORDS_FULL = [
     // TAB 3: SPEAKING ARENA (Roleplay + Mission Chips + Imitation Scorer + 60 Upgrades + 24 Cues)
     // ===================================================================
     let curSpeakSub = 'roleplay', curScId = ALL_SCENARIOS[0]?.id, chatHist = [], turnIdx = 0;
-    let activeMissions = [], drillIdx = 0, upFilter = 'all', curCueId = ALL_CUE_CARDS[0]?.id, cueTimer = null, cueRec = null, cueUrl = null;
+    let activeMissions = [], drillIdx = 0, upFilter = 'all', curCueId = ALL_CUE_CARDS[0]?.id, cueTimer = null, cueRec = null, cueUrl = null, cueBlob = null;
+    let drillRec = null, drillStream = null, drillBlob = null, drillUrl = null;
 
     function getSc() { return ALL_SCENARIOS.find(s => s.id === curScId) || ALL_SCENARIOS[0]; }
     function pickSpeakingMissions() {
@@ -3612,13 +4126,23 @@ const WEAK_WORDS_FULL = [
       setTimeout(() => { chatHist.push({ role: 'ai', text: reply }); renderChat(); speakEn(reply, 0.96); }, 280);
     }
 
-    // Restored Mode 2: Sentence Imitation & Voice Recognition Scorer
+    // Restored Mode 2: Sentence Imitation & Voice Recognition + Helium Multimodal Audio Reviewer
+    function resetDrillAudio() {
+      if (drillRec && drillRec.state === 'recording') { try { drillRec.stop(); } catch (e) {} }
+      drillStream?.getTracks().forEach(t => t.stop()); drillStream = null;
+      drillBlob = null; drillUrl = null;
+      if ($('btnDrillAudioRec')) $('btnDrillAudioRec').innerHTML = `<svg class="ico ico-sm"><use href="#i-mic"/></svg><span>录制真声</span>`;
+      $('btnDrillPlayMine')?.classList.add('hidden');
+      $('btnDrillHelium')?.classList.add('hidden');
+      $('drillAudioReviewBox')?.classList.add('hidden');
+    }
     function renderImitationDrill() {
       const u = ALL_UPGRADES[drillIdx % ALL_UPGRADES.length];
       $('drillIdxLabel').textContent = `${(drillIdx % ALL_UPGRADES.length) + 1} / ${ALL_UPGRADES.length}`;
       $('drillTargetEn').textContent = u.native;
       $('drillTargetZh').textContent = `语块聚焦：${u.chunk} · ${u.why}`;
       $('drillResultBox').classList.add('hidden');
+      resetDrillAudio();
     }
     function evaluateDrillAttempt(attempt) {
       const target = ALL_UPGRADES[drillIdx % ALL_UPGRADES.length].native;
@@ -3639,10 +4163,43 @@ const WEAK_WORDS_FULL = [
     $('btnDrillScore').addEventListener('click', () => evaluateDrillAttempt($('drillManualInput').value));
     $('btnDrillRecord').addEventListener('click', () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) return showToast('当前浏览器不支持语音识别，可手动输入比对');
+      if (!SR) return showToast('当前浏览器不支持语音识别，可改用「录制真声」或手动输入比对');
       const r = new SR(); r.lang = 'en-US';
       r.onresult = ev => { const t = ev.results[0][0].transcript; $('drillManualInput').value = t; evaluateDrillAttempt(t); };
       r.onerror = () => showToast('未识别到清晰语音'); r.start(); showToast('请对着麦克风跟读上方句子…');
+    });
+    $('btnDrillAudioRec')?.addEventListener('click', async () => {
+      if (drillRec && drillRec.state === 'recording') {
+        drillRec.stop(); drillStream?.getTracks().forEach(t => t.stop()); drillStream = null;
+        $('btnDrillAudioRec').innerHTML = `<svg class="ico ico-sm"><use href="#i-mic"/></svg><span>录制真声</span>`;
+        return;
+      }
+      if (!navigator.mediaDevices?.getUserMedia) return showToast('当前环境无麦克风权限');
+      try {
+        drillStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const chunks = []; drillRec = new MediaRecorder(drillStream);
+        drillRec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+        drillRec.onstop = () => {
+          drillBlob = new Blob(chunks, { type: drillRec.mimeType || 'audio/webm' });
+          drillUrl = URL.createObjectURL(drillBlob);
+          $('btnDrillPlayMine')?.classList.remove('hidden');
+          $('btnDrillHelium')?.classList.remove('hidden');
+          showToast('真声已录制，可回听或点「Helium 听音评发音」');
+        };
+        drillRec.start();
+        $('btnDrillAudioRec').innerHTML = `<svg class="ico ico-sm"><use href="#i-pause"/></svg><span>停止录音</span>`;
+      } catch (e) { showToast('未获得麦克风权限'); }
+    });
+    $('btnDrillPlayMine')?.addEventListener('click', () => { if (drillUrl) new Audio(drillUrl).play(); });
+    $('btnDrillHelium')?.addEventListener('click', () => {
+      const u = ALL_UPGRADES[drillIdx % ALL_UPGRADES.length];
+      reviewSpokenAudio({
+        blob: drillBlob,
+        targetBoxId: 'drillAudioReviewBox',
+        modeLabel: '逐句跟读真声评测',
+        targetText: u.native,
+        extraContext: `核心语块：${u.chunk}（原中式表达：${u.chinglish}）`
+      });
     });
 
     function wordDiff(a, b) {
@@ -3706,22 +4263,34 @@ const WEAK_WORDS_FULL = [
       $('cueBullets').innerHTML = c.bullets.map(b => `<div class="inset-row" style="font-size:13px;">${esc(b)}</div>`).join('');
       $('cueClock').textContent = fmtSec(c.duration);
     }
+    function stopCueActive() {
+      clearInterval(cueTimer);
+      if (cueRec && cueRec.state === 'recording') { try { cueRec.stop(); } catch (e) {} }
+      $('btnCueStop').classList.add('hidden');
+    }
     function startCueCountdown(sec, label, onDone) {
       clearInterval(cueTimer); let left = sec; $('cueClock').textContent = fmtSec(left); $('cuePhase').textContent = label; $('btnCueStop').classList.remove('hidden');
       cueTimer = setInterval(() => { left--; $('cueClock').textContent = fmtSec(left); if (left <= 0) { clearInterval(cueTimer); if (onDone) onDone(); } }, 1000);
     }
     async function beginCueSpeaking() {
       const c = ALL_CUE_CARDS.find(x => x.id === curCueId) || ALL_CUE_CARDS[0];
+      $('cueReviewBox')?.classList.add('hidden');
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         const chunks = []; cueRec = new MediaRecorder(stream);
         cueRec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
-        cueRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); cueUrl = URL.createObjectURL(new Blob(chunks, { type: cueRec.mimeType || 'audio/webm' })); $('btnCuePlay').classList.remove('hidden'); };
+        cueRec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          cueBlob = new Blob(chunks, { type: cueRec.mimeType || 'audio/webm' });
+          cueUrl = URL.createObjectURL(cueBlob);
+          $('btnCuePlay').classList.remove('hidden');
+          $('btnCueHelium')?.classList.remove('hidden');
+        };
         cueRec.start();
       } catch (e) {}
       startCueCountdown(c.duration, '正在即兴表达中…', () => {
         if (cueRec && cueRec.state === 'recording') cueRec.stop();
-        $('btnCueStop').classList.add('hidden'); $('cuePhase').textContent = '本轮已完成！可点击回放复盘';
+        $('btnCueStop').classList.add('hidden'); $('cuePhase').textContent = '本轮已完成！可点击回放或让 Helium 听音批改';
         state.daily.speak = (state.daily.speak || 0) + 1; saveState();
       });
     }
@@ -3741,7 +4310,7 @@ const WEAK_WORDS_FULL = [
     $('btnChatMic').addEventListener('click', () => {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) return showToast('当前浏览器不支持语音输入');
-      const r = new SR(); r.lang = 'en-US'; r.onresult = ev => { $('chatInput').value = ev.results[0][0].transcript; }; r.start(); showToast('请用英语回答…');
+      const r = new SR(); r.lang = 'en-US'; r.onresult = ev => { $('chatInput').value = ev.results[0][0].transcript; }; r.onerror = () => showToast('未识别到清晰语音'); r.start(); showToast('请用英语回答…');
     });
     $('upgradesList').addEventListener('click', e => {
       const s = e.target.closest('[data-uspeak]'), d = e.target.closest('[data-udiff]');
@@ -3754,11 +4323,29 @@ const WEAK_WORDS_FULL = [
         $(`uRes${i}`).classList.remove('hidden');
       }
     });
-    $('cueList').addEventListener('click', e => { const r = e.target.closest('[data-cueid]'); if (!r) return; clearInterval(cueTimer); curCueId = r.dataset.cueid; renderCueCard(); });
+    $('cueList').addEventListener('click', e => {
+      const r = e.target.closest('[data-cueid]'); if (!r) return;
+      stopCueActive(); cueUrl = null; cueBlob = null;
+      $('btnCuePlay').classList.add('hidden');
+      $('btnCueHelium')?.classList.add('hidden');
+      $('cueReviewBox')?.classList.add('hidden');
+      $('cuePhase').textContent = '准备就绪';
+      curCueId = r.dataset.cueid; renderCueCard();
+    });
     $('btnCuePrep').addEventListener('click', () => startCueCountdown(15, '准备时间：快速构思 3 个要点', beginCueSpeaking));
     $('btnCueSpeak').addEventListener('click', beginCueSpeaking);
-    $('btnCueStop').addEventListener('click', () => { clearInterval(cueTimer); if (cueRec && cueRec.state === 'recording') cueRec.stop(); $('btnCueStop').classList.add('hidden'); $('cuePhase').textContent = '已提前停止'; });
+    $('btnCueStop').addEventListener('click', () => { stopCueActive(); $('cuePhase').textContent = '已提前停止，可回放或点「Helium 听音批改」'; });
     $('btnCuePlay').addEventListener('click', () => { if (cueUrl) new Audio(cueUrl).play(); });
+    $('btnCueHelium')?.addEventListener('click', () => {
+      const c = ALL_CUE_CARDS.find(x => x.id === curCueId) || ALL_CUE_CARDS[0];
+      reviewSpokenAudio({
+        blob: cueBlob,
+        targetBoxId: 'cueReviewBox',
+        modeLabel: '2 分钟即兴题卡实战',
+        targetText: `${c.title}: ${c.prompt}`,
+        extraContext: `题卡要点：${(c.bullets || []).join('；')}`
+      });
+    });
 
     // ===================================================================
     // TAB 4: READING (18 + Paraphrases Table) & WRITING (18 + Suggested Chips + Helium AI)
@@ -3781,25 +4368,32 @@ const WEAK_WORDS_FULL = [
       const paras = syntaxOn ? (r.syntaxParagraphs || r.plainParagraphs) : r.plainParagraphs;
       body.innerHTML = (paras || []).map(p => `<p>${syntaxOn ? p : esc(p)}</p>`).join('');
 
-      // Restored Paraphrases Synonym Table!
+      // Unified Paraphrases Synonym Table (supports both base `exam` & extra `target`/`to`)
       const pps = r.paraphrases || [];
       $('rdParaphrases').innerHTML = pps.length
-        ? pps.map((p, idx) => `
+        ? pps.map((p, idx) => {
+          const targetTxt = p.target || p.exam || p.to || '';
+          return `
           <div class="inset-row">
             <div style="flex:1;font-size:13px;">
-              <strong>${esc(p.orig || p.from || '')}</strong> → <span style="color:var(--blue);font-weight:620;">${esc(p.target || p.to || '')}</span>
+              <strong>${esc(p.orig || p.from || '')}</strong> → <span style="color:var(--blue);font-weight:620;">${esc(targetTxt)}</span>
               ${p.note ? `<div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${esc(p.note)}</div>` : ''}
             </div>
             <button class="btn btn-xs" data-ppsave="${idx}" type="button">收语块</button>
-          </div>`).join('')
+          </div>`;
+        }).join('')
         : '<div style="padding:12px;font-size:12.5px;color:var(--ink-3);">本篇暂无同义替换条。</div>';
 
-      $('rdQuiz').innerHTML = (r.quiz || []).map((q, qi) => `
-        <div style="padding:14px 16px;border-radius:16px;background:var(--glass-inset);">
+      // Unified Quiz Options (supports both base `opts`/`ans`/`exp` & extra `options`/`answerIdx`/`explain`)
+      $('rdQuiz').innerHTML = (r.quiz || []).map((q, qi) => {
+        const opts = q.options || q.opts || [];
+        return `
+        <div style="padding:14px 16px;border-radius:16px;background:var(--glass-inset);" data-qwrap="${qi}">
           <div style="font-size:14px;font-weight:630;margin-bottom:8px;">${qi + 1}. ${esc(q.q || q.question || '')}</div>
-          <div class="pill-row">${(q.options || []).map((o, oi) => `<button class="btn btn-xs" data-rqa="${qi},${oi}" type="button">${esc(o)}</button>`).join('')}</div>
+          <div class="pill-row">${opts.map((o, oi) => `<button class="btn btn-xs" data-rqa="${qi},${oi}" type="button">${esc(o)}</button>`).join('')}</div>
           <div id="rqFb${qi}" style="font-size:12.5px;margin-top:8px;"></div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
     $('rwSubTabs').addEventListener('click', e => { const b = e.target.closest('.seg-btn'); if (!b) return; curRwSub = b.dataset.rw; renderRW(); });
     $('readingList').addEventListener('click', e => { const r = e.target.closest('[data-rdidx]'); if (!r) return; curRdIdx = Number(r.dataset.rdidx); renderReading(); });
@@ -3811,7 +4405,7 @@ const WEAK_WORDS_FULL = [
     $('rdParaphrases').addEventListener('click', e => {
       const b = e.target.closest('[data-ppsave]'); if (!b) return;
       const p = (ALL_READINGS[curRdIdx]?.paraphrases || [])[Number(b.dataset.ppsave)]; if (!p) return;
-      const txt = p.target || p.to || p.orig;
+      const txt = p.target || p.exam || p.to || p.orig;
       if (!state.phrases.some(x => x.text.toLowerCase() === txt.toLowerCase())) {
         state.phrases.unshift({ id: 'ph_' + Date.now(), text: txt, phonetic: '', meaning: `同义替换：${p.orig || p.from || ''} (${p.note || ''})`, example: ALL_READINGS[curRdIdx].title, track: state.track, stability: 1, reps: 0, dueAt: Date.now() - 1000, status: 'new' });
         saveState(); showToast(`已收录同义替换：${txt}`);
@@ -3820,14 +4414,27 @@ const WEAK_WORDS_FULL = [
     $('rdQuiz').addEventListener('click', e => {
       const b = e.target.closest('[data-rqa]'); if (!b) return;
       const [qi, oi] = b.dataset.rqa.split(',').map(Number);
-      const q = ALL_READINGS[curRdIdx].quiz[qi], ok = oi === (q.answerIdx ?? q.ans ?? 0);
-      $(`rqFb${qi}`).textContent = ok ? `回答正确！${q.explain || ''}` : `再核对原文段落：${q.explain || ''}`;
+      const q = ALL_READINGS[curRdIdx].quiz[qi];
+      const ans = q.answerIdx ?? q.ans ?? 0;
+      const exp = q.explain || q.exp || '';
+      const ok = oi === ans;
+      const wrap = b.closest('[data-qwrap]');
+      if (wrap) {
+        wrap.querySelectorAll('[data-rqa]').forEach(btn => {
+          btn.classList.remove('btn-green', 'btn-coral');
+          const bi = Number(btn.dataset.rqa.split(',')[1]);
+          if (bi === oi) btn.classList.add(ok ? 'btn-green' : 'btn-coral');
+          else if (ok === false && bi === ans) btn.classList.add('btn-green');
+        });
+      }
+      $(`rqFb${qi}`).textContent = ok ? `回答正确！${exp}` : `再核对原文段落：${exp}`;
       $(`rqFb${qi}`).style.color = ok ? 'var(--green)' : 'var(--coral)';
       if (ok) { state.daily.rw = (state.daily.rw || 0) + 1; state.scores.read = Math.min(99, state.scores.read + 1); saveState(); }
     });
 
     function scanWeakWords(text) {
-      const found = WEAK_WORDS_FULL.filter(w => w.re.test(text));
+      const src = String(text || '');
+      const found = WEAK_WORDS_FULL.filter(w => { w.re.lastIndex = 0; return w.re.test(src); });
       if (!found.length) { $('lexicalRadar').innerHTML = '<span style="color:var(--green);font-weight:620;">用词升格雷达（24 组）：未检测到低阶高频弱词，词汇精准度很稳。</span>'; return; }
       $('lexicalRadar').innerHTML = `<div style="font-weight:650;margin-bottom:8px;">用词升格雷达 · 发现 ${found.length} 处可一键替换为 C1/C2 表达：</div>` +
         found.map(f => `<div style="margin-bottom:6px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="tag-mini coral">${esc(f.word)}</span> → ${f.sugg.map(s => `<button class="btn btn-xs" data-wrep="${esc(f.word)}|${esc(s)}" type="button">${esc(s)}</button>`).join('')}</div>`).join('');
@@ -3842,9 +4449,14 @@ const WEAK_WORDS_FULL = [
       $('wrMeta').textContent = `${w.badge || '写作任务'} · ${tw.includes('建议') ? tw : '建议 ' + tw + (tw.includes('词') ? '' : ' 词')}`;
       $('wrTitle').textContent = w.title; $('wrPrompt').textContent = w.instruction || '';
       $('wrModelBox').textContent = w.model || ''; $('wrModelBox').classList.add('hidden'); $('wrFeedback').classList.add('hidden');
+      // Restore per-prompt saved draft
+      const savedDraft = (state.writingDrafts && state.writingDrafts[w.id]) || '';
+      $('wrInput').value = savedDraft;
+      const wc = savedDraft.trim().split(/\s+/).filter(Boolean).length;
+      $('wrWordCount').textContent = `${wc} 词`;
       // Restored Clickable Suggested High-Band Phrase Chips!
       $('wrSuggested').innerHTML = (w.suggested || []).map(s => `<button class="pill-chip" data-wsug="${esc(s)}" type="button">+ ${esc(s)}</button>`).join('');
-      scanWeakWords($('wrInput').value);
+      scanWeakWords(savedDraft);
     }
     $('writingList').addEventListener('click', e => { const r = e.target.closest('[data-wridx]'); if (!r) return; curWrIdx = Number(r.dataset.wridx); renderWriting(); });
     $('wrSuggested').addEventListener('click', e => {
@@ -3853,6 +4465,8 @@ const WEAK_WORDS_FULL = [
       ta.focus(); ta.dispatchEvent(new Event('input')); showToast(`已插入：${b.dataset.wsug}`);
     });
     $('wrInput').addEventListener('input', e => {
+      const w = ALL_WRITINGS[curWrIdx];
+      if (w) { state.writingDrafts = state.writingDrafts || {}; state.writingDrafts[w.id] = e.target.value; saveState(); }
       const wc = e.target.value.trim().split(/\s+/).filter(Boolean).length;
       $('wrWordCount').textContent = `${wc} 词`; scanWeakWords(e.target.value);
     });
@@ -3909,8 +4523,17 @@ const WEAK_WORDS_FULL = [
         $('reviewEmpty').classList.add('hidden'); $('reviewStage').classList.remove('hidden');
         const p = due[reviewIdx % due.length]; flipped = false; $('flipCard').classList.remove('flipped');
         $('fcTrack').textContent = TRACK_META[p.track]?.short || p.track;
-        if (curRevMode === 'cloze') { $('fcFrontText').textContent = p.meaning || '回忆对应英文表达'; $('fcPhonetic').textContent = ''; $('fcClozeWrap').classList.remove('hidden'); $('fcClozeInput').value = ''; }
-        else { $('fcFrontText').textContent = p.text; $('fcPhonetic').textContent = p.phonetic || ''; $('fcClozeWrap').classList.add('hidden'); }
+        if (curRevMode === 'cloze') {
+          $('fcFrontText').textContent = p.meaning || '回忆对应英文表达';
+          $('fcPhonetic').textContent = '';
+          $('fcClozeWrap').classList.remove('hidden');
+          $('fcClozeInput').value = '';
+          $('fcClozeFb').innerHTML = '';
+        } else {
+          $('fcFrontText').textContent = p.text;
+          $('fcPhonetic').textContent = p.phonetic || '';
+          $('fcClozeWrap').classList.add('hidden');
+        }
         $('fcMeaning').textContent = `${p.text} — ${p.meaning || ''}`; $('fcExample').textContent = p.example || '';
         const st = p.stability || 1;
         $('iv1').textContent = '10 分钟'; $('iv2').textContent = `${nextDays(st, 2)} 天`; $('iv3').textContent = `${nextDays(st, 3)} 天`; $('iv4').textContent = `${nextDays(st, 4)} 天`;
@@ -3918,6 +4541,33 @@ const WEAK_WORDS_FULL = [
       else if (curDeckSub === 'traps') renderTraps();
       else renderForecast();
     }
+
+    function checkFcCloze() {
+      const due = duePhrases(); if (!due.length) return;
+      const p = due[reviewIdx % due.length];
+      const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9'\s-]/g, '').replace(/\s+/g, ' ').trim();
+      const got = norm($('fcClozeInput').value), want = norm(p.text);
+      if (!got) { $('fcClozeFb').innerHTML = '<span style="color:var(--amber);">请先键入英文语块</span>'; return; }
+      if (got === want) {
+        $('fcClozeFb').innerHTML = `<span style="color:var(--green);">✓ 完全正确！已为你翻面核对例句</span>`;
+        setTimeout(() => { flipped = true; $('flipCard').classList.add('flipped'); }, 350);
+      } else {
+        $('fcClozeFb').innerHTML = `<span style="color:var(--coral);">偏差对比：</span> ${wordDiff(got, p.text)}`;
+      }
+    }
+    $('btnFcClozeCheck')?.addEventListener('click', e => { e.stopPropagation(); checkFcCloze(); });
+    $('btnFcClozeHint')?.addEventListener('click', e => {
+      e.stopPropagation();
+      const due = duePhrases(); if (!due.length) return;
+      const words = due[reviewIdx % due.length].text.split(/\s+/);
+      const hint = words.map((w, idx) => idx === 0 ? w : w[0] + '_'.repeat(Math.max(1, w.length - 1))).join(' ');
+      $('fcClozeFb').innerHTML = `<span style="color:var(--blue);">首词提示：${esc(hint)}</span>`;
+      if (!$('fcClozeInput').value.trim()) $('fcClozeInput').value = words[0] + ' ';
+      $('fcClozeInput').focus();
+    });
+    $('fcClozeInput')?.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); checkFcCloze(); }
+    });
 
     function rateCard(rating) {
       const due = duePhrases(); if (!due.length) return;
@@ -3963,7 +4613,7 @@ const WEAK_WORDS_FULL = [
       const dark = state.theme === 'glass-dark';
       $('forecastSvgWrap').innerHTML = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="max-width:100%;height:auto;display:block;margin:0 auto;">${buckets.map((b, i) => {
         const x = gap + i * (bw + gap), bh = Math.max(8, (b.cnt / max) * 120), y = 140 - bh;
-        return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="12" fill="${dark ? '#3898FF' : '#0066D6'}" opacity="0.86"/><text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="${dark ? '#FFF' : '#0D131E'}">${b.cnt}</text><text x="${x + bw / 2}" y="164" text-anchor="middle" font-size="12" fill="${dark ? 'rgba(255,255,255,0.58)' : 'rgba(13,19,30,0.58)'}">${b.label}</text>`;
+        return `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="12" fill="${dark ? '#409CFF' : '#0071E3'}" opacity="0.88"/><text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" font-size="12" font-weight="600" fill="${dark ? '#FFF' : '#0B1220'}">${b.cnt}</text><text x="${x + bw / 2}" y="164" text-anchor="middle" font-size="12" fill="${dark ? 'rgba(255,255,255,0.58)' : 'rgba(11,18,32,0.58)'}">${b.label}</text>`;
       }).join('')}</svg>`;
     }
 
@@ -3980,7 +4630,7 @@ const WEAK_WORDS_FULL = [
     });
     $('btnFcFlip').addEventListener('click', e => { e.stopPropagation(); flipped = true; $('flipCard').classList.add('flipped'); });
     $('btnFcFlipBack').addEventListener('click', e => { e.stopPropagation(); flipped = false; $('flipCard').classList.remove('flipped'); });
-    $('flipCard').addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('input')) return; flipped = !flipped; $('flipCard').classList.toggle('flipped', flipped); });
+    $('flipCard').addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('input') || e.target.closest('#fcClozeWrap')) return; flipped = !flipped; $('flipCard').classList.toggle('flipped', flipped); });
     $('btnFcSpeak').addEventListener('click', e => { e.stopPropagation(); const due = duePhrases(); if (due.length) speakEn(due[reviewIdx % due.length].text, 0.94); });
     document.querySelectorAll('.fsrs-btn').forEach(b => b.addEventListener('click', () => rateCard(Number(b.dataset.rate))));
     $('btnPracticeAll').addEventListener('click', () => { state.phrases.forEach(p => { p.dueAt = Date.now() - 1000; }); saveState(); renderDeck(); showToast('已重排全部 150 条语块供温习'); });
@@ -3998,21 +4648,48 @@ const WEAK_WORDS_FULL = [
       });
     });
 
-    // Generic Modal, Backup & Restored Reset Demo
+    // Generic Modal, Backdrop Click Close, Backup & Restored Reset Demo
     let genSaveCb = null;
     function openGenModal(title, html, onSave) { $('genTitle').textContent = title; $('genBody').innerHTML = html; genSaveCb = onSave; $('genBackdrop').classList.add('open'); }
     const closeGen = () => { $('genBackdrop').classList.remove('open'); genSaveCb = null; };
     $('btnGenClose').addEventListener('click', closeGen);
     $('btnGenCancel').addEventListener('click', closeGen);
     $('btnGenSave').addEventListener('click', () => { if (genSaveCb) genSaveCb(); closeGen(); });
+    $('genBackdrop').addEventListener('click', e => { if (e.target === $('genBackdrop')) closeGen(); });
+    $('phraseBackdrop').addEventListener('click', e => { if (e.target === $('phraseBackdrop')) $('phraseBackdrop').classList.remove('open'); });
 
     const exportJson = (data, name) => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
       const a = document.createElement('a'); a.href = url; a.download = name; a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
+    function updateBackupNudge() {
+      const ref = state.lastBackupAt || state.firstSeenAt || Date.now();
+      const days = Math.floor((Date.now() - ref) / 86400000);
+      const overdue = days >= 7;
+      $('backupNudgeDot')?.classList.toggle('hidden', !overdue);
+      const lbl = $('backupStatusLabel');
+      if (lbl) {
+        if (state.lastBackupAt) {
+          const d = new Date(state.lastBackupAt);
+          const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          lbl.textContent = overdue ? `已 ${days} 天未备份（上次 ${dateStr}），建议导出防丢` : `上次备份：${dateStr}（状态安全）`;
+          lbl.style.color = overdue ? 'var(--coral)' : 'var(--ink-3)';
+        } else {
+          lbl.textContent = overdue ? `已使用 ${days} 天尚未导出备份，建议导出 JSON` : '建议每 7 天备份一次以防浏览器清缓存';
+          lbl.style.color = overdue ? 'var(--coral)' : 'var(--ink-3)';
+        }
+      }
+    }
+
     $('btnExportPhrases').addEventListener('click', () => exportJson(state.phrases, 'cadence-phrases.json'));
-    $('btnExportAll').addEventListener('click', () => exportJson(state, 'cadence-backup.json'));
+    $('btnExportAll').addEventListener('click', () => {
+      exportJson(state, `cadence-backup-${todayKey()}.json`);
+      state.lastBackupAt = Date.now();
+      saveState();
+      updateBackupNudge();
+      showToast('全部学习进度已导出备份');
+    });
     $('btnImportAll').addEventListener('click', () => $('importAllInput').click());
     $('importAllInput').addEventListener('change', e => {
       const f = e.target.files?.[0]; if (!f) return;
@@ -4028,14 +4705,30 @@ const WEAK_WORDS_FULL = [
 
     window.addEventListener('keydown', e => {
       const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (e.key === 'Escape') { $('phraseBackdrop').classList.remove('open'); $('sheetBackdrop').classList.remove('open'); $('tutorBackdrop').classList.remove('open'); closeGen(); return; }
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key === 'Escape') { $('phraseBackdrop').classList.remove('open'); $('sheetBackdrop').classList.remove('open'); $('tutorBackdrop').classList.remove('open'); closeGen(); }
-      else if (state.activeTab === 'deck' && curDeckSub === 'review') {
+      if (state.activeTab === 'deck' && curDeckSub === 'review') {
         if (e.code === 'Space') { e.preventDefault(); flipped = !flipped; $('flipCard').classList.toggle('flipped', flipped); }
         else if (['1','2','3','4'].includes(e.key)) rateCard(Number(e.key));
         else if (e.key === 'a' || e.key === 'A') $('btnFcSpeak').click();
       }
     });
+
+    // Subtle Apple Liquid Glass Specular Pointer Tracking (auto-disabled in flat-light & reduced motion)
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let gleamRaf = null;
+      document.addEventListener('pointermove', e => {
+        if (state.theme === 'flat-light' || gleamRaf) return;
+        const card = e.target.closest?.('.glass-surface');
+        if (!card) return;
+        gleamRaf = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+          gleamRaf = null;
+        });
+      }, { passive: true });
+    }
 
     function initUI() {
       applyTheme(state.theme || 'glass-light');
@@ -4046,13 +4739,16 @@ const WEAK_WORDS_FULL = [
       $('inpAiModel').value = state.aiModel || 'gemini-helium';
       $('inpAiBase').value = state.aiBaseUrl || '';
       $('selThinking').value = state.thinkingLevel || 'medium';
-      loadVoices(); updateEngineBadge(); renderToday();
+      loadVoices(); updateEngineBadge(); refreshTtsCacheInfo(); updateBackupNudge(); renderToday();
       switchTab(state.activeTab || 'today');
       setTimeout(positionNavThumb, 80);
+      if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     }
     initUI();
 
-  })();
+})();
   </script>
 </body>
 </html>

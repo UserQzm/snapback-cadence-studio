@@ -1,0 +1,800 @@
+  <!-- Living Painterly Apple Silk Backdrop -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="silk-wave sw-1"></div>
+    <div class="silk-wave sw-2"></div>
+    <div class="silk-wave sw-3"></div>
+    <div class="silk-grain"></div>
+  </div>
+
+  <!-- Inline SF-Symbols-Style SVG Sprite -->
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+    <defs>
+      <symbol id="i-brand" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></symbol>
+      <symbol id="i-craft" viewBox="0 0 24 24"><path d="M12 3l7 17H5L12 3z"/><path d="M12 17l4.5-9"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3.2v5.6c0 4.6-3.1 8.1-7.5 9.2-4.4-1.1-7.5-4.6-7.5-9.2V6.2L12 3z"/><path d="M9 12l2 2 4-4.5"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2l2-5 3 10 3-13 3 12 2-4h3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><rect x="3.5" y="11" width="4" height="9" rx="1.2"/><rect x="10" y="5" width="4" height="15" rx="1.2"/><rect x="16.5" y="8.5" width="4" height="11.5" rx="1.2"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5z"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></symbol>
+      <symbol id="i-zen" viewBox="0 0 24 24"><path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7V5z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6L4 8.8"/><path d="M4 4v4.8h4.8"/></symbol>
+      <symbol id="i-breath" viewBox="0 0 24 24"><path d="M12 3c2 4 6 5.5 6 10a6 6 0 1 1-12 0c0-4.5 4-6 6-10z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4.5 13H12l-1 9 8.5-11H12l1-9z"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-13"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4m0 0h11l-2.5 4.5L16 13H5"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20.5 11.5l-6.3 2.3L12 20l-2.2-6.2L3.5 11.5l6.3-2.3L12 3z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke-width="2.2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app-shell">
+    <!-- Floating Crystalline Glass Top Chrome -->
+    <header class="topbar">
+      <div class="brand-pill">
+        <span class="brand-mark"><svg class="ico ico-sm"><use href="#i-brand"/></svg></span>
+        <span class="brand-name">回神</span>
+        <span class="brand-sep"></span>
+        <span class="live-pill"><span id="liveDot" class="live-dot"></span><span id="liveStatus">待命</span></span>
+      </div>
+
+      <nav class="nav-dock" id="mainNav" aria-label="主导航">
+        <div class="nav-thumb" id="navThumb"></div>
+        <button class="nav-btn active" data-tab="focus" type="button"><svg class="ico ico-sm"><use href="#i-focus"/></svg><span>专注</span></button>
+        <button class="nav-btn" data-tab="craft" type="button"><svg class="ico ico-sm"><use href="#i-craft"/></svg><span>练琴</span></button>
+        <button class="nav-btn" data-tab="stability" type="button"><svg class="ico ico-sm"><use href="#i-shield"/></svg><span>防崩</span></button>
+        <button class="nav-btn" data-tab="stage" type="button"><svg class="ico ico-sm"><use href="#i-wave"/></svg><span>暗房</span><span class="nav-count" id="badgeTakes">0</span></button>
+        <button class="nav-btn" data-tab="roles" type="button"><svg class="ico ico-sm"><use href="#i-chart"/></svg><span>复盘</span><span class="nav-count" id="badgePieces">0</span></button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="icon-pill helium" id="btnOpenCoach" type="button" title="Helium AI 练琴审查、重心规划与听音导师">
+          <svg class="ico ico-sm"><use href="#i-spark"/></svg><span id="snapAiPill">Helium 导师</span>
+        </button>
+        <button class="icon-pill" id="btnWakeLock" type="button" title="屏幕常亮防息屏">
+          <svg class="ico ico-sm"><use href="#i-sun"/></svg><span class="hide-sm" id="wakeLockLabel">常亮关</span>
+        </button>
+        <button class="icon-pill" id="btnTheme" type="button" title="切换视觉质感：透玻浅 / 透玻暗 / 极简扁平">
+          <svg class="ico ico-sm" id="themeIco"><use href="#i-layers"/></svg><span class="hide-sm" id="themeLabel">透玻</span>
+        </button>
+        <button class="icon-pill" id="btnZen" type="button" title="禅定沉浸模式">
+          <svg class="ico ico-sm"><use href="#i-zen"/></svg>
+        </button>
+        <button class="icon-pill" id="btnSettings" type="button" title="设置、Helium API 与备份">
+          <svg class="ico ico-sm"><use href="#i-settings"/></svg>
+          <span id="snapBackupDot" class="nudge-dot hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: FOCUS SANCTUARY                                           -->
+    <!-- ================================================================ -->
+    <section id="tab-focus" class="view-panel active">
+      <div class="glass-surface focus-sanctuary">
+        <div class="piece-picker-pill">
+          <span style="font-size:12px;color:var(--ink-3);font-weight:600;white-space:nowrap;">当前曲目</span>
+          <select id="focusPieceSel" class="select" aria-label="选择当前曲目"></select>
+        </div>
+
+        <p id="focusWhisper" class="focus-mantra-whisper">我在。定好这一轮的专注时间，先把心沉下来，别让手指比脑子先跑。</p>
+
+        <div class="dial-stage">
+          <svg class="dial-svg" viewBox="0 0 284 284" aria-hidden="true">
+            <circle class="dial-track" cx="142" cy="142" r="131"/>
+            <circle id="dialProgress" class="dial-progress" cx="142" cy="142" r="131" stroke-dasharray="823.10" stroke-dashoffset="0"/>
+          </svg>
+          <div class="dial-inner">
+            <span id="dialModeLabel" class="dial-mode-label">深度练琴</span>
+            <div id="focusClock" class="dial-clock tabular">45:00</div>
+            <span id="dialSub" class="dial-sub">点击下方开始</span>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+          <div class="segmented" id="focusPresets">
+            <button class="seg-btn" data-min="15" type="button">15 分</button>
+            <button class="seg-btn" data-min="25" type="button">25 分</button>
+            <button class="seg-btn active" data-min="45" type="button">45 分</button>
+            <button class="seg-btn" data-min="60" type="button">60 分</button>
+            <button class="seg-btn" data-min="90" type="button">90 分</button>
+          </div>
+          <label class="ios-switch" title="专注结束后自动切换 5 分钟休整">
+            <input id="chkPomodoro" type="checkbox" /><span class="switch-track"></span><span>自动休整</span>
+          </label>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
+          <button id="btnFocusStart" class="btn btn-primary btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-play"/></svg><span>开始专注托管</span></button>
+          <button id="btnFocusReset" class="btn btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-reset"/></svg><span>重置</span></button>
+          <button id="btnOpenBreath" class="btn btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-breath"/></svg><span>呼吸锚定</span></button>
+          <button id="btnSlipGate" class="btn btn-danger btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-bolt"/></svg><span>手滑想看手机 / 即将破功</span></button>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-item"><div class="stat-val" id="statFocusMin">0</div><div class="stat-label">今日专注分钟</div></div>
+          <div class="stat-item"><div class="stat-val" id="statFocusSessions">0</div><div class="stat-label">完成轮次</div></div>
+          <div class="stat-item"><div class="stat-val" id="statIntercepts">0</div><div class="stat-label">成功回神次数</div></div>
+          <div class="stat-item"><div class="stat-val" id="statStreakDays">0</div><div class="stat-label">连续练琴天数</div></div>
+        </div>
+      </div>
+
+      <div class="dock-grid-2">
+        <div class="glass-surface">
+          <div class="head-row">
+            <div><h2 class="card-title">本地声景与专注守护</h2><p class="card-sub">纯前端温和滤波环境音，无刺耳高频</p></div>
+            <button id="btnNoiseToggle" class="btn btn-sm" type="button">开启环境音</button>
+          </div>
+          <div class="pill-row" id="noiseModes" style="margin-bottom:14px;">
+            <button class="pill-chip active" data-noise="brown" type="button">暖棕噪</button>
+            <button class="pill-chip" data-noise="hall" type="button">音乐厅静默底噪</button>
+            <button class="pill-chip" data-noise="rain" type="button">柔和细雨</button>
+            <button class="pill-chip" data-noise="vinyl" type="button">静夜微尘</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+            <svg class="ico ico-sm" style="color:var(--ink-3);"><use href="#i-volume"/></svg>
+            <input id="noiseVol" class="ios-slider" type="range" min="0" max="100" value="32" style="flex:1;" />
+            <span id="noiseVolVal" class="tabular" style="font-size:12px;color:var(--ink-2);min-width:34px;text-align:right;">32%</span>
+          </div>
+          <div class="inset-list">
+            <div class="inset-row"><span style="font-size:13.5px;font-weight:540;">黑白灰度降温</span><label class="ios-switch"><input id="chkGrayscale" type="checkbox" /><span class="switch-track"></span></label></div>
+            <div class="inset-row"><span style="font-size:13.5px;font-weight:540;">切屏回来自动提醒</span><label class="ios-switch"><input id="chkTabWatch" type="checkbox" checked /><span class="switch-track"></span></label></div>
+          </div>
+        </div>
+
+        <div class="glass-surface">
+          <div class="head-row">
+            <div><h2 class="card-title">杂念暂存箱</h2><p class="card-sub">飘过的杂念先扔进来，练完再处理或一键升格为心得</p></div>
+            <button id="btnThoughtClear" class="btn btn-xs" type="button">清空</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:12px;">
+            <input id="thoughtInput" class="input" type="text" placeholder="输入或口述飘过的念头…" style="flex:1;" />
+            <button id="btnThoughtMic" class="btn btn-icon" type="button" title="语音口述"><svg class="ico ico-sm"><use href="#i-mic"/></svg></button>
+            <button id="btnThoughtAdd" class="btn btn-dark btn-sm" type="button" style="height:36px;">暂存</button>
+          </div>
+          <div id="thoughtList" class="inset-list" style="max-height:190px;overflow-y:auto;"></div>
+        </div>
+      </div>
+
+      <!-- Restored 24-Hour Focus Distribution + Per-Piece Minutes -->
+      <div class="glass-surface" id="hoursCard" style="margin-top:18px;">
+        <div class="head-row" style="margin-bottom:6px;">
+          <div><h2 class="card-title">24 小时专注时段分布与曲目耗时</h2><p class="card-sub">识别你每天大脑最清醒的黄金练琴时段</p></div>
+        </div>
+        <div id="hours24Grid" class="hours-24"></div>
+        <div id="pieceBars" style="display:flex;flex-direction:column;gap:9px;margin-top:16px;padding-top:14px;border-top:0.5px solid var(--hairline);"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: PRACTICE ATELIER (Metronome + Dual Counters + Routine + 25 Insights + Playbook) -->
+    <!-- ================================================================ -->
+    <section id="tab-craft" class="view-panel">
+      <div class="section-header">
+        <div><div class="section-kicker">Practice Atelier</div><h1 class="section-title">节拍器、双计数器与练琴心得</h1></div>
+        <div class="pill-row">
+          <span style="font-size:12.5px;color:var(--ink-2);">当前曲目</span>
+          <select id="craftPieceSel" class="select" style="min-width:200px;"></select>
+        </div>
+      </div>
+
+      <div class="atelier-top-grid">
+        <!-- Studio Physical-Modeling Acoustic Metronome with ALL 4 Original Speed Buttons -->
+        <div class="glass-surface">
+          <div class="head-row" style="margin-bottom:12px;">
+            <div><h2 class="card-title">音乐厅级物理建模节拍器</h2><p class="card-sub">红木木鱼 / 德式机械摆(+钟声) / 枫木鼓边 / 马林巴 / 柔毡 · 静音小节与渐速</p></div>
+            <div class="segmented" id="metroTones">
+              <button class="seg-btn active" data-tone="wood" type="button">木鱼</button>
+              <button class="seg-btn" data-tone="mech" type="button">机械摆</button>
+              <button class="seg-btn" data-tone="rim" type="button">鼓边</button>
+              <button class="seg-btn" data-tone="marimba" type="button">马林巴</button>
+              <button class="seg-btn" data-tone="soft" type="button">柔毡</button>
+            </div>
+          </div>
+
+          <div class="metro-hero">
+            <div class="metro-bpm-block">
+              <button id="btnBpmDown" class="btn btn-icon" type="button" aria-label="降速"><svg class="ico ico-sm"><use href="#i-minus"/></svg></button>
+              <div>
+                <div id="metroBpmVal" class="metro-bpm-num">76</div>
+                <div id="metroTempoWord" style="text-align:center;font-size:12px;color:var(--ink-3);font-weight:560;">Andante · 行板</div>
+                <div id="baseBpmBadge" style="text-align:center;font-size:11px;color:var(--accent);font-weight:600;margin-top:2px;min-height:15px;"></div>
+              </div>
+              <button id="btnBpmUp" class="btn btn-icon" type="button" aria-label="升速"><svg class="ico ico-sm"><use href="#i-plus"/></svg></button>
+            </div>
+            <div class="pendulum-stage" aria-hidden="true"><div id="pendulumArm" class="pendulum-arm"></div></div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button id="btnTapTempo" class="btn" type="button">轻点测速</button>
+              <button id="btnMetroToggle" class="btn btn-primary btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-play"/></svg><span>启动节拍器</span></button>
+            </div>
+          </div>
+
+          <input id="metroSlider" class="ios-slider" type="range" min="36" max="220" value="76" style="width:100%;margin-bottom:14px;" />
+
+          <!-- All 4 Original Speed Ratio Buttons Preserved -->
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <div class="pill-row" id="speedRatios">
+              <button class="pill-chip" id="btnHalfSpeed" data-ratio="0.5" type="button">×50% 极慢破惯性</button>
+              <button class="pill-chip" id="btnSixtyFive" data-ratio="0.65" type="button">×65% 改呼吸强弱</button>
+              <button class="pill-chip" id="btnRescue95" data-ratio="0.95" type="button">-5% 急救踩实</button>
+              <button class="pill-chip active" id="btnRestoreBase" data-ratio="1" type="button">恢复基准速</button>
+            </div>
+            <span id="silentBarStatus" style="font-size:12px;color:var(--brass);font-weight:620;"></span>
+          </div>
+
+          <div id="beatMatrix" class="beat-matrix" aria-label="拍号重音矩阵"></div>
+
+          <div class="metro-audio-bar">
+            <div style="display:flex;align-items:center;gap:9px;flex:1;min-width:170px;">
+              <svg class="ico ico-sm" style="color:var(--ink-3);"><use href="#i-volume"/></svg>
+              <input id="metroVol" class="ios-slider" type="range" min="15" max="100" value="82" style="flex:1;" aria-label="节拍器音量" />
+              <span id="metroVolVal" class="tabular" style="font-size:11.5px;color:var(--ink-2);min-width:32px;text-align:right;">82%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label class="ios-switch" style="font-size:12px;" title="叠加极细腻的木质琴房早期反射声，让节拍声更自然饱满">
+                <input id="chkMetroRoom" type="checkbox" checked /><span class="switch-track"></span><span>琴房润色</span>
+              </label>
+              <button id="btnToneA440" class="btn btn-xs btn-brass" type="button" title="播放/关闭斯坦威 A440 参考音叉">A440 音叉</button>
+            </div>
+          </div>
+
+          <div class="control-grid-row">
+            <label class="mini-field">拍号
+              <select id="selTimeSig" class="select" style="padding:5px 24px 5px 10px;font-size:12.5px;">
+                <option value="2">2/4</option><option value="3">3/4</option><option value="4" selected>4/4</option>
+                <option value="5">5/4</option><option value="6">6/8</option><option value="9">9/8</option><option value="12">12/8</option>
+              </select>
+            </label>
+            <label class="mini-field">细分
+              <select id="selSubdiv" class="select" style="padding:5px 24px 5px 10px;font-size:12.5px;">
+                <option value="1" selected>单拍</option><option value="2">八分</option><option value="3">三连音</option><option value="4">十六分</option>
+              </select>
+            </label>
+            <label class="mini-field">静音小节
+              <select id="selSilentBar" class="select" style="padding:5px 24px 5px 10px;font-size:12.5px;">
+                <option value="0,0" selected>关闭</option><option value="2,1">响 2 静 1</option><option value="3,1">响 3 静 1</option><option value="1,1">响 1 静 1</option><option value="2,2">响 2 静 2</option>
+              </select>
+            </label>
+            <label class="mini-field">渐速
+              <select id="selRamp" class="select" style="padding:5px 24px 5px 10px;font-size:12.5px;">
+                <option value="0" selected>关闭</option><option value="2">+2 / 4小节</option><option value="4">+4 / 4小节</option><option value="5">+5 / 8小节</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <!-- Restored Dual Customizable Counters (Replacing Tuner as Requested!) -->
+        <div class="glass-surface">
+          <div class="head-row" style="margin-bottom:10px;">
+            <div><h2 class="card-title">难点 200% 双计数器</h2><p class="card-sub">名称可点按编辑 · 点左侧记总遍，点右侧记连续全对</p></div>
+            <button id="btnCounterResetAll" class="btn btn-xs" type="button">全部清零</button>
+          </div>
+
+          <div class="dual-counters">
+            <div class="counter-well" id="counterBoxA" role="button" tabindex="0">
+              <input id="inpNameA" class="counter-name-input" type="text" value="总遍数" aria-label="左侧计数器名称" />
+              <div id="counterValA" class="counter-big">0</div>
+              <div style="font-size:11.5px;color:var(--ink-3);margin-top:6px;">点按 +1</div>
+            </div>
+            <div class="counter-well" id="counterBoxB" role="button" tabindex="0">
+              <input id="inpNameB" class="counter-name-input" type="text" value="连续全对" aria-label="右侧计数器名称" />
+              <div id="counterValB" class="counter-big" style="color:var(--green);">0</div>
+              <div id="counterTargetSub" style="font-size:11.5px;color:var(--ink-3);margin-top:6px;">目标 5 遍 · +1</div>
+            </div>
+          </div>
+
+          <div class="bar-track" style="margin-bottom:12px;"><div id="counterBarFill" class="bar-fill green" style="width:0%;"></div></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <span style="font-size:12.5px;color:var(--ink-2);">连对目标：<strong id="targetNumLabel" class="tabular">5</strong> 遍</span>
+            <div style="display:flex;gap:6px;">
+              <button id="btnTargetMinus" class="btn btn-icon btn-xs" type="button" aria-label="减少目标"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-minus"/></svg></button>
+              <button id="btnTargetPlus" class="btn btn-icon btn-xs" type="button" aria-label="增加目标"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-plus"/></svg></button>
+            </div>
+          </div>
+
+          <button id="btnStreakMistake" class="btn btn-danger" type="button" style="width:100%;">失误（右侧连对清零，左侧总遍 +1）</button>
+        </div>
+      </div>
+
+      <div class="atelier-mid-grid">
+        <!-- Practice Routine Checklist -->
+        <div class="glass-surface">
+          <div class="head-row" style="margin-bottom:10px;">
+            <div><h2 class="card-title">今日练琴流程清单</h2><p class="card-sub" id="routineSummary">0 / 5 步完成</p></div>
+            <button id="btnRoutineReset" class="btn btn-xs" type="button">重置勾选</button>
+          </div>
+          <div class="bar-track" style="margin-bottom:12px;"><div id="routineBar" class="bar-fill green" style="width:0%;"></div></div>
+          <div id="routineList" class="inset-list" style="margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;">
+            <input id="routineInput" class="input" type="text" placeholder="添加练习步骤…" style="flex:1;" />
+            <input id="routineMin" class="input tabular" type="number" min="1" max="90" value="5" style="width:64px;text-align:center;" />
+            <button id="btnRoutineAdd" class="btn btn-dark btn-sm" type="button" style="height:36px;">添加</button>
+          </div>
+        </div>
+
+        <!-- 6 Concert-Pianist Diagnostic Playbooks -->
+        <div class="glass-surface">
+          <div class="head-row" style="margin-bottom:10px;">
+            <div><h2 class="card-title">演奏瓶颈诊断决策树（6 类）</h2><p class="card-sub">点开对应症状，直接对照音乐厅级练法处方</p></div>
+          </div>
+          <div id="playbookList" class="inset-list"></div>
+        </div>
+      </div>
+
+      <!-- 25 Verbatim Insights with Restored Voice Symptom Diagnosis -->
+      <div class="glass-surface">
+        <div class="head-row">
+          <div><h2 class="card-title">我的 25 条核心练琴心得</h2><p class="card-sub">100% 保留原话 · 支持语音诊断匹配、关键词检索、置顶与编辑</p></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnVoiceDiag" class="btn btn-brass btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>语音诊断匹配</span></button>
+            <button id="btnClearDiag" class="btn btn-sm" type="button">全部显示</button>
+            <button id="btnAddInsight" class="btn btn-dark btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-plus"/></svg><span>新增感悟</span></button>
+          </div>
+        </div>
+
+        <div class="spotlight-quote">
+          <div>
+            <div style="font-family:var(--font-ui);font-size:11px;font-weight:660;letter-spacing:0.06em;text-transform:uppercase;color:var(--brass);margin-bottom:5px;">今日焦点提醒</div>
+            <div id="spotlightText"></div>
+          </div>
+          <button id="btnNextSpotlight" class="btn btn-brass btn-sm" type="button">换一条</button>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+          <div class="search-wrap" style="flex:1;min-width:220px;">
+            <svg class="ico ico-sm"><use href="#i-search"/></svg>
+            <input id="insightSearch" class="input" type="text" placeholder="搜关键词或症状：抢拍、手僵、弱奏、踏板、肖邦、背谱…" />
+          </div>
+          <div id="insightTagFilters" class="pill-row"></div>
+        </div>
+
+        <div id="insightList" class="inset-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: STAGE RESILIENCE                                          -->
+    <!-- ================================================================ -->
+    <section id="tab-stability" class="view-panel">
+      <div class="glass-surface mantra-hero">
+        <div class="section-kicker">Stage Resilience · 上台核心总纲</div>
+        <div id="coreMantraText" class="mantra-text"></div>
+      </div>
+
+      <div class="drills-row">
+        <div class="glass-surface">
+          <div class="section-kicker">专项 01 · 反惯性</div>
+          <h3 class="card-title">随机捣乱指令器</h3>
+          <p class="card-sub">跑顺时抛出指令，打断纯肌肉惯性</p>
+          <div id="disruptScreen" class="drill-screen">点击下方启动，练琴中途接收随机反惯性指令</div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+            <select id="selDisruptSec" class="select" style="flex:1;font-size:12.5px;padding:7px 24px 7px 10px;">
+              <option value="8">每 8 秒</option><option value="15" selected>每 15 秒</option><option value="25">每 25 秒</option>
+            </select>
+            <select id="selDisruptMode" class="select" style="flex:1;font-size:12.5px;padding:7px 24px 7px 10px;">
+              <option value="visual" selected>纯视觉提示</option><option value="chime">轻柔提示音</option><option value="tts">语音播报</option>
+            </select>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnDisruptToggle" class="btn btn-primary btn-sm" type="button" style="flex:1;">启动捣乱</button>
+            <button id="btnDisruptOnce" class="btn btn-sm" type="button">抛一条</button>
+            <button id="btnManageDisrupt" class="btn btn-sm" type="button">管理</button>
+          </div>
+        </div>
+
+        <div class="glass-surface">
+          <div class="section-kicker">专项 02 · 防小错雪崩</div>
+          <h3 class="card-title">出错后 1 秒急救演练</h3>
+          <p class="card-sub">立刻吐气 → 沉重心 → 微拉慢 5% 踩实拍子</p>
+          <div id="rescueScreen" class="drill-screen">点击下方模拟“刚破了个小口子”，触发 1 秒急救流程</div>
+          <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
+            <button id="btnTriggerRescue" class="btn btn-danger btn-sm" type="button" style="flex:1;">模拟小错 · 立刻急救</button>
+            <span id="rescueCountPill" class="tag-mini pin tabular">已救场 0</span>
+          </div>
+        </div>
+
+        <div class="glass-surface">
+          <div class="section-kicker">专项 03 · 半截起手</div>
+          <h3 class="card-title">歇脚点空降考官</h3>
+          <p class="card-sub">按历史稳住/卡壳加权，优先抽考薄弱锚点</p>
+          <div id="checkpointScreen" class="drill-screen">自动读取当前曲目的 4–6 个歇脚点直接抽考起手</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnDrawCheckpoint" class="btn btn-brass btn-sm" type="button" style="flex:1;">随机抽歇脚点</button>
+            <button id="btnCpPass" class="btn btn-green btn-sm hidden" type="button">稳住</button>
+            <button id="btnCpFail" class="btn btn-danger btn-sm hidden" type="button">卡壳</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-surface">
+        <div class="head-row">
+          <div><h2 class="card-title">我的上台发挥不稳：4 条定制逻辑链条与落地方案</h2><p class="card-sub">保留全部原话 · 展开自查并一键跳转对应训练动作</p></div>
+        </div>
+        <div id="chainsAccordion" class="inset-list"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: STAGE & ACOUSTIC DARKROOM (100% Original Parity, ZERO Fake Synth) -->
+    <!-- ================================================================ -->
+    <section id="tab-stage" class="view-panel">
+      <div class="section-header">
+        <div><div class="section-kicker">Stage & Acoustic Darkroom</div><h1 class="section-title">舞台高压演练与真实录音暗房</h1></div>
+        <div class="pill-row">
+          <button id="btnStageDraw" class="btn btn-brass btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-shuffle"/></svg><span>冷手盲抽曲目</span></button>
+          <button id="btnImmersion" class="btn btn-dark btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-zen"/></svg><span>纯黑舞台沉浸</span></button>
+          <select id="stagePieceSel" class="select" style="min-width:190px;"></select>
+        </div>
+      </div>
+
+      <div class="darkroom-grid">
+        <div class="glass-surface">
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+            <div style="min-width:0;flex:1;">
+              <div id="stagePieceTitle" style="font-size:19px;font-weight:680;letter-spacing:-0.02em;">选择曲目开始录制或导入音频</div>
+              <div id="stagePieceSub" style="font-size:12.5px;color:var(--ink-2);margin-top:2px;"></div>
+              <div id="stagePieceRole" style="font-size:12.5px;color:var(--brass);font-weight:580;margin-top:5px;"></div>
+              <div id="stageCheckpointsRow" class="pill-row" style="margin-top:8px;"></div>
+            </div>
+            <div id="stageClock" class="rec-clock">00:00</div>
+          </div>
+
+          <div id="ritualBanner" style="font-size:13px;color:var(--brass);min-height:18px;margin-bottom:4px;font-weight:600;"></div>
+          <div class="vu-canvas-wrap"><canvas id="vuCanvas"></canvas></div>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
+            <button id="btnRecToggle" class="btn btn-danger btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-mic"/></svg><span>无压缩开录</span></button>
+            <button id="btnStageRecord" class="btn btn-primary btn-lg" type="button">走上舞台（3 秒落手仪式 + 开录）</button>
+            <button id="btnWalkonRec" class="btn btn-lg" type="button">5 秒候场开录</button>
+          </div>
+
+          <!-- Real Local Audio Import (Zero Fake Synth!) -->
+          <div id="importDropzone" class="import-dropzone" role="button" tabindex="0" aria-label="导入本地真实演奏音频">
+            <div style="display:flex;align-items:center;gap:12px;">
+              <span style="width:36px;height:36px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;">
+                <svg class="ico ico-sm"><use href="#i-upload"/></svg>
+              </span>
+              <div>
+                <div style="font-size:13.5px;font-weight:640;">导入本地真实演奏录音</div>
+                <div style="font-size:12px;color:var(--ink-2);">拖拽或点选 .wav / .mp3 / .m4a / .flac / .ogg / .aac，本地解码进入盲听暗房</div>
+              </div>
+            </div>
+            <span class="btn btn-sm btn-dark">选择音频</span>
+            <input id="audioFileInput" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aac" class="hidden" />
+          </div>
+
+          <!-- Waveform + Dynamic Tension Curve + Blind-Listen Curtain -->
+          <div class="waveform-box" id="waveformBox" title="点击波形任意位置跳转播放">
+            <canvas id="waveformCanvas"></canvas>
+            <div id="blindCurtain" class="blind-curtain">
+              <svg class="ico" style="width:28px;height:28px;opacity:0.85;"><use href="#i-eye"/></svg>
+              <div style="font-size:15px;font-weight:650;">盲听幕布已拉上</div>
+              <div style="font-size:12.5px;opacity:0.82;">闭眼只用耳朵听结构与气口，按 H 标抓人、按 F 标平了</div>
+              <button id="btnLiftCurtainInside" class="btn btn-sm" style="background:rgba(255,255,255,0.22);color:#FFF;margin-top:4px;" type="button">掀开幕布查看波形</button>
+            </div>
+          </div>
+
+          <!-- Restored Audition & Curtain Controls -->
+          <div style="display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              <button id="btnPlayToggle" class="btn btn-primary btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-play"/></svg><span>播放</span></button>
+              <button id="btnPlay90" class="btn btn-sm" type="button">评委前 90 秒</button>
+              <button id="btnPlayRand30" class="btn btn-sm" type="button">随机抽听 30 秒</button>
+              <button id="btnToggleCurtain" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-eye"/></svg><span>盲听幕布</span></button>
+              <button id="btnToggleCurve" class="btn btn-sm btn-brass" type="button">张力曲线：开</button>
+              <button id="btnToggleDrift" class="btn btn-sm btn-teal" type="button">节奏漂移：开</button>
+              <button id="btnDarkroomHelium" class="btn btn-sm btn-helium" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音审查</span></button>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select id="selPlaySpeed" class="select" style="padding:4px 22px 4px 8px;font-size:12px;">
+                <option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="0.85">0.85×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option>
+              </select>
+              <button id="btnExportWav" class="btn btn-xs" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-download"/></svg>WAV</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px;">
+            <button id="btnSetA" class="btn btn-xs" type="button">设 A</button>
+            <button id="btnSetB" class="btn btn-xs" type="button">设 B</button>
+            <button id="btnClearAB" class="btn btn-xs" type="button">清循环</button>
+            <button id="btnPinH" class="btn btn-xs btn-green" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-flag"/></svg>标 H 抓人有钩子</button>
+            <button id="btnPinF" class="btn btn-xs btn-danger" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-flag"/></svg>标 F 平了/气断了</button>
+          </div>
+
+          <div class="mirror-metrics">
+            <span>声镜：<strong id="mirrorLabel">原声直出</strong></span>
+            <span>时长：<strong id="metricDur">—</strong></span>
+            <span>峰值：<strong id="metricPeak">—</strong></span>
+            <span>均方根：<strong id="metricRms">—</strong></span>
+            <span>动态反差：<strong id="metricDyn">—</strong></span>
+            <span>节拍稳度：<strong id="metricDrift">—</strong></span>
+          </div>
+
+          <div class="pill-row" id="mirrorModes">
+            <button class="pill-chip active" data-mirror="dry" type="button">原声直出</button>
+            <button class="pill-chip" data-mirror="hall" type="button">音乐厅远场</button>
+            <button class="pill-chip" data-mirror="bass" type="button">低音声部</button>
+            <button class="pill-chip" data-mirror="melody" type="button">旋律清晰</button>
+            <button class="pill-chip" data-mirror="detail" type="button">指尖细节放大</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <div class="glass-surface">
+            <div class="head-row" style="margin-bottom:10px;">
+              <div><h2 class="card-title">录音档案库</h2><p class="card-sub">本地 IndexedDB 持久化存储</p></div>
+              <button id="btnCompareTakes" class="btn btn-xs" type="button">A/B 切换</button>
+            </div>
+            <div id="takesList" class="inset-list" style="max-height:280px;overflow-y:auto;"></div>
+          </div>
+
+          <div class="glass-surface">
+            <div class="head-row" style="margin-bottom:10px;">
+              <div><h2 class="card-title">时间轴诊断标记 (H / F)</h2><p class="card-sub">点击标签直接跳转该时刻回听</p></div>
+            </div>
+            <div id="pinsList" class="inset-list" style="max-height:220px;overflow-y:auto;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 5: REPERTOIRE, HEATMAP & ROLES                               -->
+    <!-- ================================================================ -->
+    <section id="tab-roles" class="view-panel">
+      <div class="section-header">
+        <div><div class="section-kicker">Review & Archive</div><h1 class="section-title">练琴热力图、曲目进度与角色对照卡</h1></div>
+        <div class="pill-row">
+          <button id="btnCopySummary" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-copy"/></svg><span>复制复盘摘要</span></button>
+          <button id="btnTemplateLib" class="btn btn-brass btn-sm" type="button">经典曲目模板 (12)</button>
+          <button id="btnAddPiece" class="btn btn-dark btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-plus"/></svg><span>添加曲目</span></button>
+        </div>
+      </div>
+
+      <div class="dock-grid-2" style="margin-bottom:18px;">
+        <div class="glass-surface">
+          <div class="head-row" style="margin-bottom:10px;">
+            <div><h2 class="card-title">12 周练琴一致性热力图</h2><p class="card-sub">颜色越深代表当日投入越扎实</p></div>
+          </div>
+          <div class="heatmap-wrap"><div id="heatmapGrid" class="heatmap-grid"></div></div>
+        </div>
+
+        <div class="glass-surface">
+          <div class="head-row" style="margin-bottom:6px;">
+            <div><h2 class="card-title">近 7 天专注趋势</h2><p class="card-sub">每日练琴分钟柱状统计</p></div>
+          </div>
+          <div id="bars7d" class="bars-7d"></div>
+        </div>
+      </div>
+
+      <div class="glass-surface" style="margin-bottom:18px;">
+        <div class="head-row" style="margin-bottom:12px;">
+          <div><h2 class="card-title">曲目掌握度看板</h2><p class="card-sub">跟踪舞台定位语、当前/目标 BPM 与歇脚点</p></div>
+        </div>
+        <div id="repertoireList" class="inset-list"></div>
+      </div>
+
+      <div class="glass-surface">
+        <div class="head-row" style="margin-bottom:12px;">
+          <div><h2 class="card-title">艺术形象、角色与大师对照卡</h2><p class="card-sub">牢记“1.艺术形象 → 2.时值声音 → 3.技术”，含大师处理对照</p></div>
+          <button id="btnAddRole" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-plus"/></svg><span>新建对照卡</span></button>
+        </div>
+        <div id="rolesList" class="inset-list"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pure-Black Stage Immersion Fullscreen Overlay (Restored!) -->
+  <div id="stageImmersion" class="stage-immersion" role="dialog" aria-modal="true" aria-label="纯黑舞台沉浸模式">
+    <span class="tag-mini" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.75);">纯黑舞台模式 · 允许小瑕疵，死守大结构</span>
+    <h1 id="immPieceTitle" style="font-size:clamp(24px,4vw,40px);margin:4px 0;letter-spacing:-0.02em;"></h1>
+    <div id="immPieceRole" style="font-size:15px;color:#E6B964;max-width:620px;line-height:1.55;"></div>
+    <div id="immCheckpoints" class="pill-row" style="justify-content:center;"></div>
+    <div id="immClock" class="tabular" style="font-size:68px;font-weight:700;letter-spacing:-0.04em;margin:10px 0;">00:00</div>
+    <div id="immRitual" style="font-size:14px;color:#E6B964;min-height:22px;"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+      <button id="btnImmRec" class="btn btn-danger btn-lg" type="button">3 秒仪式并开录 / 停止</button>
+      <button id="btnImmExit" class="btn btn-lg" style="background:rgba(255,255,255,0.16);color:#FFF;" type="button">退出纯黑模式</button>
+    </div>
+  </div>
+
+  <!-- Global Floating Mini Pill -->
+  <div id="miniPill" class="mini-pill hidden" role="button" tabindex="0">
+    <span class="live-dot active"></span>
+    <span id="miniPillText" class="tabular">45:00</span>
+  </div>
+
+  <!-- Guided Breathing Modal -->
+  <div id="breathBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-label="呼吸锚定">
+    <div class="modal-card" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div class="segmented" id="breathModes">
+          <button class="seg-btn active" data-bmode="box" type="button">4-4-4-4 方块呼吸</button>
+          <button class="seg-btn" data-bmode="478" type="button">4-7-8 镇定呼吸</button>
+        </div>
+        <button id="btnCloseBreath" class="btn btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="breath-stage">
+        <div class="breath-petal" id="bp1"></div><div class="breath-petal" id="bp2"></div><div class="breath-petal" id="bp3"></div>
+        <div class="breath-center"><div id="breathPhase" class="breath-phase">准备</div><div id="breathCount" class="breath-count">4</div></div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-2);margin:0 0 18px;">双手轻放腿上，肩颈彻底下沉，把心跳交回给呼吸。</p>
+      <button id="btnBreathStart" class="btn btn-primary btn-lg" type="button">开始呼吸引导</button>
+    </div>
+  </div>
+
+  <!-- Restored 5-Second Hold Gate + 60-Second Grayscale Micro-Rest Modal -->
+  <div id="slipBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-label="回神拦截门禁">
+    <div class="modal-card" style="text-align:center;">
+      <div class="section-kicker" style="color:var(--red);">手滑拦截门禁 · 先稳住呼吸再决定</div>
+      <h2 style="margin:4px 0 6px;font-size:21px;letter-spacing:-0.02em;">你刚刚因为什么想离开琴键？</h2>
+      <div class="pill-row" id="urgeTags" style="justify-content:center;margin:12px 0;">
+        <button class="pill-chip" data-urge="看手机" type="button">看手机</button>
+        <button class="pill-chip" data-urge="逃避难点" type="button">逃避难点</button>
+        <button class="pill-chip" data-urge="手指疲惫" type="button">手指疲惫</button>
+        <button class="pill-chip" data-urge="急躁抢快" type="button">急躁抢快</button>
+        <button class="pill-chip" data-urge="杂念走神" type="button">杂念走神</button>
+      </div>
+
+      <div class="hold-gate-ring" id="btnHoldGate" role="button" tabindex="0" aria-label="长按 5 秒稳住呼吸再决定">
+        <svg viewBox="0 0 156 156" aria-hidden="true">
+          <circle cx="78" cy="78" r="70" fill="none" stroke="var(--hairline-strong)" stroke-width="8"/>
+          <circle id="holdGateArc" cx="78" cy="78" r="70" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="439.82" stroke-dashoffset="439.82"/>
+        </svg>
+        <div id="holdGateLabel" class="hold-gate-label">长按 5 秒<br/>稳住呼吸再决定</div>
+      </div>
+
+      <div id="microRestBanner" class="hidden" style="font-size:14px;font-weight:650;color:var(--accent);margin-bottom:12px;"></div>
+
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px;">
+        <button id="btnGateBack" class="btn btn-primary" type="button">我回神了，继续练</button>
+        <button id="btnGateRest" class="btn" type="button" disabled>借用 60 秒微休息（开启灰度）</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Modal (Editors & 12 Classical Repertoire Templates) -->
+  <div id="editBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="editModalTitle" style="margin:0;font-size:18px;">编辑</h3>
+        <button id="btnCloseEdit" class="btn btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+      </div>
+      <div id="editModalBody" style="display:flex;flex-direction:column;gap:11px;"></div>
+      <div id="editModalFoot" style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button id="btnEditCancel" class="btn" type="button">取消</button>
+        <button id="btnEditSave" class="btn btn-primary" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Slide-Over Sheet -->
+  <div id="sheetBackdrop" class="sheet-backdrop">
+    <aside class="slide-sheet" aria-label="设置与数据管理">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+        <h2 style="margin:0;font-size:20px;">外观质感与数据备份</h2>
+        <button id="btnCloseSheet" class="btn btn-icon" type="button"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+      </div>
+
+      <div class="section-kicker" style="margin-bottom:8px;">视觉材质预设</div>
+      <div class="segmented" id="themeSegSheet" style="width:100%;justify-content:space-between;margin-bottom:18px;">
+        <button class="seg-btn active" data-th="glass-light" type="button" style="flex:1;">晨雾透玻</button>
+        <button class="seg-btn" data-th="glass-dark" type="button" style="flex:1;">曜石暗玻</button>
+        <button class="seg-btn" data-th="flat-light" type="button" style="flex:1;">极简扁平</button>
+      </div>
+
+      <div class="section-kicker" style="margin-bottom:8px;">辅助开关</div>
+      <div class="inset-list" style="margin-bottom:18px;">
+        <div class="inset-row"><span style="font-size:13.5px;">黑白灰度降温</span><label class="ios-switch"><input id="chkGraySheet" type="checkbox" /><span class="switch-track"></span></label></div>
+      </div>
+
+      <div class="section-kicker" style="margin-bottom:8px;">免费 Gemini Helium API · 练琴审查与听音导师</div>
+      <p style="font-size:12px;color:var(--ink-2);margin:0 0 10px;line-height:1.52;">
+        接入 Google AI Studio 免费额度 <strong>gemini-helium</strong>（原生多模态听音），实时审查练习重心、给出解决办法并<strong>直接聆听点评你的暗房录音</strong>；密钥仅存于本机浏览器。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
+        <select id="selSnapAiProvider" class="select">
+          <option value="gemini-helium">Google Gemini Helium（免费层级推荐 · 支持直接听录音）</option>
+          <option value="openai">OpenAI 兼容接口（文本审查 · 自定义 Base URL）</option>
+          <option value="local">仅本地演奏家诊断引擎（完全离线）</option>
+        </select>
+        <input id="inpSnapAiKey" class="input" type="password" placeholder="粘贴 Google AI Studio API Key (AIza...) 或 OpenAI Key" />
+        <input id="inpSnapAiModel" class="input" type="text" placeholder="模型名（默认 gemini-helium）" value="gemini-helium" />
+        <input id="inpSnapAiBase" class="input" type="text" placeholder="自定义 Base URL（OpenAI 兼容时填，Gemini 留空）" />
+        <select id="selSnapThinking" class="select">
+          <option value="low">Helium 思考深度：Low（快速响应）</option>
+          <option value="medium" selected>Helium 思考深度：Medium（平衡 · 推荐）</option>
+          <option value="high">Helium 思考深度：High（深度音乐诠释与听音剖析）</option>
+        </select>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button id="btnSnapTestApi" class="btn btn-primary btn-sm" type="button" style="flex:1;">测试 API 连接</button>
+          <button id="btnSyncCadenceKey" class="btn btn-sm" type="button" title="直接读取同域下 Cadence Studio 已保存的 Helium Key">同步 Cadence Key</button>
+        </div>
+        <div id="snapApiTestStatus" style="font-size:12px;color:var(--ink-2);min-height:16px;"></div>
+      </div>
+
+      <div class="section-kicker" style="margin-bottom:8px;">数据导入与导出</div>
+      <div class="inset-list" style="margin-bottom:18px;">
+        <div class="inset-row">
+          <div><div style="font-size:13.5px;font-weight:580;">导出 JSON 备份</div><div id="snapBackupStatus" style="font-size:12px;color:var(--ink-3);">心得、曲目、热力记录与对照卡 · 建议每 7 天备份</div></div>
+          <button id="btnExportJson" class="btn btn-sm" type="button">导出</button>
+        </div>
+        <div class="inset-row">
+          <div><div style="font-size:13.5px;font-weight:580;">导入 JSON 备份</div><div style="font-size:12px;color:var(--ink-3);">从历史备份恢复数据</div></div>
+          <button id="btnImportJson" class="btn btn-sm" type="button">导入</button>
+          <input id="jsonImportInput" type="file" accept=".json" class="hidden" />
+        </div>
+      </div>
+
+      <div class="section-kicker" style="margin-bottom:8px;">快捷键</div>
+      <div class="inset-list" style="font-size:12.5px;color:var(--ink-2);">
+        <div class="inset-row"><span>暗房播放 / 暂停</span><kbd style="font-family:var(--font-mono);color:var(--ink);">Space</kbd></div>
+        <div class="inset-row"><span>标记抓人有钩子</span><kbd style="font-family:var(--font-mono);color:var(--ink);">H</kbd></div>
+        <div class="inset-row"><span>标记平了 / 气断了</span><kbd style="font-family:var(--font-mono);color:var(--ink);">F</kbd></div>
+        <div class="inset-row"><span>关闭弹窗 / 抽屉 / 纯黑模式</span><kbd style="font-family:var(--font-mono);color:var(--ink);">Esc</kbd></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Helium AI Piano Coach & Multimodal Recording Reviewer Slide-Over Drawer -->
+  <div id="coachBackdrop" class="sheet-backdrop">
+    <aside class="slide-sheet" style="width:min(500px,100vw);" aria-label="Helium AI 练琴审查与听音导师">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:20px;display:flex;align-items:center;gap:7px;">
+            <svg class="ico ico-sm" style="color:var(--accent);"><use href="#i-spark"/></svg>
+            <span>Helium 练琴审查与听音导师</span>
+          </h2>
+          <div id="snapCoachModeBadge" style="font-size:12px;color:var(--ink-2);margin-top:3px;">本地演奏家诊断模式（配置免费 Helium Key 即刻解锁多模态听音）</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnCoachSettings" class="btn btn-icon btn-sm" type="button" title="配置 Helium API Key"><svg class="ico ico-sm"><use href="#i-settings"/></svg></button>
+          <button id="btnCloseCoach" class="btn btn-icon btn-sm" type="button" title="关闭"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+
+      <div id="coachContextSummary" class="coach-ctx-card">正在读取当前曲目与练琴进度…</div>
+
+      <!-- Multimodal Audio Submission Bar (Listen to Darkroom Recording!) -->
+      <div class="coach-audio-box">
+        <select id="coachTakeSel" class="select" style="flex:1;min-width:150px;padding:6px 24px 6px 10px;font-size:12px;" aria-label="选择要让 Helium 聆听的暗房录音"></select>
+        <button id="btnCoachListenTake" class="btn btn-primary btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-wave"/></svg><span>聆听并点评录音</span></button>
+      </div>
+
+      <div class="pill-row" style="margin-bottom:10px;">
+        <button class="pill-chip" data-cquick="plan" type="button">审查现在该练什么与重心</button>
+        <button class="pill-chip" data-cquick="fix" type="button">卡壳/薄弱点解决办法</button>
+        <button class="pill-chip" data-cquick="stage" type="button">上台防崩赛前检查</button>
+        <button class="pill-chip" data-cquick="review" type="button">综合复盘今日数据</button>
+      </div>
+
+      <div id="coachFeed" class="coach-feed"></div>
+
+      <div class="coach-composer" style="margin-top:10px;">
+        <textarea id="coachInput" rows="2" placeholder="问 Helium：这段跑动抢拍怎么办？手僵弱奏发飘怎么改？或点上方直接让它听暗房录音…"></textarea>
+        <button id="btnCoachClear" class="btn btn-icon btn-sm" type="button" title="清空对话"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button>
+        <button id="btnCoachSend" class="btn btn-primary btn-icon" type="button" title="发送"><svg class="ico ico-sm"><use href="#i-send"/></svg></button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>

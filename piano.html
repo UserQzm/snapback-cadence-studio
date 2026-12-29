@@ -3,12 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="回神 SnapBack · 演奏家级练琴与专注系统（iOS 26 光透液态玻璃全功能重制版）" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#C5D7EE" />
+  <meta name="description" content="回神 SnapBack · 演奏家级练琴与专注系统（Apple Liquid Glass · 物理建模节拍器 · 起音节奏漂移 · 免费 Gemini Helium 听音导师）" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230D121C%27/%3E%3Cpath d=%27M24 44V18l22-4v26%27 fill=%27none%27 stroke=%27white%27 stroke-width=%274%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2718%27 cy=%2744%27 r=%276%27 fill=%27white%27/%3E%3Ccircle cx=%2740%27 cy=%2740%27 r=%276%27 fill=%27white%27/%3E%3C/svg%3E" />
   <title>回神 SnapBack · 演奏家级练琴与专注系统</title>
   <style>
 /* ==========================================================================
-   回神 SnapBack · Crystalline iOS 26 Liquid Glass & Apple Flat Craft Edition
+   回神 SnapBack · Authentic Apple iOS 26 / macOS Tahoe Liquid Glass Edition
    3 Visual Presets: 晨雾透玻 (glass-light) · 曜石暗玻 (glass-dark) · 苹果极简扁平 (flat-light)
    ========================================================================== */
 
@@ -17,145 +20,152 @@
   --font-serif: "New York", "Songti SC", "STSong", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  /* Default: Crystalline Light Liquid Glass over Rich Painterly Apple Silk Wallpaper */
-  --bg: #CADAF0;
+  /* Preset 1: Authentic Apple Daylight Liquid Glass (Tahoe Optical Depth) */
+  --bg: #C5D7EE;
   --wallpaper:
-    radial-gradient(ellipse 72% 58% at 12% 8%, rgba(122, 184, 255, 0.78) 0%, transparent 62%),
-    radial-gradient(ellipse 68% 55% at 88% 12%, rgba(255, 206, 162, 0.72) 0%, transparent 60%),
-    radial-gradient(ellipse 64% 62% at 78% 86%, rgba(140, 224, 204, 0.65) 0%, transparent 62%),
-    radial-gradient(ellipse 68% 58% at 18% 88%, rgba(188, 174, 252, 0.68) 0%, transparent 64%),
-    linear-gradient(145deg, #D5E5F8 0%, #E6E3F5 46%, #F2E4D9 100%);
+    radial-gradient(ellipse 84% 64% at 14% 6%, rgba(112, 168, 248, 0.72) 0%, transparent 62%),
+    radial-gradient(ellipse 72% 58% at 88% 12%, rgba(214, 198, 178, 0.68) 0%, transparent 58%),
+    radial-gradient(ellipse 68% 60% at 78% 88%, rgba(144, 206, 224, 0.60) 0%, transparent 62%),
+    radial-gradient(ellipse 74% 60% at 16% 86%, rgba(164, 178, 234, 0.58) 0%, transparent 64%),
+    linear-gradient(152deg, #B9D0EC 0%, #D7E2F1 44%, #E6E7EE 74%, #EAE0D6 100%);
 
-  --ink: #0D121C;
-  --ink-2: rgba(13, 18, 28, 0.72);
-  --ink-3: rgba(13, 18, 28, 0.50);
-  --ink-4: rgba(13, 18, 28, 0.28);
+  --ink: #0B1220;
+  --ink-2: rgba(11, 18, 32, 0.74);
+  --ink-3: rgba(11, 18, 32, 0.52);
+  --ink-4: rgba(11, 18, 32, 0.26);
 
-  /* True Translucent Frosted Glass (NOT opaque white!) */
-  --glass-bg: linear-gradient(150deg, rgba(255,255,255,0.46) 0%, rgba(255,255,255,0.22) 55%, rgba(255,255,255,0.34) 100%);
-  --glass-strong: linear-gradient(160deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.46) 100%);
-  --glass-dock: linear-gradient(180deg, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0.30) 100%);
-  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.66) 100%);
-  --glass-inset: rgba(255, 255, 255, 0.28);
-  --glass-inset-hover: rgba(255, 255, 255, 0.44);
-  --glass-subtle: rgba(255, 255, 255, 0.34);
-  --glass-subtle-hover: rgba(255, 255, 255, 0.52);
+  /* Layered Optical Glass Materials */
+  --glass-bg: linear-gradient(156deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.36) 52%, rgba(255,255,255,0.48) 100%);
+  --glass-strong: linear-gradient(160deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.62) 100%);
+  --glass-dock: linear-gradient(180deg, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0.38) 100%);
+  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.74) 100%);
+  --glass-inset: rgba(255, 255, 255, 0.36);
+  --glass-inset-hover: rgba(255, 255, 255, 0.54);
+  --glass-subtle: rgba(255, 255, 255, 0.44);
+  --glass-subtle-hover: rgba(255, 255, 255, 0.66);
 
-  /* Specular Refraction Rims */
-  --glass-border: rgba(255, 255, 255, 0.66);
-  --hairline: rgba(15, 25, 45, 0.09);
-  --hairline-strong: rgba(15, 25, 45, 0.14);
+  /* Directional Specular Fresnel Rims */
+  --glass-border: rgba(255, 255, 255, 0.52);
+  --rim-grad: linear-gradient(138deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.30) 34%, rgba(255,255,255,0.10) 68%, rgba(255,255,255,0.62) 100%);
+  --hairline: rgba(12, 24, 48, 0.08);
+  --hairline-strong: rgba(12, 24, 48, 0.13);
 
   --glass-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,0.92),
-    inset 0 -1px 1.5px rgba(255,255,255,0.30),
-    inset 1px 0 1px rgba(255,255,255,0.46),
-    0 20px 48px -18px rgba(18, 38, 76, 0.20),
-    0 3px 12px -2px rgba(18, 38, 76, 0.08);
+    inset 0 1px 0.5px rgba(255,255,255,0.92),
+    inset 0 -1px 1px rgba(15,35,75,0.06),
+    0 24px 52px -20px rgba(14, 34, 72, 0.22),
+    0 4px 14px -4px rgba(14, 34, 72, 0.09);
   --dock-shadow:
-    inset 0 1.5px 1px rgba(255,255,255,0.94),
-    inset 0 -1px 1px rgba(255,255,255,0.28),
-    0 14px 36px -10px rgba(18, 38, 76, 0.22),
-    0 2px 8px rgba(18, 38, 76, 0.08);
+    inset 0 1px 0.5px rgba(255,255,255,0.96),
+    inset 0 -1px 1px rgba(15,35,75,0.06),
+    0 16px 38px -12px rgba(14, 34, 72, 0.24),
+    0 2px 10px -2px rgba(14, 34, 72, 0.10);
   --thumb-shadow:
     inset 0 1px 0.5px rgba(255,255,255,1),
-    0 4px 14px -3px rgba(18, 38, 76, 0.18),
-    0 1px 3px rgba(18, 38, 76, 0.08);
+    0 4px 14px -3px rgba(14, 34, 72, 0.18),
+    0 1px 3px rgba(14, 34, 72, 0.09);
 
-  --accent: #0066D6;
-  --accent-soft: rgba(0, 102, 214, 0.14);
+  /* Apple System Refined Semantic Palette */
+  --accent: #0071E3;
+  --accent-soft: rgba(0, 113, 227, 0.13);
   --accent-ink: #FFFFFF;
-  --brass: #9C6912;
-  --brass-soft: rgba(180, 122, 24, 0.16);
-  --green: #148344;
-  --green-soft: rgba(20, 131, 68, 0.15);
-  --red: #C82C22;
-  --red-soft: rgba(200, 44, 34, 0.14);
-  --amber: #B96B08;
-  --amber-soft: rgba(185, 107, 8, 0.15);
+  --brass: #A06C10;
+  --brass-soft: rgba(182, 126, 26, 0.14);
+  --green: #168046;
+  --green-soft: rgba(22, 128, 70, 0.13);
+  --red: #D93025;
+  --red-soft: rgba(217, 48, 37, 0.12);
+  --amber: #A96206;
+  --amber-soft: rgba(185, 112, 14, 0.14);
+  --teal: #0B7A8A;
+  --teal-soft: rgba(11, 122, 138, 0.13);
 
   --r-sheet: 28px;
   --r-group: 18px;
   --r-ctrl: 13px;
   --r-pill: 9999px;
   --spring: cubic-bezier(0.32, 0.72, 0, 1);
-  --blur: blur(34px) saturate(210%) brightness(1.04);
-  --blur-heavy: blur(46px) saturate(220%) brightness(1.05);
+  --blur: blur(26px) saturate(190%) brightness(1.03);
+  --blur-heavy: blur(36px) saturate(210%) brightness(1.04);
 }
 
 /* Preset 2: Dark Obsidian Liquid Glass */
 [data-theme="glass-dark"] {
-  --bg: #070B14;
+  --bg: #070B13;
   --wallpaper:
-    radial-gradient(ellipse 68% 54% at 14% 10%, rgba(28, 96, 210, 0.48) 0%, transparent 62%),
-    radial-gradient(ellipse 62% 52% at 86% 14%, rgba(188, 120, 44, 0.34) 0%, transparent 60%),
-    radial-gradient(ellipse 64% 60% at 76% 86%, rgba(24, 138, 118, 0.32) 0%, transparent 62%),
-    radial-gradient(ellipse 62% 54% at 18% 88%, rgba(74, 62, 168, 0.36) 0%, transparent 64%),
-    linear-gradient(155deg, #070C17 0%, #0C1222 50%, #0A0E18 100%);
+    radial-gradient(ellipse 76% 58% at 14% 8%, rgba(28, 102, 224, 0.44) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 54% at 88% 12%, rgba(186, 128, 52, 0.30) 0%, transparent 58%),
+    radial-gradient(ellipse 64% 58% at 78% 88%, rgba(22, 148, 136, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 66% 54% at 16% 88%, rgba(64, 72, 174, 0.30) 0%, transparent 64%),
+    linear-gradient(156deg, #060A14 0%, #0B1222 48%, #080C16 100%);
 
   --ink: rgba(246, 249, 255, 0.96);
-  --ink-2: rgba(232, 240, 252, 0.72);
-  --ink-3: rgba(232, 240, 252, 0.46);
+  --ink-2: rgba(232, 240, 252, 0.74);
+  --ink-3: rgba(232, 240, 252, 0.48);
   --ink-4: rgba(232, 240, 252, 0.24);
 
-  --glass-bg: linear-gradient(152deg, rgba(42, 50, 70, 0.44) 0%, rgba(18, 23, 34, 0.34) 55%, rgba(28, 35, 50, 0.40) 100%);
-  --glass-strong: linear-gradient(160deg, rgba(36, 44, 62, 0.76) 0%, rgba(20, 25, 38, 0.68) 100%);
-  --glass-dock: linear-gradient(180deg, rgba(44, 52, 72, 0.50) 0%, rgba(22, 28, 40, 0.38) 100%);
-  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.12) 100%);
+  --glass-bg: linear-gradient(154deg, rgba(44, 56, 80, 0.48) 0%, rgba(18, 24, 38, 0.38) 54%, rgba(28, 36, 54, 0.44) 100%);
+  --glass-strong: linear-gradient(160deg, rgba(36, 46, 68, 0.82) 0%, rgba(18, 24, 38, 0.74) 100%);
+  --glass-dock: linear-gradient(180deg, rgba(44, 56, 80, 0.56) 0%, rgba(20, 27, 42, 0.44) 100%);
+  --glass-thumb: linear-gradient(180deg, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0.12) 100%);
   --glass-inset: rgba(255, 255, 255, 0.055);
   --glass-inset-hover: rgba(255, 255, 255, 0.095);
   --glass-subtle: rgba(255, 255, 255, 0.085);
   --glass-subtle-hover: rgba(255, 255, 255, 0.145);
 
-  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --rim-grad: linear-gradient(138deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0.08) 38%, rgba(255,255,255,0.03) 72%, rgba(255,255,255,0.20) 100%);
   --hairline: rgba(255, 255, 255, 0.09);
-  --hairline-strong: rgba(255, 255, 255, 0.15);
+  --hairline-strong: rgba(255, 255, 255, 0.14);
 
   --glass-shadow:
-    inset 0 1px 0.5px rgba(255,255,255,0.24),
-    inset 0 -1px 1px rgba(255,255,255,0.05),
-    0 22px 52px -16px rgba(0, 0, 0, 0.66);
+    inset 0 1px 0.5px rgba(255,255,255,0.26),
+    inset 0 -1px 1px rgba(0,0,0,0.28),
+    0 24px 56px -18px rgba(0, 0, 0, 0.72);
   --dock-shadow:
-    inset 0 1px 0.8px rgba(255,255,255,0.26),
-    0 16px 40px -10px rgba(0, 0, 0, 0.68);
+    inset 0 1px 0.8px rgba(255,255,255,0.28),
+    0 18px 42px -12px rgba(0, 0, 0, 0.72);
   --thumb-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.28),
-    0 3px 12px rgba(0, 0, 0, 0.38);
+    inset 0 1px 0 rgba(255,255,255,0.32),
+    0 3px 12px rgba(0, 0, 0, 0.42);
 
-  --accent: #3898FF;
-  --accent-soft: rgba(56, 152, 255, 0.20);
-  --brass: #E6B964;
-  --brass-soft: rgba(230, 185, 100, 0.18);
+  --accent: #409CFF;
+  --accent-soft: rgba(64, 156, 255, 0.20);
+  --brass: #E8BC68;
+  --brass-soft: rgba(232, 188, 104, 0.18);
   --green: #32D75E;
   --green-soft: rgba(50, 215, 94, 0.18);
-  --red: #FF554A;
-  --red-soft: rgba(255, 85, 74, 0.18);
-  --amber: #FFA726;
-  --amber-soft: rgba(255, 167, 38, 0.18);
-  --blur: blur(34px) saturate(190%);
-  --blur-heavy: blur(46px) saturate(200%);
+  --red: #FF5B52;
+  --red-soft: rgba(255, 91, 82, 0.18);
+  --amber: #FFB340;
+  --amber-soft: rgba(255, 179, 64, 0.18);
+  --teal: #5AC8FA;
+  --teal-soft: rgba(90, 200, 250, 0.18);
+  --blur: blur(26px) saturate(185%);
+  --blur-heavy: blur(36px) saturate(195%);
 }
 
-/* Preset 3: Apple Flat Craft (Clean iOS Settings / Things 3 Minimalism) */
+/* Preset 3: Apple Flat Craft (Clean iOS Settings Minimalism) */
 [data-theme="flat-light"] {
-  --bg: #F2F2F7;
-  --wallpaper: linear-gradient(180deg, #F2F2F7 0%, #ECECF2 100%);
-  --ink: #1C1C1E;
-  --ink-2: rgba(28, 28, 30, 0.68);
-  --ink-3: rgba(28, 28, 30, 0.44);
-  --ink-4: rgba(28, 28, 30, 0.24);
+  --bg: #F5F5F7;
+  --wallpaper: linear-gradient(180deg, #F5F5F7 0%, #EFEFF4 100%);
+  --ink: #1D1D1F;
+  --ink-2: rgba(29, 29, 31, 0.70);
+  --ink-3: rgba(29, 29, 31, 0.46);
+  --ink-4: rgba(29, 29, 31, 0.24);
   --glass-bg: #FFFFFF;
   --glass-strong: #FFFFFF;
-  --glass-dock: rgba(255, 255, 255, 0.94);
+  --glass-dock: rgba(255, 255, 255, 0.95);
   --glass-thumb: #F2F2F7;
   --glass-inset: #F7F7FA;
   --glass-inset-hover: #EFEFF5;
-  --glass-subtle: #EFEFF4;
-  --glass-subtle-hover: #E5E5EA;
-  --glass-border: rgba(60, 60, 67, 0.09);
+  --glass-subtle: #F0F0F5;
+  --glass-subtle-hover: #E5E5EC;
+  --glass-border: rgba(60, 60, 67, 0.10);
+  --rim-grad: none;
   --hairline: rgba(60, 60, 67, 0.09);
   --hairline-strong: rgba(60, 60, 67, 0.14);
-  --glass-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.05), 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  --glass-shadow: 0 2px 12px -4px rgba(0, 0, 0, 0.06), 0 0.5px 1px rgba(0, 0, 0, 0.04);
   --dock-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.09), 0 0 0 0.5px rgba(60,60,67,0.08);
   --thumb-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   --blur: blur(12px);
@@ -172,36 +182,36 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  transition: color 0.3s var(--spring);
+  transition: color 0.28s var(--spring);
 }
 body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
 
-/* Living Painterly Apple Silk Backdrop (gives Liquid Glass genuine optical depth) */
+/* Crisp Architectural Optical Backdrop (Zero GPU-stalling blur(64px) loops!) */
 .ambient-canvas {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   background: var(--wallpaper);
 }
-.silk-wave {
-  position: absolute; border-radius: 50%; filter: blur(64px); will-change: transform;
-  opacity: 0.72; animation: silkDrift 28s ease-in-out infinite alternate;
+.ambient-canvas::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 90% 52% at 18% -6%, rgba(255,255,255,0.48) 0%, transparent 62%),
+    radial-gradient(ellipse 68% 46% at 88% 106%, rgba(255,232,202,0.36) 0%, transparent 60%),
+    radial-gradient(ellipse 56% 42% at 52% 48%, rgba(255,255,255,0.20) 0%, transparent 70%);
+  opacity: 0.9;
 }
-[data-theme="flat-light"] .silk-wave, [data-theme="flat-light"] .silk-grain { opacity: 0; }
-.sw-1 { width: 54vw; height: 42vw; top: -12vw; left: 8vw; background: radial-gradient(circle, rgba(96,170,255,0.52), transparent 68%); }
-.sw-2 { width: 48vw; height: 48vw; top: 18vh; right: -8vw; background: radial-gradient(circle, rgba(255,188,136,0.48), transparent 68%); animation-delay: -9s; animation-duration: 34s; }
-.sw-3 { width: 52vw; height: 40vw; bottom: -10vw; left: 26vw; background: radial-gradient(circle, rgba(112,216,196,0.44), transparent 68%); animation-delay: -16s; animation-duration: 31s; }
-[data-theme="glass-dark"] .sw-1 { background: radial-gradient(circle, rgba(36,112,245,0.34), transparent 68%); }
-[data-theme="glass-dark"] .sw-2 { background: radial-gradient(circle, rgba(214,136,46,0.24), transparent 68%); }
-[data-theme="glass-dark"] .sw-3 { background: radial-gradient(circle, rgba(26,164,142,0.24), transparent 68%); }
-
-/* Ultra-subtle silk micro-grain for physical glass feel */
+[data-theme="glass-dark"] .ambient-canvas::before {
+  background:
+    radial-gradient(ellipse 84% 52% at 16% -4%, rgba(84,164,255,0.22) 0%, transparent 62%),
+    radial-gradient(ellipse 64% 46% at 88% 104%, rgba(44,210,192,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 58% 42% at 84% 10%, rgba(214,158,76,0.16) 0%, transparent 62%);
+  opacity: 0.92;
+}
+[data-theme="flat-light"] .ambient-canvas::before,
+[data-theme="flat-light"] .silk-grain { opacity: 0; }
+.silk-wave { display: none; }
 .silk-grain {
-  position: absolute; inset: 0; opacity: 0.032; mix-blend-mode: overlay;
+  position: absolute; inset: 0; opacity: 0.026; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-@keyframes silkDrift {
-  0% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(3.5vw, 2vw, 0) scale(1.07); }
-  100% { transform: translate3d(-2.5vw, 1.5vw, 0) scale(0.96); }
 }
 
 .ico { width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; fill: none; }
@@ -209,25 +219,27 @@ body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
 .tabular { font-variant-numeric: tabular-nums; }
 .hidden { display: none !important; }
 
-.app-shell { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 16px 22px 92px; }
+.app-shell { position: relative; z-index: 1; max-width: 1220px; margin: 0 auto; padding: 16px 22px 96px; }
 
 /* Floating Liquid Glass Top Chrome */
 .topbar {
   position: sticky; top: 14px; z-index: 60;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 24px;
 }
 .brand-pill {
   display: inline-flex; align-items: center; gap: 9px;
-  height: 46px; padding: 0 15px 0 8px; border-radius: var(--r-pill);
+  height: 46px; padding: 0 14px 0 8px; border-radius: var(--r-pill);
   background: var(--glass-dock); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
   border: 1px solid var(--glass-border); box-shadow: var(--dock-shadow); flex-shrink: 0;
 }
 .brand-mark {
-  width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: #FFF;
-  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(180deg, #222B3E 0%, #0B1220 100%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.28), 0 4px 10px -2px rgba(11,18,32,0.36);
+  color: #FFF; display: grid; place-items: center;
 }
-[data-theme="glass-dark"] .brand-mark { background: rgba(255,255,255,0.92); color: #090D16; }
-.brand-name { font-size: 14.5px; font-weight: 660; letter-spacing: -0.02em; white-space: nowrap; }
+[data-theme="glass-dark"] .brand-mark { background: linear-gradient(180deg, #FFFFFF 0%, #DCE6F8 100%); color: #0B1220; }
+.brand-name { font-size: 14.5px; font-weight: 680; letter-spacing: -0.022em; white-space: nowrap; }
 .brand-sep { width: 1px; height: 14px; background: var(--hairline-strong); }
 .live-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 560; color: var(--ink-2); white-space: nowrap; }
 .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink-4); transition: background 0.25s; }
@@ -244,45 +256,60 @@ body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
 .nav-thumb {
   position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: var(--r-pill);
   background: var(--glass-thumb); box-shadow: var(--thumb-shadow);
-  transition: transform 0.42s var(--spring), width 0.42s var(--spring);
+  transition: transform 0.36s var(--spring), width 0.36s var(--spring);
   pointer-events: none; z-index: 0;
 }
 .nav-btn {
   position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  height: 38px; padding: 0 15px; border: 0; background: transparent;
+  height: 38px; padding: 0 14px; border: 0; background: transparent;
   color: var(--ink-2); font-family: inherit; font-size: 13.5px; font-weight: 560;
-  border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: color 0.22s;
+  border-radius: var(--r-pill); cursor: pointer; white-space: nowrap; transition: color 0.2s;
 }
 .nav-btn:hover, .nav-btn.active { color: var(--ink); }
 .nav-btn.active { font-weight: 650; }
 .nav-count {
-  font-size: 11px; font-weight: 640; min-width: 18px; height: 18px; padding: 0 5px;
+  font-size: 11px; font-weight: 650; min-width: 18px; height: 18px; padding: 0 5px;
   border-radius: var(--r-pill); background: var(--glass-subtle); color: var(--ink-2);
   display: inline-flex; align-items: center; justify-content: center;
 }
 .nav-btn.active .nav-count { background: var(--accent-soft); color: var(--accent); }
 
-.topbar-actions { display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; }
+.topbar-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
 .icon-pill {
+  position: relative;
   height: 40px; min-width: 40px; padding: 0 11px; border-radius: var(--r-pill);
   border: 1px solid var(--glass-border); background: var(--glass-dock);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
-  box-shadow: var(--dock-shadow); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 600;
+  box-shadow: var(--dock-shadow); color: var(--ink); font-family: inherit; font-size: 12px; font-weight: 620;
   display: inline-flex; align-items: center; justify-content: center; gap: 5px;
   cursor: pointer; white-space: nowrap; transition: transform 0.2s var(--spring), background 0.2s;
 }
 .icon-pill:hover { transform: scale(1.04); }
 .icon-pill:active { transform: scale(0.95); }
 .icon-pill.on { background: var(--accent); color: #FFF; border-color: transparent; }
-
-.view-panel { display: none; animation: viewReveal 0.36s var(--spring) both; }
-.view-panel.active { display: block; }
-@keyframes viewReveal {
-  from { opacity: 0; transform: translateY(10px) scale(0.992); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+.icon-pill.helium {
+  background: linear-gradient(135deg, rgba(0,113,227,0.18) 0%, rgba(182,126,26,0.18) 100%);
+  color: var(--accent); border-color: rgba(0,113,227,0.30);
+}
+[data-theme="glass-dark"] .icon-pill.helium {
+  background: linear-gradient(135deg, rgba(64,156,255,0.24) 0%, rgba(232,188,104,0.20) 100%);
+  border-color: rgba(90,200,250,0.34);
+}
+.nudge-dot {
+  position: absolute; top: 5px; right: 5px; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 0 2px var(--glass-strong), 0 0 8px var(--red);
+  pointer-events: none;
 }
 
-/* Crystalline Liquid Glass Sheet with Top Optical Refraction Sheen */
+/* Instant Zero-Blank View Switching */
+.view-panel { display: none; }
+.view-panel.active { display: block; animation: viewGlide 0.22s var(--spring) both; }
+@keyframes viewGlide {
+  from { opacity: 0.92; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* True Directional-Rim Apple Liquid Glass Sheet */
 .glass-surface {
   position: relative;
   background: var(--glass-bg);
@@ -291,30 +318,46 @@ body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
   border-radius: var(--r-sheet);
   box-shadow: var(--glass-shadow);
   padding: 24px 26px;
+  overflow: hidden;
 }
 .glass-surface::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(125deg, rgba(255,255,255,0.34) 0%, rgba(255,255,255,0) 36%);
-  opacity: 0.7;
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(520px circle at var(--mx, 18%) var(--my, 12%), rgba(255,255,255,0.34) 0%, transparent 56%),
+    linear-gradient(132deg, rgba(255,255,255,0.32) 0%, rgba(255,255,255,0) 42%);
+}
+.glass-surface::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 0;
+  background: var(--rim-grad);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0.9;
 }
 [data-theme="glass-dark"] .glass-surface::before {
-  background: linear-gradient(125deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 36%);
+  background:
+    radial-gradient(520px circle at var(--mx, 18%) var(--my, 12%), rgba(160,210,255,0.11) 0%, transparent 56%),
+    linear-gradient(132deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0) 40%);
 }
-[data-theme="flat-light"] .glass-surface::before { display: none; }
+[data-theme="flat-light"] .glass-surface::before,
+[data-theme="flat-light"] .glass-surface::after { display: none; }
 .glass-surface > * { position: relative; z-index: 1; }
 
 .section-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
-.section-kicker { font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-3); margin-bottom: 4px; }
-.section-title { margin: 0; font-size: 26px; font-weight: 710; letter-spacing: -0.03em; line-height: 1.15; }
-.card-title { margin: 0; font-size: 16.5px; font-weight: 660; letter-spacing: -0.02em; }
-.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.section-kicker { font-size: 11px; font-weight: 680; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-3); margin-bottom: 4px; }
+.section-title { margin: 0; font-size: 26px; font-weight: 720; letter-spacing: -0.032em; line-height: 1.15; }
+.card-title { margin: 0; font-size: 16.5px; font-weight: 670; letter-spacing: -0.022em; }
+.card-sub { margin: 3px 0 0; font-size: 12.5px; color: var(--ink-2); line-height: 1.48; }
 .head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 
-/* Inset Grouped List (Translucent Wells, NO nested card boxes!) */
-.inset-list { background: var(--glass-inset); border-radius: var(--r-group); overflow: hidden; }
+/* Etched Recessed Glass Wells */
+.inset-list {
+  background: var(--glass-inset); border-radius: var(--r-group); overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(12, 24, 48, 0.05), 0 0.5px 0 rgba(255,255,255,0.55);
+}
+[data-theme="glass-dark"] .inset-list { box-shadow: inset 0 1px 3px rgba(0,0,0,0.28), 0 0.5px 0 rgba(255,255,255,0.08); }
 .inset-row {
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 13px 16px; position: relative; transition: background 0.18s;
+  padding: 13px 16px; position: relative; transition: background 0.16s;
 }
 .inset-row + .inset-row::before {
   content: ""; position: absolute; top: 0; left: 16px; right: 16px; height: 0.5px; background: var(--hairline-strong);
@@ -331,50 +374,71 @@ body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
 .stat-item + .stat-item::before {
   content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 0.5px; background: var(--hairline-strong);
 }
-.stat-val { font-size: 28px; font-weight: 710; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.stat-val { font-size: 29px; font-weight: 720; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .stat-label { margin-top: 5px; font-size: 12px; color: var(--ink-3); font-weight: 550; }
 
-/* Buttons & Controls */
+/* Liquid Glass Pill Buttons & Controls */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   height: 37px; padding: 0 15px; border-radius: var(--r-pill);
   border: 0.5px solid var(--glass-border);
   background: var(--glass-subtle); color: var(--ink);
-  font-family: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
+  font-family: inherit; font-size: 13px; font-weight: 610; letter-spacing: -0.01em;
   cursor: pointer; white-space: nowrap;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
-  transition: transform 0.16s var(--spring), background 0.2s, opacity 0.2s;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 2px 6px -2px rgba(14,34,72,0.08);
+  transition: transform 0.16s var(--spring), background 0.18s, opacity 0.18s, box-shadow 0.18s;
 }
+[data-theme="glass-dark"] .btn { box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 2px 8px rgba(0,0,0,0.24); }
 .btn:hover { background: var(--glass-subtle-hover); }
 .btn:active { transform: scale(0.96); }
+.btn:disabled { opacity: 0.46; cursor: not-allowed; }
 .btn-primary {
-  background: linear-gradient(180deg, #1682F6 0%, #0066D6 100%);
-  color: #FFF; border-color: rgba(255,255,255,0.28);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 8px 20px -6px rgba(0, 102, 214, 0.55);
+  background: linear-gradient(180deg, #1F8BFF 0%, #0071E3 100%);
+  color: #FFF; border-color: rgba(255,255,255,0.32);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 10px 22px -7px rgba(0, 113, 227, 0.52);
 }
-.btn-primary:hover { background: linear-gradient(180deg, #258EFF 0%, #0A74E6 100%); color: #FFF; }
-.btn-dark { background: var(--ink); color: #FFF; border-color: transparent; }
+.btn-primary:hover { background: linear-gradient(180deg, #3396FF 0%, #0A7CF0 100%); color: #FFF; }
+.btn-dark { background: var(--ink); color: #FFF; border-color: transparent; box-shadow: 0 6px 16px -6px rgba(11,18,32,0.40); }
 .btn-dark:hover { background: var(--ink); opacity: 0.90; color: #FFF; }
-[data-theme="glass-dark"] .btn-dark, [data-theme="glass-dark"] .btn-dark:hover { background: rgba(255,255,255,0.92); color: #0B101C; }
-.btn-danger { background: var(--red-soft); color: var(--red); border-color: rgba(200,44,34,0.22); }
-.btn-danger:hover { background: rgba(200, 44, 34, 0.22); color: var(--red); }
-.btn-brass { background: var(--brass-soft); color: var(--brass); border-color: rgba(176,125,34,0.24); }
-.btn-brass:hover { background: rgba(180, 122, 24, 0.24); color: var(--brass); }
-.btn-green { background: var(--green-soft); color: var(--green); border-color: rgba(20,131,68,0.24); }
-.btn-green:hover { background: rgba(20, 131, 68, 0.22); color: var(--green); }
+[data-theme="glass-dark"] .btn-dark, [data-theme="glass-dark"] .btn-dark:hover { background: rgba(255,255,255,0.92); color: #0B1220; }
+.btn-danger {
+  background: linear-gradient(180deg, rgba(255,255,255,0.46), rgba(217,48,37,0.10)), var(--red-soft);
+  color: var(--red); border-color: rgba(217,48,37,0.26);
+}
+[data-theme="glass-dark"] .btn-danger { background: var(--red-soft); border-color: rgba(255,91,82,0.30); }
+.btn-danger:hover { background: rgba(217, 48, 37, 0.20); color: var(--red); }
+.btn-brass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(182,126,26,0.10)), var(--brass-soft);
+  color: var(--brass); border-color: rgba(182,126,26,0.26);
+}
+[data-theme="glass-dark"] .btn-brass { background: var(--brass-soft); border-color: rgba(232,188,104,0.28); }
+.btn-brass:hover { background: rgba(182, 126, 26, 0.23); color: var(--brass); }
+.btn-teal {
+  background: var(--teal-soft); color: var(--teal); border-color: rgba(11,122,138,0.24);
+}
+[data-theme="glass-dark"] .btn-teal { background: var(--teal-soft); border-color: rgba(90,200,250,0.30); }
+.btn-teal:hover { background: rgba(11, 122, 138, 0.22); color: var(--teal); }
+.btn-green { background: var(--green-soft); color: var(--green); border-color: rgba(22,128,70,0.24); }
+.btn-green:hover { background: rgba(22, 128, 70, 0.21); color: var(--green); }
+.btn-helium {
+  background: linear-gradient(135deg, rgba(0,113,227,0.16) 0%, rgba(182,126,26,0.16) 100%);
+  color: var(--accent); border-color: rgba(0,113,227,0.30);
+}
+.btn-helium:hover { background: linear-gradient(135deg, rgba(0,113,227,0.25) 0%, rgba(182,126,26,0.22) 100%); }
 .btn-lg { height: 45px; padding: 0 22px; font-size: 14px; }
 .btn-sm { height: 31px; padding: 0 12px; font-size: 12.5px; }
-.btn-xs { height: 26px; padding: 0 9px; font-size: 11.5px; }
+.btn-xs { height: 26px; padding: 0 10px; font-size: 11.5px; }
 .btn-icon { width: 34px; height: 34px; padding: 0; }
 
 .segmented {
   display: inline-flex; align-items: center; padding: 3px; border-radius: var(--r-pill);
   background: var(--glass-subtle); border: 0.5px solid var(--glass-border); gap: 2px; flex-wrap: wrap;
+  box-shadow: inset 0 1px 2px rgba(12,24,48,0.06);
 }
 .seg-btn {
   border: 0; background: transparent; color: var(--ink-2); font-family: inherit;
-  font-size: 12.5px; font-weight: 560; height: 30px; padding: 0 13px; border-radius: var(--r-pill);
-  cursor: pointer; white-space: nowrap; transition: all 0.24s var(--spring);
+  font-size: 12.5px; font-weight: 560; height: 30px; padding: 0 12px; border-radius: var(--r-pill);
+  cursor: pointer; white-space: nowrap; transition: all 0.22s var(--spring);
 }
 .seg-btn:hover { color: var(--ink); }
 .seg-btn.active { background: var(--glass-thumb); color: var(--ink); font-weight: 650; box-shadow: var(--thumb-shadow); }
@@ -388,11 +452,11 @@ body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
 }
 .pill-chip:hover { color: var(--ink); background: var(--glass-subtle-hover); }
 .pill-chip.active { background: var(--ink); color: #FFF; border-color: transparent; }
-[data-theme="glass-dark"] .pill-chip.active { background: rgba(255,255,255,0.92); color: #0B101C; }
+[data-theme="glass-dark"] .pill-chip.active { background: rgba(255,255,255,0.92); color: #0B1220; }
 
 .tag-mini {
   display: inline-flex; align-items: center; height: 22px; padding: 0 9px;
-  border-radius: var(--r-pill); font-size: 11px; font-weight: 600;
+  border-radius: var(--r-pill); font-size: 11px; font-weight: 620;
   background: var(--glass-subtle); color: var(--ink-2);
 }
 .tag-mini.pin { background: var(--brass-soft); color: var(--brass); }
@@ -423,7 +487,7 @@ body.grayscale-mode { filter: grayscale(1) contrast(1.03); }
 .ios-switch input:checked + .switch-track::after { transform: translateX(17px); }
 
 input[type="range"].ios-slider { -webkit-appearance: none; appearance: none; height: 4px; border-radius: var(--r-pill); background: var(--hairline-strong); outline: none; cursor: pointer; }
-input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #FFF; box-shadow: 0 2px 7px rgba(0,0,0,0.22); cursor: pointer; }
+input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #FFF; box-shadow: 0 2px 7px rgba(0,0,0,0.24), inset 0 1px 0 rgba(255,255,255,1); cursor: pointer; }
 
 .icon-pill:focus-visible, .btn:focus-visible, .nav-btn:focus-visible, .seg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -434,18 +498,19 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .piece-picker-pill {
   display: inline-flex; align-items: center; gap: 8px; padding: 5px 10px 5px 14px;
   border-radius: var(--r-pill); background: var(--glass-subtle); border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.68);
   margin-bottom: 18px; max-width: 100%; overflow: hidden;
 }
 .piece-picker-pill .select {
-  background: transparent; border: 0; padding: 4px 22px 4px 4px; font-weight: 600; font-size: 13px;
-  min-width: 0; flex: 1 1 auto; max-width: min(320px, calc(100vw - 140px)); text-overflow: ellipsis;
+  background: transparent; border: 0; padding: 4px 22px 4px 4px; font-weight: 620; font-size: 13px;
+  min-width: 0; flex: 1 1 auto; max-width: min(340px, calc(100vw - 140px)); text-overflow: ellipsis;
 }
 .piece-picker-pill .select:focus { box-shadow: none; background: transparent; }
 
-.focus-mantra-whisper { font-size: 14px; color: var(--ink-2); max-width: 540px; margin: 0 auto 22px; line-height: 1.55; }
+.focus-mantra-whisper { font-size: 14px; color: var(--ink-2); max-width: 540px; margin: 0 auto 22px; line-height: 1.58; }
 
 .dial-stage { position: relative; width: 284px; height: 284px; margin: 0 auto 24px; display: grid; place-items: center; }
-.dial-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.dial-svg { width: 100%; height: 100%; transform: rotate(-90deg); filter: drop-shadow(0 6px 16px rgba(0,113,227,0.16)); }
 .dial-track { fill: none; stroke: var(--hairline-strong); stroke-width: 6.5; }
 .dial-progress { fill: none; stroke: var(--accent); stroke-width: 6.5; stroke-linecap: round; transition: stroke-dashoffset 0.35s linear, stroke 0.3s; }
 .dial-progress.rest { stroke: var(--green); }
@@ -453,11 +518,12 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
   position: absolute; inset: 24px; border-radius: 50%;
   background: var(--glass-dock); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.80), 0 10px 26px -12px rgba(15,30,60,0.16);
+  box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.88), inset 0 -2px 6px rgba(14,34,72,0.06), 0 14px 30px -14px rgba(14,34,72,0.20);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
 }
-.dial-mode-label { font-size: 11px; font-weight: 660; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-.dial-clock { font-size: 54px; font-weight: 690; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+[data-theme="glass-dark"] .dial-inner { box-shadow: inset 0 1px 1px rgba(255,255,255,0.24), 0 16px 34px -12px rgba(0,0,0,0.65); }
+.dial-mode-label { font-size: 11px; font-weight: 680; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
+.dial-clock { font-size: 54px; font-weight: 700; letter-spacing: -0.042em; line-height: 1; font-variant-numeric: tabular-nums; }
 .dial-sub { font-size: 12px; color: var(--ink-3); }
 
 .dock-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -465,7 +531,7 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 /* 24-Hour Focus Distribution Strip */
 .hours-24 { display: grid; grid-template-columns: repeat(24, 1fr); gap: 4px; align-items: end; height: 84px; padding-top: 12px; }
 .h24-col { display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
-.h24-bar { width: 100%; min-height: 4px; border-radius: 4px 4px 2px 2px; background: var(--accent); opacity: 0.78; transition: height 0.4s var(--spring); }
+.h24-bar { width: 100%; min-height: 4px; border-radius: 4px 4px 2px 2px; background: var(--accent); opacity: 0.80; transition: height 0.4s var(--spring); }
 .h24-lbl { font-size: 9.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 
 .bar-track { height: 7px; border-radius: var(--r-pill); background: var(--glass-subtle); overflow: hidden; }
@@ -474,41 +540,71 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .bar-fill.green { background: var(--green); }
 
 /* ==========================================================================
-   TAB 2: PRACTICE ATELIER (Metronome + Dual Custom Counters + Routine + Insights)
+   TAB 2: PRACTICE ATELIER (Studio Metronome + Dual Counters + Routine + Insights)
    ========================================================================== */
-.atelier-top-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; margin-bottom: 18px; align-items: start; }
+.atelier-top-grid { display: grid; grid-template-columns: 1.28fr 0.72fr; gap: 18px; margin-bottom: 18px; align-items: start; }
 .atelier-mid-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; align-items: start; }
 
-.metro-hero { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 16px; flex-wrap: wrap; }
+.metro-hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
 .metro-bpm-block { display: flex; align-items: center; gap: 12px; }
-.metro-bpm-num { font-size: 60px; font-weight: 710; letter-spacing: -0.04em; line-height: 0.95; min-width: 108px; text-align: center; font-variant-numeric: tabular-nums; }
-.pendulum-stage { position: relative; width: 112px; height: 64px; border-radius: 16px; background: var(--glass-subtle); border: 0.5px solid var(--glass-border); overflow: hidden; display: flex; align-items: flex-end; justify-content: center; }
-.pendulum-arm { width: 3px; height: 52px; background: var(--ink-3); border-radius: 3px; transform-origin: bottom center; transition: transform 0.14s var(--spring), background 0.12s; position: relative; }
-.pendulum-arm::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 11px; height: 11px; border-radius: 50%; background: var(--accent); }
+.metro-bpm-num { font-size: 60px; font-weight: 720; letter-spacing: -0.045em; line-height: 0.95; min-width: 108px; text-align: center; font-variant-numeric: tabular-nums; }
+.pendulum-stage {
+  position: relative; width: 124px; height: 68px; border-radius: 18px;
+  background: var(--glass-inset); border: 0.5px solid var(--glass-border);
+  box-shadow: inset 0 1px 3px rgba(12,24,48,0.08);
+  overflow: hidden; display: flex; align-items: flex-end; justify-content: center;
+}
+.pendulum-stage::before {
+  content: ""; position: absolute; bottom: -26px; left: 50%; width: 92px; height: 92px;
+  transform: translateX(-50%); border-radius: 50%;
+  border: 1px dashed var(--hairline-strong); pointer-events: none;
+}
+.pendulum-arm {
+  width: 3px; height: 55px; background: var(--ink-2); border-radius: 3px;
+  transform-origin: bottom center; transition: transform 0.14s var(--spring), background 0.12s;
+  position: relative; z-index: 1;
+}
+.pendulum-arm::before {
+  content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 12px; height: 12px; border-radius: 50%;
+  background: linear-gradient(180deg, #3396FF 0%, var(--accent) 100%);
+  box-shadow: 0 2px 8px rgba(0,113,227,0.55);
+}
+.pendulum-arm.accent-hit::before {
+  background: linear-gradient(180deg, #F5CB74 0%, var(--brass) 100%);
+  box-shadow: 0 0 12px rgba(212,155,44,0.75);
+}
+.pendulum-arm.silent-hit::before { opacity: 0.35; }
 
-.beat-matrix { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 12px 0 16px; }
+.metro-audio-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 10px 14px; border-radius: 14px; background: var(--glass-inset); margin: 10px 0 12px;
+}
+
+.beat-matrix { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin: 12px 0 12px; }
 .beat-node {
   width: 38px; height: 38px; border-radius: 12px; border: 0.5px solid var(--glass-border);
   background: var(--glass-subtle); color: var(--ink-2); font-family: inherit; font-size: 13px; font-weight: 650;
   cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  transition: transform 0.15s var(--spring), background 0.15s;
+  transition: transform 0.14s var(--spring), background 0.14s;
 }
 .beat-node .b-pip { width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: 0.4; }
 .beat-node[data-lvl="2"] { background: var(--accent-soft); color: var(--accent); }
 .beat-node[data-lvl="2"] .b-pip { width: 10px; opacity: 1; }
 .beat-node[data-lvl="0"] { opacity: 0.35; }
-.beat-node.now { transform: scale(1.12); background: var(--accent); color: #FFF; box-shadow: 0 6px 16px -4px rgba(0,102,214,0.55); }
+.beat-node.now { transform: scale(1.12); background: var(--accent); color: #FFF; box-shadow: 0 6px 16px -4px rgba(0,113,227,0.55); }
 .beat-node.silent-bar { border: 1.5px dashed var(--brass); }
 
 .control-grid-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding-top: 12px; border-top: 0.5px solid var(--hairline); }
 .mini-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-2); }
 
-/* Dual Custom Counters (Restored!) */
+/* Dual Custom Counters */
 .dual-counters { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 .counter-well {
   padding: 16px 14px; border-radius: var(--r-group); background: var(--glass-inset);
   border: 0.5px solid var(--glass-border); text-align: center; cursor: pointer;
-  transition: transform 0.15s var(--spring), background 0.2s;
+  box-shadow: inset 0 1px 2px rgba(12,24,48,0.05);
+  transition: transform 0.15s var(--spring), background 0.18s;
 }
 .counter-well:hover { background: var(--glass-inset-hover); }
 .counter-well:active { transform: scale(0.98); }
@@ -531,7 +627,7 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .spotlight-quote {
   font-family: var(--font-serif); font-size: 17.5px; line-height: 1.62;
   padding: 16px 20px; border-radius: var(--r-group); background: var(--brass-soft);
-  border: 0.5px solid rgba(176,125,34,0.22); margin-bottom: 16px;
+  border: 0.5px solid rgba(182,126,26,0.24); margin-bottom: 16px;
   display: flex; align-items: center; justify-content: space-between; gap: 14px;
 }
 
@@ -554,10 +650,10 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .chain-fix-list { margin: 8px 0 12px; padding-left: 18px; color: var(--ink); }
 
 /* ==========================================================================
-   TAB 4: ACOUSTIC DARKROOM (Real Mic + Local Audio + Curtain + Curve + 90s/30s)
+   TAB 4: ACOUSTIC DARKROOM (Real Mic + Local Audio + Curtain + Curve + Helium Listener)
    ========================================================================== */
 .darkroom-grid { display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 18px; align-items: start; }
-.rec-clock { font-size: 40px; font-weight: 710; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+.rec-clock { font-size: 40px; font-weight: 720; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1; }
 .vu-canvas-wrap { width: 100%; height: 50px; border-radius: 14px; background: var(--glass-inset); overflow: hidden; margin: 12px 0; }
 .vu-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
 
@@ -571,12 +667,12 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .waveform-box {
   position: relative; width: 100%; height: 188px; border-radius: var(--r-group);
   background: var(--glass-inset); overflow: hidden; margin: 14px 0 12px; cursor: pointer;
+  box-shadow: inset 0 1px 3px rgba(12,24,48,0.08);
 }
 .waveform-box canvas { width: 100%; height: 100%; display: block; }
-/* Blind-Listen Frosted Glass Curtain (Restored!) */
 .blind-curtain {
   position: absolute; inset: 0; z-index: 5;
-  background: rgba(15, 22, 38, 0.56); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%);
+  background: rgba(12, 18, 32, 0.62); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%);
   color: #FFF; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   text-align: center; padding: 16px;
 }
@@ -589,7 +685,6 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 }
 .mirror-metrics strong { color: var(--ink); font-weight: 660; }
 
-/* Pure-Black Stage Immersion Overlay (Restored!) */
 .stage-immersion {
   position: fixed; inset: 0; z-index: 160; background: #050608; color: #F2F4F8;
   display: none; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
@@ -605,20 +700,60 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .hm-col { display: grid; grid-template-rows: repeat(7, 1fr); gap: 5px; }
 .hm-cell { aspect-ratio: 1; border-radius: 5px; background: var(--glass-subtle); transition: transform 0.15s; }
 .hm-cell:hover { transform: scale(1.18); }
-.hm-cell.l1 { background: rgba(0,102,214,0.24); }
-.hm-cell.l2 { background: rgba(0,102,214,0.48); }
-.hm-cell.l3 { background: rgba(0,102,214,0.72); }
-.hm-cell.l4 { background: rgba(0,102,214,0.96); }
-[data-theme="glass-dark"] .hm-cell.l1 { background: rgba(56,152,255,0.26); }
-[data-theme="glass-dark"] .hm-cell.l2 { background: rgba(56,152,255,0.50); }
-[data-theme="glass-dark"] .hm-cell.l3 { background: rgba(56,152,255,0.76); }
-[data-theme="glass-dark"] .hm-cell.l4 { background: rgba(56,152,255,0.98); }
+.hm-cell.l1 { background: rgba(0,113,227,0.24); }
+.hm-cell.l2 { background: rgba(0,113,227,0.48); }
+.hm-cell.l3 { background: rgba(0,113,227,0.74); }
+.hm-cell.l4 { background: rgba(0,113,227,0.96); }
+[data-theme="glass-dark"] .hm-cell.l1 { background: rgba(64,156,255,0.26); }
+[data-theme="glass-dark"] .hm-cell.l2 { background: rgba(64,156,255,0.50); }
+[data-theme="glass-dark"] .hm-cell.l3 { background: rgba(64,156,255,0.76); }
+[data-theme="glass-dark"] .hm-cell.l4 { background: rgba(64,156,255,0.98); }
 
 .bars-7d { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; height: 150px; align-items: end; padding-top: 18px; }
 .bar-col { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-.bar-col-fill { width: 100%; max-width: 30px; min-height: 5px; border-radius: 8px 8px 4px 4px; background: var(--accent); opacity: 0.85; transition: height 0.45s var(--spring); }
+.bar-col-fill { width: 100%; max-width: 30px; min-height: 5px; border-radius: 8px 8px 4px 4px; background: var(--accent); opacity: 0.88; transition: height 0.45s var(--spring); }
 .bar-col-label { font-size: 11px; color: var(--ink-3); }
 .bar-col-val { font-size: 10.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   HELIUM AI PIANO COACH DRAWER & CHAT BUBBLES
+   ========================================================================== */
+.coach-ctx-card {
+  padding: 11px 14px; border-radius: 16px; background: var(--glass-inset);
+  border: 0.5px solid var(--glass-border); font-size: 12px; color: var(--ink-2);
+  line-height: 1.55; margin-bottom: 10px;
+}
+.coach-audio-box {
+  display: flex; align-items: center; gap: 8px; padding: 9px 11px;
+  border-radius: 15px; background: var(--accent-soft); border: 0.5px solid rgba(0,113,227,0.22);
+  margin-bottom: 10px; flex-wrap: wrap;
+}
+.coach-feed {
+  flex: 1; display: flex; flex-direction: column; gap: 11px;
+  overflow-y: auto; padding: 8px 2px 14px; min-height: 220px;
+}
+.coach-bubble-row { display: flex; flex-direction: column; max-width: 92%; gap: 3px; }
+.coach-bubble-row.ai { align-self: flex-start; }
+.coach-bubble-row.user { align-self: flex-end; align-items: flex-end; }
+.coach-bubble {
+  padding: 11px 15px; font-size: 13.5px; line-height: 1.62; border-radius: 18px; white-space: pre-wrap; word-break: break-word;
+}
+.coach-bubble-row.ai .coach-bubble {
+  background: var(--glass-strong); color: var(--ink); border: 0.5px solid var(--glass-border);
+  border-bottom-left-radius: 6px; box-shadow: 0 4px 14px -6px rgba(14,34,72,0.12);
+}
+.coach-bubble-row.user .coach-bubble {
+  background: linear-gradient(180deg, #1F8BFF 0%, #0071E3 100%); color: #FFF;
+  border-bottom-right-radius: 6px; box-shadow: 0 8px 18px -6px rgba(0,113,227,0.44);
+}
+.coach-composer {
+  display: flex; align-items: flex-end; gap: 8px; padding: 8px;
+  border-radius: 20px; background: var(--glass-inset); border: 0.5px solid var(--glass-border);
+}
+.coach-composer textarea {
+  flex: 1; border: 0; background: transparent; color: var(--ink);
+  font-family: inherit; font-size: 13.5px; line-height: 1.45; resize: none; padding: 5px 7px; outline: none; max-height: 100px;
+}
 
 /* ==========================================================================
    MODALS, SLIDE-OVER SHEET, 5s HOLD GATE, BREATHING, MINI PILL & TOAST
@@ -630,21 +765,20 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
   background: var(--glass-strong); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy);
   border: 1px solid var(--glass-border); border-radius: var(--r-sheet);
   box-shadow: 0 26px 64px -16px rgba(0,0,0,0.34), inset 0 1.5px 1px rgba(255,255,255,0.75);
-  padding: 24px 26px; animation: modalPop 0.28s var(--spring) both;
+  padding: 24px 26px; animation: modalPop 0.24s var(--spring) both;
 }
-@keyframes modalPop { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+@keyframes modalPop { from { opacity: 0.85; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
-.sheet-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(10,18,34,0.28); backdrop-filter: blur(8px); display: none; justify-content: flex-end; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 110; background: rgba(10,18,34,0.28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; justify-content: flex-end; }
 .sheet-backdrop.open { display: flex; }
 .slide-sheet {
-  width: min(410px, 100vw); height: 100%; padding: 24px; overflow-y: auto;
+  width: min(440px, 100vw); height: 100%; padding: 22px 24px; overflow-y: auto;
   background: var(--glass-strong); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy);
   border-left: 1px solid var(--glass-border); box-shadow: -20px 0 60px -18px rgba(0,0,0,0.28);
-  animation: slideR 0.34s var(--spring) both;
+  animation: slideR 0.30s var(--spring) both; display: flex; flex-direction: column;
 }
 @keyframes slideR { from { transform: translateX(100%); } to { transform: translateX(0); } }
 
-/* 5-Second Hold Gate Circle inside Intercept Modal (Restored!) */
 .hold-gate-ring {
   position: relative; width: 156px; height: 156px; margin: 14px auto;
   display: grid; place-items: center; cursor: pointer; user-select: none;
@@ -653,7 +787,7 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .hold-gate-label { position: absolute; text-align: center; font-size: 13px; font-weight: 650; line-height: 1.35; padding: 12px; }
 
 .breath-stage { position: relative; width: 210px; height: 210px; margin: 20px auto 16px; display: grid; place-items: center; }
-.breath-petal { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(0,102,214,0.38), rgba(0,102,214,0.08)); transition: transform 3.8s ease-in-out; }
+.breath-petal { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, rgba(0,113,227,0.38), rgba(0,113,227,0.08)); transition: transform 3.8s ease-in-out; }
 .breath-center { position: relative; z-index: 2; text-align: center; }
 .breath-phase { font-size: 20px; font-weight: 680; }
 .breath-count { font-size: 32px; font-weight: 700; font-variant-numeric: tabular-nums; }
@@ -667,15 +801,20 @@ input[type="range"].ios-slider::-webkit-slider-thumb { -webkit-appearance: none;
 .toast {
   position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 220;
   padding: 10px 18px; border-radius: var(--r-pill); background: var(--ink); color: #FFF;
-  font-size: 13px; font-weight: 560; opacity: 0; pointer-events: none; transition: all 0.25s var(--spring);
+  font-size: 13px; font-weight: 560; opacity: 0; pointer-events: none; transition: all 0.24s var(--spring);
   white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 12px 30px -8px rgba(0,0,0,0.36);
 }
-[data-theme="glass-dark"] .toast { background: rgba(255,255,255,0.94); color: #0B101C; }
+[data-theme="glass-dark"] .toast { background: rgba(255,255,255,0.94); color: #0B1220; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 body.zen-mode .topbar { opacity: 0.14; transition: opacity 0.3s; }
 body.zen-mode .topbar:hover { opacity: 1; }
 body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .view-panel.active, .slide-sheet, .modal-card { animation: none !important; transition-duration: 0.01ms !important; }
+}
 
 @media (max-width: 960px) {
   .atelier-top-grid, .atelier-mid-grid, .darkroom-grid, .drills-row, .dock-grid-2 { grid-template-columns: 1fr; }
@@ -684,8 +823,11 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
 }
 @media (max-width: 780px) {
   .app-shell { padding: 12px 14px 104px; }
-  .topbar { top: 10px; margin-bottom: 16px; }
-  .brand-sep, .live-pill, .hide-sm { display: none; }
+  .topbar { top: 10px; margin-bottom: 16px; gap: 6px; }
+  .brand-pill { height: 42px; padding: 0 12px 0 6px; gap: 7px; }
+  .brand-sep, .live-pill, .hide-sm, #snapAiPill { display: none; }
+  .topbar-actions { gap: 6px; }
+  .chrome-btn, .chrome-pill { height: 40px; min-width: 40px; padding: 0; justify-content: center; }
   .nav-dock { position: fixed; left: 12px; right: 12px; bottom: 12px; top: auto; height: 56px; justify-content: space-between; z-index: 90; }
   .nav-btn { flex: 1; height: 46px; padding: 0 4px; font-size: 11px; flex-direction: column; gap: 2px; }
   .nav-btn .nav-count { display: none; }
@@ -745,6 +887,8 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
       <symbol id="i-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9H5z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
       <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.2 6.2L20.5 11.5l-6.3 2.3L12 20l-2.2-6.2L3.5 11.5l6.3-2.3L12 3z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke-width="2.2"/></symbol>
     </defs>
   </svg>
 
@@ -768,6 +912,9 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
       </nav>
 
       <div class="topbar-actions">
+        <button class="icon-pill helium" id="btnOpenCoach" type="button" title="Helium AI 练琴审查、重心规划与听音导师">
+          <svg class="ico ico-sm"><use href="#i-spark"/></svg><span id="snapAiPill">Helium 导师</span>
+        </button>
         <button class="icon-pill" id="btnWakeLock" type="button" title="屏幕常亮防息屏">
           <svg class="ico ico-sm"><use href="#i-sun"/></svg><span class="hide-sm" id="wakeLockLabel">常亮关</span>
         </button>
@@ -777,8 +924,9 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
         <button class="icon-pill" id="btnZen" type="button" title="禅定沉浸模式">
           <svg class="ico ico-sm"><use href="#i-zen"/></svg>
         </button>
-        <button class="icon-pill" id="btnSettings" type="button" title="设置与备份">
+        <button class="icon-pill" id="btnSettings" type="button" title="设置、Helium API 与备份">
           <svg class="ico ico-sm"><use href="#i-settings"/></svg>
+          <span id="snapBackupDot" class="nudge-dot hidden" aria-hidden="true"></span>
         </button>
       </div>
     </header>
@@ -895,14 +1043,16 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
       </div>
 
       <div class="atelier-top-grid">
-        <!-- Studio Metronome with ALL 4 Original Speed Buttons -->
+        <!-- Studio Physical-Modeling Acoustic Metronome with ALL 4 Original Speed Buttons -->
         <div class="glass-surface">
           <div class="head-row" style="margin-bottom:12px;">
-            <div><h2 class="card-title">精密节拍器</h2><p class="card-sub">木鱼 / 机械摆 / 柔和鼓边 · 重音矩阵 · 静音小节与渐速</p></div>
+            <div><h2 class="card-title">音乐厅级物理建模节拍器</h2><p class="card-sub">红木木鱼 / 德式机械摆(+钟声) / 枫木鼓边 / 马林巴 / 柔毡 · 静音小节与渐速</p></div>
             <div class="segmented" id="metroTones">
               <button class="seg-btn active" data-tone="wood" type="button">木鱼</button>
               <button class="seg-btn" data-tone="mech" type="button">机械摆</button>
               <button class="seg-btn" data-tone="rim" type="button">鼓边</button>
+              <button class="seg-btn" data-tone="marimba" type="button">马林巴</button>
+              <button class="seg-btn" data-tone="soft" type="button">柔毡</button>
             </div>
           </div>
 
@@ -912,11 +1062,12 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
               <div>
                 <div id="metroBpmVal" class="metro-bpm-num">76</div>
                 <div id="metroTempoWord" style="text-align:center;font-size:12px;color:var(--ink-3);font-weight:560;">Andante · 行板</div>
+                <div id="baseBpmBadge" style="text-align:center;font-size:11px;color:var(--accent);font-weight:600;margin-top:2px;min-height:15px;"></div>
               </div>
               <button id="btnBpmUp" class="btn btn-icon" type="button" aria-label="升速"><svg class="ico ico-sm"><use href="#i-plus"/></svg></button>
             </div>
             <div class="pendulum-stage" aria-hidden="true"><div id="pendulumArm" class="pendulum-arm"></div></div>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
               <button id="btnTapTempo" class="btn" type="button">轻点测速</button>
               <button id="btnMetroToggle" class="btn btn-primary btn-lg" type="button"><svg class="ico ico-sm"><use href="#i-play"/></svg><span>启动节拍器</span></button>
             </div>
@@ -924,7 +1075,7 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
 
           <input id="metroSlider" class="ios-slider" type="range" min="36" max="220" value="76" style="width:100%;margin-bottom:14px;" />
 
-          <!-- All 4 Original Speed Ratio Buttons Restored! -->
+          <!-- All 4 Original Speed Ratio Buttons Preserved -->
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
             <div class="pill-row" id="speedRatios">
               <button class="pill-chip" id="btnHalfSpeed" data-ratio="0.5" type="button">×50% 极慢破惯性</button>
@@ -936,6 +1087,20 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
           </div>
 
           <div id="beatMatrix" class="beat-matrix" aria-label="拍号重音矩阵"></div>
+
+          <div class="metro-audio-bar">
+            <div style="display:flex;align-items:center;gap:9px;flex:1;min-width:170px;">
+              <svg class="ico ico-sm" style="color:var(--ink-3);"><use href="#i-volume"/></svg>
+              <input id="metroVol" class="ios-slider" type="range" min="15" max="100" value="82" style="flex:1;" aria-label="节拍器音量" />
+              <span id="metroVolVal" class="tabular" style="font-size:11.5px;color:var(--ink-2);min-width:32px;text-align:right;">82%</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label class="ios-switch" style="font-size:12px;" title="叠加极细腻的木质琴房早期反射声，让节拍声更自然饱满">
+                <input id="chkMetroRoom" type="checkbox" checked /><span class="switch-track"></span><span>琴房润色</span>
+              </label>
+              <button id="btnToneA440" class="btn btn-xs btn-brass" type="button" title="播放/关闭斯坦威 A440 参考音叉">A440 音叉</button>
+            </div>
+          </div>
 
           <div class="control-grid-row">
             <label class="mini-field">拍号
@@ -1182,6 +1347,8 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
               <button id="btnPlayRand30" class="btn btn-sm" type="button">随机抽听 30 秒</button>
               <button id="btnToggleCurtain" class="btn btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-eye"/></svg><span>盲听幕布</span></button>
               <button id="btnToggleCurve" class="btn btn-sm btn-brass" type="button">张力曲线：开</button>
+              <button id="btnToggleDrift" class="btn btn-sm btn-teal" type="button">节奏漂移：开</button>
+              <button id="btnDarkroomHelium" class="btn btn-sm btn-helium" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>Helium 听音审查</span></button>
             </div>
             <div style="display:flex;gap:6px;align-items:center;">
               <select id="selPlaySpeed" class="select" style="padding:4px 22px 4px 8px;font-size:12px;">
@@ -1205,6 +1372,7 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
             <span>峰值：<strong id="metricPeak">—</strong></span>
             <span>均方根：<strong id="metricRms">—</strong></span>
             <span>动态反差：<strong id="metricDyn">—</strong></span>
+            <span>节拍稳度：<strong id="metricDrift">—</strong></span>
           </div>
 
           <div class="pill-row" id="mirrorModes">
@@ -1385,10 +1553,35 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
         <div class="inset-row"><span style="font-size:13.5px;">黑白灰度降温</span><label class="ios-switch"><input id="chkGraySheet" type="checkbox" /><span class="switch-track"></span></label></div>
       </div>
 
+      <div class="section-kicker" style="margin-bottom:8px;">免费 Gemini Helium API · 练琴审查与听音导师</div>
+      <p style="font-size:12px;color:var(--ink-2);margin:0 0 10px;line-height:1.52;">
+        接入 Google AI Studio 免费额度 <strong>gemini-helium</strong>（原生多模态听音），实时审查练习重心、给出解决办法并<strong>直接聆听点评你的暗房录音</strong>；密钥仅存于本机浏览器。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:18px;">
+        <select id="selSnapAiProvider" class="select">
+          <option value="gemini-helium">Google Gemini Helium（免费层级推荐 · 支持直接听录音）</option>
+          <option value="openai">OpenAI 兼容接口（文本审查 · 自定义 Base URL）</option>
+          <option value="local">仅本地演奏家诊断引擎（完全离线）</option>
+        </select>
+        <input id="inpSnapAiKey" class="input" type="password" placeholder="粘贴 Google AI Studio API Key (AIza...) 或 OpenAI Key" />
+        <input id="inpSnapAiModel" class="input" type="text" placeholder="模型名（默认 gemini-helium）" value="gemini-helium" />
+        <input id="inpSnapAiBase" class="input" type="text" placeholder="自定义 Base URL（OpenAI 兼容时填，Gemini 留空）" />
+        <select id="selSnapThinking" class="select">
+          <option value="low">Helium 思考深度：Low（快速响应）</option>
+          <option value="medium" selected>Helium 思考深度：Medium（平衡 · 推荐）</option>
+          <option value="high">Helium 思考深度：High（深度音乐诠释与听音剖析）</option>
+        </select>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button id="btnSnapTestApi" class="btn btn-primary btn-sm" type="button" style="flex:1;">测试 API 连接</button>
+          <button id="btnSyncCadenceKey" class="btn btn-sm" type="button" title="直接读取同域下 Cadence Studio 已保存的 Helium Key">同步 Cadence Key</button>
+        </div>
+        <div id="snapApiTestStatus" style="font-size:12px;color:var(--ink-2);min-height:16px;"></div>
+      </div>
+
       <div class="section-kicker" style="margin-bottom:8px;">数据导入与导出</div>
       <div class="inset-list" style="margin-bottom:18px;">
         <div class="inset-row">
-          <div><div style="font-size:13.5px;font-weight:580;">导出 JSON 备份</div><div style="font-size:12px;color:var(--ink-3);">心得、曲目、热力记录与对照卡</div></div>
+          <div><div style="font-size:13.5px;font-weight:580;">导出 JSON 备份</div><div id="snapBackupStatus" style="font-size:12px;color:var(--ink-3);">心得、曲目、热力记录与对照卡 · 建议每 7 天备份</div></div>
           <button id="btnExportJson" class="btn btn-sm" type="button">导出</button>
         </div>
         <div class="inset-row">
@@ -1403,16 +1596,59 @@ body.zen-mode .dock-grid-2, body.zen-mode .stat-strip, body.zen-mode #hoursCard 
         <div class="inset-row"><span>暗房播放 / 暂停</span><kbd style="font-family:var(--font-mono);color:var(--ink);">Space</kbd></div>
         <div class="inset-row"><span>标记抓人有钩子</span><kbd style="font-family:var(--font-mono);color:var(--ink);">H</kbd></div>
         <div class="inset-row"><span>标记平了 / 气断了</span><kbd style="font-family:var(--font-mono);color:var(--ink);">F</kbd></div>
-        <div class="inset-row"><span>关闭弹窗 / 纯黑模式</span><kbd style="font-family:var(--font-mono);color:var(--ink);">Esc</kbd></div>
+        <div class="inset-row"><span>关闭弹窗 / 抽屉 / 纯黑模式</span><kbd style="font-family:var(--font-mono);color:var(--ink);">Esc</kbd></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Helium AI Piano Coach & Multimodal Recording Reviewer Slide-Over Drawer -->
+  <div id="coachBackdrop" class="sheet-backdrop">
+    <aside class="slide-sheet" style="width:min(500px,100vw);" aria-label="Helium AI 练琴审查与听音导师">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;font-size:20px;display:flex;align-items:center;gap:7px;">
+            <svg class="ico ico-sm" style="color:var(--accent);"><use href="#i-spark"/></svg>
+            <span>Helium 练琴审查与听音导师</span>
+          </h2>
+          <div id="snapCoachModeBadge" style="font-size:12px;color:var(--ink-2);margin-top:3px;">本地演奏家诊断模式（配置免费 Helium Key 即刻解锁多模态听音）</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button id="btnCoachSettings" class="btn btn-icon btn-sm" type="button" title="配置 Helium API Key"><svg class="ico ico-sm"><use href="#i-settings"/></svg></button>
+          <button id="btnCloseCoach" class="btn btn-icon btn-sm" type="button" title="关闭"><svg class="ico ico-sm"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+
+      <div id="coachContextSummary" class="coach-ctx-card">正在读取当前曲目与练琴进度…</div>
+
+      <!-- Multimodal Audio Submission Bar (Listen to Darkroom Recording!) -->
+      <div class="coach-audio-box">
+        <select id="coachTakeSel" class="select" style="flex:1;min-width:150px;padding:6px 24px 6px 10px;font-size:12px;" aria-label="选择要让 Helium 聆听的暗房录音"></select>
+        <button id="btnCoachListenTake" class="btn btn-primary btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-wave"/></svg><span>聆听并点评录音</span></button>
+      </div>
+
+      <div class="pill-row" style="margin-bottom:10px;">
+        <button class="pill-chip" data-cquick="plan" type="button">审查现在该练什么与重心</button>
+        <button class="pill-chip" data-cquick="fix" type="button">卡壳/薄弱点解决办法</button>
+        <button class="pill-chip" data-cquick="stage" type="button">上台防崩赛前检查</button>
+        <button class="pill-chip" data-cquick="review" type="button">综合复盘今日数据</button>
+      </div>
+
+      <div id="coachFeed" class="coach-feed"></div>
+
+      <div class="coach-composer" style="margin-top:10px;">
+        <textarea id="coachInput" rows="2" placeholder="问 Helium：这段跑动抢拍怎么办？手僵弱奏发飘怎么改？或点上方直接让它听暗房录音…"></textarea>
+        <button id="btnCoachClear" class="btn btn-icon btn-sm" type="button" title="清空对话"><svg class="ico ico-sm"><use href="#i-trash"/></svg></button>
+        <button id="btnCoachSend" class="btn btn-primary btn-icon" type="button" title="发送"><svg class="ico ico-sm"><use href="#i-send"/></svg></button>
       </div>
     </aside>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+
   <script>
-  (() => {
-    "use strict";
+(() => {
+  "use strict";
       const DEFAULT_INSIGHTS = [
         { id: 'i1', text: '先练熟再处理还是同时进行？艺术形象与读谱细节必须从第一遍就带着走，不能等练成机械惯性再补救。', tags: ['读谱', '惯性', '艺术形象'] },
         { id: 'i2', text: '切分节奏的解决：想清楚真正的重音和必要走到的音符哪个更强，不要把切分弹乱。', tags: ['节奏', '切分', '重音'] },
@@ -1624,6 +1860,7 @@ const TECHNIQUE_PLAYBOOK = [
   }
 ];
 
+
     // ===================================================================
     // STATE & MIGRATION
     // ===================================================================
@@ -1644,6 +1881,7 @@ const TECHNIQUE_PLAYBOOK = [
         activeTab: 'focus',
         focusDurationMin: 45,
         focusMinutesTotal: 0,
+        focusSessionsDate: todayKey(0),
         focusSessionsToday: 0,
         interceptsTotal: 0,
         rescuesTotal: 0,
@@ -1658,6 +1896,15 @@ const TECHNIQUE_PLAYBOOK = [
         metroBeats: 4,
         metroAccents: [2, 1, 1, 1],
         metroSubdiv: 1,
+        metroSilentBar: '0,0',
+        metroRamp: 0,
+        metroVol: 82,
+        metroRoom: true,
+        aiProvider: 'gemini-helium',
+        aiKey: '',
+        aiModel: 'gemini-helium',
+        aiBaseUrl: '',
+        thinkingLevel: 'medium',
         counters: { nameA: '总遍数', nameB: '连续全对', valA: 0, valB: 0, targetB: 5 },
         routine: DEFAULT_ROUTINE.map(r => ({ ...r })),
         insights: DEFAULT_INSIGHTS.map(i => ({ ...i, pinned: false })),
@@ -1667,7 +1914,9 @@ const TECHNIQUE_PLAYBOOK = [
         selectedPieceId: 'rep_1',
         roles: DEFAULT_ROLES.map(r => ({ ...r })),
         takesMeta: [],
-        pins: {}
+        pins: {},
+        firstSeenAt: Date.now(),
+        lastBackupAt: 0
       };
     }
 
@@ -1686,6 +1935,7 @@ const TECHNIQUE_PLAYBOOK = [
           const m = { ...base, ...parsed };
           if (m.theme === 'light') m.theme = 'glass-light';
           if (m.theme === 'dark') m.theme = 'glass-dark';
+          if (m.focusSessionsDate !== todayKey(0)) { m.focusSessionsDate = todayKey(0); m.focusSessionsToday = 0; }
           if (!Array.isArray(m.heatmap24) || m.heatmap24.length !== 24) {
             m.heatmap24 = Array.isArray(parsed.heatmap) && parsed.heatmap.length === 24 ? parsed.heatmap : base.heatmap24;
           }
@@ -1698,6 +1948,12 @@ const TECHNIQUE_PLAYBOOK = [
           if (!m.dailyLog || typeof m.dailyLog !== 'object') m.dailyLog = {};
           if (!m.pieceMinutes || typeof m.pieceMinutes !== 'object') m.pieceMinutes = {};
           if (!m.pins || typeof m.pins !== 'object') m.pins = {};
+          if (typeof m.metroVol !== 'number') m.metroVol = 82;
+          if (typeof m.metroRoom !== 'boolean') m.metroRoom = true;
+          if (!m.metroSilentBar) m.metroSilentBar = '0,0';
+          if (typeof m.metroRamp !== 'number') m.metroRamp = 0;
+          if (!m.firstSeenAt) m.firstSeenAt = Date.now();
+          if (typeof m.lastBackupAt !== 'number') m.lastBackupAt = 0;
           m.takesMeta = Array.isArray(m.takesMeta) ? m.takesMeta.filter(t => !t.isDemo) : [];
           return m;
         }
@@ -1735,7 +1991,7 @@ const TECHNIQUE_PLAYBOOK = [
     }
 
     // ===================================================================
-    // WAKELOCK (Restored!) & 3-MODE CRYSTALLINE THEME & NAV
+    // WAKELOCK & 3-MODE LIQUID GLASS THEME & NAV
     // ===================================================================
     let wakeLockSentinel = null;
     async function setWakeLock(enable) {
@@ -1840,16 +2096,17 @@ const TECHNIQUE_PLAYBOOK = [
         $('immPieceRole').textContent = p.role || '';
         $('immCheckpoints').innerHTML = (p.checkpoints || []).map(cp => `<span class="tag-mini" style="background:rgba(255,255,255,0.12);color:rgba(255,255,255,0.85);">${esc(cp)}</span>`).join('');
       }
+      if (typeof refreshCoachContext === 'function') refreshCoachContext();
     }
     ['focusPieceSel', 'craftPieceSel', 'stagePieceSel'].forEach(id => {
       $(id).addEventListener('change', e => { state.selectedPieceId = e.target.value; syncPieceSelectors(); saveState(); });
     });
 
     // ===================================================================
-    // TAB 1: FOCUS TIMER, 5s HOLD GATE + 60s MICRO-REST, 24h HEATMAP
+    // TAB 1: FOCUS TIMER (rAF + Background Heartbeat), 5s HOLD GATE + 60s MICRO-REST
     // ===================================================================
     const DIAL_CIRC = 2 * Math.PI * 131;
-    let focusRunning = false, focusIsRest = false, focusRemainingSec = state.focusDurationMin * 60, focusTotalSec = focusRemainingSec, focusEndAt = 0, focusTickRaf = null;
+    let focusRunning = false, focusIsRest = false, focusRemainingSec = state.focusDurationMin * 60, focusTotalSec = focusRemainingSec, focusEndAt = 0, focusTickRaf = null, focusBgInterval = null;
 
     function updateFocusDisplay() {
       $('focusClock').textContent = fmtTime(Math.ceil(focusRemainingSec));
@@ -1874,15 +2131,22 @@ const TECHNIQUE_PLAYBOOK = [
         pill.onclick = () => switchTab('craft');
       } else pill.classList.add('hidden');
     }
+    $('miniPill').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('miniPill').click(); } });
 
-    function focusTick() {
+    function stopFocusLoops() {
+      cancelAnimationFrame(focusTickRaf); focusTickRaf = null;
+      clearInterval(focusBgInterval); focusBgInterval = null;
+    }
+
+    function checkFocusTick() {
       if (!focusRunning) return;
       focusRemainingSec = Math.max(0, (focusEndAt - Date.now()) / 1000);
       if (focusRemainingSec <= 0) {
-        focusRunning = false; playSoftChime();
+        focusRunning = false; stopFocusLoops(); playSoftChime();
         if (!focusIsRest) {
           const mins = Math.max(1, Math.round(focusTotalSec / 60));
           const tk = todayKey(0), hr = new Date().getHours();
+          if (state.focusSessionsDate !== tk) { state.focusSessionsDate = tk; state.focusSessionsToday = 0; }
           state.dailyLog[tk] = (state.dailyLog[tk] || 0) + mins;
           state.heatmap24[hr] = (state.heatmap24[hr] || 0) + mins;
           state.focusMinutesTotal += mins;
@@ -1893,7 +2157,7 @@ const TECHNIQUE_PLAYBOOK = [
           if ($('chkPomodoro').checked) {
             focusIsRest = true; focusTotalSec = 300; focusRemainingSec = 300; focusEndAt = Date.now() + 300000;
             focusRunning = true; setLiveStatus('休整 5:00', 'active');
-            focusTickRaf = requestAnimationFrame(focusTick); updateFocusDisplay(); return;
+            startFocusLoops(); updateFocusDisplay(); return;
           }
         } else {
           focusIsRest = false; focusTotalSec = state.focusDurationMin * 60; focusRemainingSec = focusTotalSec;
@@ -1902,20 +2166,30 @@ const TECHNIQUE_PLAYBOOK = [
         setLiveStatus('待命'); updateFocusDisplay(); return;
       }
       updateFocusDisplay();
-      focusTickRaf = requestAnimationFrame(focusTick);
+    }
+
+    function startFocusLoops() {
+      stopFocusLoops();
+      const rafStep = () => {
+        if (!focusRunning) return;
+        checkFocusTick();
+        if (focusRunning) focusTickRaf = requestAnimationFrame(rafStep);
+      };
+      focusTickRaf = requestAnimationFrame(rafStep);
+      focusBgInterval = setInterval(checkFocusTick, 1000);
     }
 
     $('btnFocusStart').addEventListener('click', () => {
-      if (focusRunning) { focusRunning = false; cancelAnimationFrame(focusTickRaf); setLiveStatus('已暂停'); updateFocusDisplay(); }
+      if (focusRunning) { focusRunning = false; stopFocusLoops(); setLiveStatus('已暂停'); updateFocusDisplay(); }
       else {
         if (focusRemainingSec <= 0) { focusRemainingSec = state.focusDurationMin * 60; focusTotalSec = focusRemainingSec; }
         focusEndAt = Date.now() + focusRemainingSec * 1000; focusRunning = true;
         setLiveStatus(focusIsRest ? '休整中' : '专注中', 'active'); updateFocusDisplay();
-        focusTickRaf = requestAnimationFrame(focusTick);
+        startFocusLoops();
       }
     });
     $('btnFocusReset').addEventListener('click', () => {
-      focusRunning = false; focusIsRest = false; cancelAnimationFrame(focusTickRaf);
+      focusRunning = false; focusIsRest = false; stopFocusLoops();
       focusTotalSec = state.focusDurationMin * 60; focusRemainingSec = focusTotalSec;
       setLiveStatus('待命'); updateFocusDisplay();
     });
@@ -1927,6 +2201,7 @@ const TECHNIQUE_PLAYBOOK = [
       saveState();
     });
     document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && focusRunning) checkFocusTick();
       if (!document.hidden && focusRunning && !focusIsRest && $('chkTabWatch').checked) {
         $('focusWhisper').textContent = '欢迎回来。先吐一口气，重新把注意力放回指尖与耳朵。';
         showToast('已切回专注空间，深呼吸继续');
@@ -1947,6 +2222,9 @@ const TECHNIQUE_PLAYBOOK = [
     $('btnSlipGate').addEventListener('click', () => {
       resetHoldGateModal();
       $('slipBackdrop').classList.add('open');
+    });
+    $('slipBackdrop').addEventListener('click', e => {
+      if (e.target === $('slipBackdrop')) { resetHoldGateModal(); $('slipBackdrop').classList.remove('open'); }
     });
     function startHoldGate() {
       if (gateUnlocked) return;
@@ -1978,6 +2256,8 @@ const TECHNIQUE_PLAYBOOK = [
     holdGateBtn.addEventListener('pointerup', endHoldGate);
     holdGateBtn.addEventListener('pointerleave', endHoldGate);
     holdGateBtn.addEventListener('pointercancel', endHoldGate);
+    holdGateBtn.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { e.preventDefault(); startHoldGate(); } });
+    holdGateBtn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') endHoldGate(); });
     $('urgeTags').addEventListener('click', e => {
       const c = e.target.closest('.pill-chip'); if (!c) return;
       c.classList.toggle('active');
@@ -2150,47 +2430,254 @@ const TECHNIQUE_PLAYBOOK = [
       else if (dl) { state.thoughts.splice(Number(dl.dataset.delth), 1); saveState(); renderThoughts(); }
     });
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let thoughtListening = false;
     $('btnThoughtMic').addEventListener('click', () => {
       if (!SpeechRec) return showToast('当前浏览器不支持语音口述');
+      if (thoughtListening) return;
+      thoughtListening = true;
+      $('btnThoughtMic').classList.add('btn-primary');
       const rec = new SpeechRec(); rec.lang = 'zh-CN'; rec.interimResults = false;
-      rec.onresult = ev => { $('thoughtInput').value = ev.results[0][0].transcript; addThought(); };
-      rec.onerror = () => showToast('未能识别语音'); rec.start(); showToast('请口述念头…');
+      const done = () => { thoughtListening = false; $('btnThoughtMic').classList.remove('btn-primary'); };
+      rec.onresult = ev => { $('thoughtInput').value = ev.results[0][0].transcript; addThought(); done(); };
+      rec.onerror = () => { showToast('未能识别语音'); done(); };
+      rec.onend = done;
+      try { rec.start(); showToast('请口述念头…'); } catch (e) { done(); }
     });
 
     // ===================================================================
-    // TAB 2: METRONOME + DUAL CUSTOM COUNTERS + ROUTINE + PLAYBOOK + 25 INSIGHTS
+    // TAB 2: STUDIO PHYSICAL-MODELING ACOUSTIC METRONOME + A440 + DUAL COUNTERS
     // ===================================================================
     let metroRunning = false, metroTimer = null, nextNoteTime = 0, currentStep = 0, barCount = 0, pendDir = 1, tapTimes = [];
+    let metroUiTimers = [];
+    let metroBus = null, metroBankCache = null;
+    let a440Nodes = null, a440AutoTimer = null;
+
     function tempoMarking(bpm) {
       if (bpm < 50) return 'Largo · 广板'; if (bpm < 66) return 'Adagio · 柔板'; if (bpm < 80) return 'Andante · 行板';
       if (bpm < 104) return 'Moderato · 中板'; if (bpm < 124) return 'Allegretto · 小快板'; if (bpm < 156) return 'Allegro · 快板';
       if (bpm < 178) return 'Vivace · 急促'; return 'Presto · 急板';
     }
-    function playClickSound(ctx, time, level, isSub) {
-      const tone = state.metroTone;
-      if (tone === 'wood') {
-        const f = isSub ? 1180 : level === 2 ? 980 : 760;
-        const osc = ctx.createOscillator(), filt = ctx.createBiquadFilter(), g = ctx.createGain();
-        osc.type = 'triangle'; osc.frequency.setValueAtTime(f * 1.18, time); osc.frequency.exponentialRampToValueAtTime(f, time + 0.018);
-        filt.type = 'bandpass'; filt.frequency.value = f; filt.Q.value = 3.2;
-        const amp = isSub ? 0.16 : level === 2 ? 0.55 : 0.34;
-        g.gain.setValueAtTime(0.0001, time); g.gain.linearRampToValueAtTime(amp, time + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, time + 0.048);
-        osc.connect(filt).connect(g).connect(ctx.destination); osc.start(time); osc.stop(time + 0.055);
-      } else if (tone === 'mech') {
-        const len = Math.floor(ctx.sampleRate * 0.018), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.0022));
-        const src = ctx.createBufferSource(); src.buffer = buf;
-        const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = isSub ? 2600 : level === 2 ? 1950 : 1450; bp.Q.value = 2.6;
-        const g = ctx.createGain(); g.gain.value = isSub ? 0.25 : level === 2 ? 0.95 : 0.62;
-        src.connect(bp).connect(g).connect(ctx.destination); src.start(time);
-      } else {
-        const osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = 'sine'; osc.frequency.setValueAtTime(isSub ? 900 : level === 2 ? 640 : 480, time); osc.frequency.exponentialRampToValueAtTime(220, time + 0.032);
-        const amp = isSub ? 0.12 : level === 2 ? 0.42 : 0.24;
-        g.gain.setValueAtTime(0.0001, time); g.gain.linearRampToValueAtTime(amp, time + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, time + 0.04);
-        osc.connect(g).connect(ctx.destination); osc.start(time); osc.stop(time + 0.045);
+
+    // Build Studio Master Bus: Dry + Subtle Wooden Practice-Room Early Reflections -> Soft Limiter -> Master Gain
+    function ensureMetroBus(ctx) {
+      if (metroBus && metroBus.ctx === ctx) {
+        const vol = Math.max(0.1, Math.min(1.0, (state.metroVol || 82) / 100));
+        metroBus.masterGain.gain.setTargetAtTime(vol * 0.92, ctx.currentTime, 0.02);
+        metroBus.wetGain.gain.setTargetAtTime(state.metroRoom ? 0.19 : 0.0, ctx.currentTime, 0.03);
+        return metroBus;
       }
+      const input = ctx.createGain();
+      const dryGain = ctx.createGain(); dryGain.gain.value = 0.92;
+      const wetGain = ctx.createGain(); wetGain.gain.value = state.metroRoom ? 0.19 : 0.0;
+
+      // Subtle 165ms wooden conservatory studio early-reflection IR
+      const sr = ctx.sampleRate, irLen = Math.floor(sr * 0.165);
+      const ir = ctx.createBuffer(2, irLen, sr);
+      const taps = [[0.008, 0.55], [0.015, -0.42], [0.024, 0.36], [0.037, -0.28], [0.052, 0.22], [0.074, -0.15]];
+      for (let ch = 0; ch < 2; ch++) {
+        const d = ir.getChannelData(ch);
+        let lp = 0;
+        taps.forEach(([tSec, amp], ti) => {
+          const idx = Math.floor((tSec + (ch ? 0.0018 * (ti + 1) : 0)) * sr);
+          if (idx < irLen) d[idx] += amp * (ch ? 0.94 : 1.0);
+        });
+        for (let i = Math.floor(sr * 0.012); i < irLen; i++) {
+          const env = Math.pow(1 - i / irLen, 3.2) * 0.16;
+          const white = (Math.random() * 2 - 1) * env;
+          lp = lp * 0.72 + white * 0.28; // warm wooden absorption
+          d[i] += lp;
+        }
+      }
+      const conv = ctx.createConvolver(); conv.buffer = ir;
+      const roomLp = ctx.createBiquadFilter(); roomLp.type = 'lowpass'; roomLp.frequency.value = 3200;
+
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -10; comp.knee.value = 12; comp.ratio.value = 4; comp.attack.value = 0.002; comp.release.value = 0.06;
+
+      const masterGain = ctx.createGain();
+      masterGain.gain.value = Math.max(0.1, Math.min(1.0, (state.metroVol || 82) / 100)) * 0.92;
+
+      input.connect(dryGain).connect(comp);
+      input.connect(conv).connect(roomLp).connect(wetGain).connect(comp);
+      comp.connect(masterGain).connect(ctx.destination);
+      metroBus = { ctx, input, dryGain, wetGain, masterGain };
+      return metroBus;
     }
+
+    // Pre-Render High-Resolution Physical-Modeling Acoustic Buffers (zero runtime CPU spikes!)
+    function synthAcousticClick(ctx, tone, tier) {
+      const sr = ctx.sampleRate;
+      const dur = tone === 'marimba' ? 0.26 : tone === 'mech' && tier === 'accent' ? 0.19 : 0.11;
+      const len = Math.floor(sr * dur);
+      const buf = ctx.createBuffer(1, len, sr);
+      const out = buf.getChannelData(0);
+      const isAcc = tier === 'accent', isSub = tier === 'sub';
+      const gainScale = isAcc ? 1.0 : isSub ? 0.42 : 0.76;
+
+      // Deterministic pseudo-random noise so acoustic clicks are crisp & consistent
+      let seed = (tone.charCodeAt(0) * 9301 + (isAcc ? 7 : isSub ? 3 : 5) * 49297) % 233280;
+      const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return (seed / 233280) * 2 - 1; };
+
+      if (tone === 'wood') {
+        // Carved Burmese Rosewood Temple Block (5 inharmonic wood modes + mallet impact + hollow air cavity)
+        const f0 = isAcc ? 1020 : isSub ? 1280 : 770;
+        const modes = [
+          [0.51, 0.16, 46],   // hollow cavity thump
+          [1.00, 1.00, 38],   // fundamental wood shell
+          [1.49, 0.56, 62],   // asymmetric carve overtone
+          [2.34, 0.34, 98],   // upper woody ring
+          [3.41, 0.18, 155],  // bright strike partial
+          [4.78, 0.09, 230]   // transient edge snap
+        ];
+        let lpN = 0, hpN = 0, prevN = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const pitchEnv = 1 + 0.075 * Math.exp(-t * 360);
+          const atk = 1 - Math.exp(-t * 2800);
+          let sum = 0;
+          for (let m = 0; m < modes.length; m++) {
+            const [ratio, amp, decay] = modes[m];
+            const phase = 2 * Math.PI * f0 * ratio * (t + (0.075 / 360) * (1 - Math.exp(-t * 360)));
+            sum += amp * Math.sin(phase) * Math.exp(-t * decay * (isSub ? 1.45 : 1.0));
+          }
+          // Band-shaped wooden mallet impact (2.5ms)
+          const w = rnd();
+          lpN = lpN * 0.55 + w * 0.45;
+          hpN = lpN - prevN; prevN = lpN;
+          const mallet = hpN * 0.52 * Math.exp(-t * 420);
+          out[i] = Math.tanh((sum * 0.48 + mallet) * atk * gainScale);
+        }
+      } else if (tone === 'mech') {
+        // Wittner German Mechanical Mahogany Pyramid Metronome (+ authentic Beat-1 brass bell ping!)
+        const bodyF = isAcc ? 1220 : isSub ? 1680 : 980;
+        let lp = 0, prev = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          // Double-impulse anchor escapement transient (release at 0ms + pallet catch at 1.4ms)
+          const n = rnd();
+          lp = lp * 0.48 + n * 0.52;
+          const bp = lp - prev * 0.72; prev = lp;
+          const imp1 = Math.exp(-t * 950);
+          const imp2 = t > 0.0014 ? 0.65 * Math.exp(-(t - 0.0014) * 1100) : 0;
+          const escapement = bp * (imp1 + imp2) * 0.95;
+
+          // Hollow mahogany pyramid box resonance
+          const box =
+            0.55 * Math.sin(2 * Math.PI * bodyF * 0.58 * t) * Math.exp(-t * 68) +
+            0.78 * Math.sin(2 * Math.PI * bodyF * t) * Math.exp(-t * 88) +
+            0.42 * Math.sin(2 * Math.PI * bodyF * 1.86 * t) * Math.exp(-t * 145) +
+            0.20 * Math.sin(2 * Math.PI * bodyF * 3.12 * t) * Math.exp(-t * 240);
+
+          // Delicate Wittner brass bell ping on accented downbeat
+          let bell = 0;
+          if (isAcc) {
+            const bAtk = 1 - Math.exp(-t * 2200);
+            bell = bAtk * (
+              0.28 * Math.sin(2 * Math.PI * 3136 * t) * Math.exp(-t * 22) +
+              0.12 * Math.sin(2 * Math.PI * 6240 * t) * Math.exp(-t * 38) +
+              0.05 * Math.sin(2 * Math.PI * 9120 * t) * Math.exp(-t * 64)
+            );
+          }
+          const atk = 1 - Math.exp(-t * 4500);
+          out[i] = Math.tanh((escapement * 0.72 + box * 0.44 + bell) * atk * gainScale);
+        }
+      } else if (tone === 'rim') {
+        // Studio Maple Cross-Stick Rimshot (crisp snare hoop + shell body + damped snare air)
+        const shellF = isAcc ? 520 : isSub ? 760 : 430;
+        let hp = 0, prev = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const atk = 1 - Math.exp(-t * 5200);
+          const n = rnd(); hp = n - prev * 0.84; prev = n;
+          const stick = hp * 0.72 * Math.exp(-t * 640);
+          const shell =
+            0.68 * Math.sin(2 * Math.PI * shellF * t) * Math.exp(-t * 58) +
+            0.54 * Math.sin(2 * Math.PI * shellF * 2.52 * t) * Math.exp(-t * 115) +
+            0.30 * Math.sin(2 * Math.PI * shellF * 5.65 * t) * Math.exp(-t * 210);
+          const wireAir = hp * 0.14 * Math.exp(-t * 180);
+          out[i] = Math.tanh((stick + shell * 0.52 + wireAir) * atk * gainScale);
+        }
+      } else if (tone === 'marimba') {
+        // Concert Rosewood Marimba (authentic 1 : 3.98 : 9.8 tuned bar overtones + yarn mallet warmth)
+        const f0 = isAcc ? 1046.5 : isSub ? 659.25 : 783.99; // C6 / G5 / E5
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const atk = 1 - Math.exp(-t * 950);
+          const bar =
+            1.00 * Math.sin(2 * Math.PI * f0 * t) * Math.exp(-t * (isSub ? 28 : 16)) +
+            0.30 * Math.sin(2 * Math.PI * (f0 * 3.98) * t) * Math.exp(-t * 48) +
+            0.09 * Math.sin(2 * Math.PI * (f0 * 9.82) * t) * Math.exp(-t * 120);
+          lp = lp * 0.82 + rnd() * 0.18;
+          const yarn = lp * 0.24 * Math.exp(-t * 260);
+          out[i] = Math.tanh((bar * 0.62 + yarn) * atk * gainScale);
+        }
+      } else {
+        // Warm Damped Felt Pulse (gentle late-night practice)
+        const f0 = isAcc ? 460 : isSub ? 580 : 340;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          const atk = 1 - Math.exp(-t * 680);
+          const sig =
+            0.90 * Math.sin(2 * Math.PI * f0 * t) * Math.exp(-t * 42) +
+            0.22 * Math.sin(2 * Math.PI * f0 * 2.02 * t) * Math.exp(-t * 95);
+          out[i] = Math.tanh(sig * 0.65 * atk * gainScale);
+        }
+      }
+      return buf;
+    }
+
+    function getMetroBuffer(ctx, tone, tier) {
+      if (!metroBankCache || metroBankCache.ctx !== ctx) metroBankCache = { ctx, map: {} };
+      const key = `${tone}::${tier}`;
+      if (!metroBankCache.map[key]) metroBankCache.map[key] = synthAcousticClick(ctx, tone, tier);
+      return metroBankCache.map[key];
+    }
+
+    function playClickSound(ctx, time, level, isSub) {
+      const bus = ensureMetroBus(ctx);
+      const tone = state.metroTone || 'wood';
+      const tier = isSub ? 'sub' : level === 2 ? 'accent' : 'beat';
+      const src = ctx.createBufferSource();
+      src.buffer = getMetroBuffer(ctx, tone, tier);
+      src.connect(bus.input);
+      src.start(time);
+    }
+
+    // Steinway A440 Tuning Fork Reference Tone
+    function stopA440() {
+      clearTimeout(a440AutoTimer); a440AutoTimer = null;
+      if (a440Nodes) {
+        const { ctx, g, oscs } = a440Nodes;
+        try {
+          g.gain.cancelScheduledValues(ctx.currentTime);
+          g.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+          oscs.forEach(o => o.stop(ctx.currentTime + 0.18));
+        } catch (e) {}
+        a440Nodes = null;
+      }
+      $('btnToneA440')?.classList.remove('btn-primary');
+      if ($('btnToneA440')) $('btnToneA440').textContent = 'A440 音叉';
+    }
+    $('btnToneA440')?.addEventListener('click', () => {
+      if (a440Nodes) { stopA440(); return; }
+      const ctx = ensureAudioCtx(), now = ctx.currentTime;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, now);
+      g.gain.exponentialRampToValueAtTime(0.18, now + 0.04);
+      g.gain.exponentialRampToValueAtTime(0.06, now + 5.8);
+      g.connect(ctx.destination);
+      const oscs = [[440, 1.0], [880, 0.14], [1320, 0.04]].map(([f, amp]) => {
+        const o = ctx.createOscillator(), og = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f; og.gain.value = amp;
+        o.connect(og).connect(g); o.start(now); return o;
+      });
+      a440Nodes = { ctx, g, oscs };
+      $('btnToneA440').classList.add('btn-primary');
+      $('btnToneA440').textContent = '停止 A440';
+      a440AutoTimer = setTimeout(stopA440, 6000);
+    });
+
     function renderBeatMatrix() {
       const box = $('beatMatrix'); box.innerHTML = '';
       for (let i = 0; i < state.metroBeats; i++) {
@@ -2201,29 +2688,51 @@ const TECHNIQUE_PLAYBOOK = [
         box.appendChild(btn);
       }
     }
+    function syncRatioChips() {
+      const ratio = state.baseBpm ? state.bpm / state.baseBpm : 1;
+      $('speedRatios').querySelectorAll('.pill-chip').forEach(c => {
+        const r = Number(c.dataset.ratio);
+        c.classList.toggle('active', Math.abs(ratio - r) < 0.025);
+      });
+      if ($('baseBpmBadge')) {
+        $('baseBpmBadge').textContent = state.bpm !== state.baseBpm ? `基准原速 ${state.baseBpm} BPM (${Math.round(ratio * 100)}%)` : '';
+      }
+    }
     function setBpm(val, isBase = false) {
       const c = Math.max(36, Math.min(220, Math.round(val)));
       state.bpm = c; if (isBase) state.baseBpm = c;
       $('metroBpmVal').textContent = c; $('metroSlider').value = c; $('metroTempoWord').textContent = tempoMarking(c);
+      syncRatioChips();
       if (metroRunning) setLiveStatus(`节拍 ${c}`, 'active');
       updateMiniPill(); saveState();
     }
+    function clearMetroUiTimers() {
+      metroUiTimers.forEach(id => clearTimeout(id));
+      metroUiTimers = [];
+    }
     function scheduler() {
+      if (!metroRunning) return;
       const ctx = ensureAudioCtx(), sub = state.metroSubdiv, secPerStep = (60.0 / state.bpm) / sub;
-      const [playBars, muteBars] = $('selSilentBar').value.split(',').map(Number), cycleLen = playBars + muteBars;
+      const [playBars, muteBars] = ($('selSilentBar').value || '0,0').split(',').map(Number), cycleLen = playBars + muteBars;
       while (nextNoteTime < ctx.currentTime + 0.1) {
         const beatIdx = Math.floor(currentStep / sub) % state.metroBeats, isSub = (currentStep % sub) !== 0;
         const isSilent = cycleLen > 0 && (barCount % cycleLen) >= playBars;
         const level = state.metroAccents[beatIdx] ?? (beatIdx === 0 ? 2 : 1);
         if (!isSilent && level > 0) playClickSound(ctx, nextNoteTime, level, isSub);
         const delayMs = Math.max(0, (nextNoteTime - ctx.currentTime) * 1000);
-        const sB = beatIdx, sS = isSub, sSi = isSilent;
-        setTimeout(() => {
+        const sB = beatIdx, sS = isSub, sSi = isSilent, sLvl = level;
+        const tid = setTimeout(() => {
+          metroUiTimers = metroUiTimers.filter(x => x !== tid);
           if (!metroRunning || sS) return;
           $('beatMatrix').querySelectorAll('.beat-node').forEach(el => { el.classList.toggle('now', Number(el.dataset.beat) === sB); el.classList.toggle('silent-bar', sSi); });
-          pendDir = -pendDir; $('pendulumArm').style.transform = `rotate(${pendDir * 24}deg)`;
+          pendDir = -pendDir;
+          const arm = $('pendulumArm');
+          arm.style.transform = `rotate(${pendDir * 25}deg)`;
+          arm.classList.toggle('accent-hit', !sSi && sLvl === 2);
+          arm.classList.toggle('silent-hit', sSi);
           $('silentBarStatus').textContent = sSi ? '静音小节（内在默数）' : '';
         }, delayMs);
+        metroUiTimers.push(tid);
         currentStep++;
         if (currentStep >= state.metroBeats * sub) {
           currentStep = 0; barCount++;
@@ -2235,15 +2744,23 @@ const TECHNIQUE_PLAYBOOK = [
       metroTimer = setTimeout(scheduler, 25);
     }
     function startMetro() {
-      const ctx = ensureAudioCtx(); metroRunning = true; currentStep = 0; barCount = 0; nextNoteTime = ctx.currentTime + 0.05;
+      const ctx = ensureAudioCtx();
+      clearMetroUiTimers();
+      metroRunning = true; currentStep = 0; barCount = 0; nextNoteTime = ctx.currentTime + 0.05;
       $('btnMetroToggle').innerHTML = `<svg class="ico ico-sm"><use href="#i-stop"/></svg><span>停止节拍器</span>`;
+      $('btnMetroToggle').classList.add('btn-danger');
+      $('btnMetroToggle').classList.remove('btn-primary');
       setLiveStatus(`节拍 ${state.bpm}`, 'active'); updateMiniPill(); scheduler();
     }
     function stopMetro() {
-      metroRunning = false; clearTimeout(metroTimer);
+      metroRunning = false; clearTimeout(metroTimer); clearMetroUiTimers();
       $('btnMetroToggle').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg><span>启动节拍器</span>`;
+      $('btnMetroToggle').classList.remove('btn-danger');
+      $('btnMetroToggle').classList.add('btn-primary');
       $('beatMatrix').querySelectorAll('.beat-node').forEach(el => el.classList.remove('now', 'silent-bar'));
-      $('pendulumArm').style.transform = 'rotate(0deg)'; $('silentBarStatus').textContent = '';
+      $('pendulumArm').style.transform = 'rotate(0deg)';
+      $('pendulumArm').classList.remove('accent-hit', 'silent-hit');
+      $('silentBarStatus').textContent = '';
       if (!focusRunning) setLiveStatus('待命'); updateMiniPill();
     }
     $('btnMetroToggle').addEventListener('click', () => metroRunning ? stopMetro() : startMetro());
@@ -2258,11 +2775,23 @@ const TECHNIQUE_PLAYBOOK = [
       const b = e.target.closest('.seg-btn'); if (!b) return;
       $('metroTones').querySelectorAll('.seg-btn').forEach(x => x.classList.remove('active'));
       b.classList.add('active'); state.metroTone = b.dataset.tone; saveState();
+      // Instant acoustic timbre preview when not running
+      if (!metroRunning) { try { const ctx = ensureAudioCtx(); playClickSound(ctx, ctx.currentTime + 0.01, 2, false); } catch (err) {} }
+    });
+    $('metroVol')?.addEventListener('input', e => {
+      state.metroVol = Number(e.target.value);
+      $('metroVolVal').textContent = `${state.metroVol}%`;
+      if (audioCtx) ensureMetroBus(audioCtx);
+      saveState();
+    });
+    $('chkMetroRoom')?.addEventListener('change', e => {
+      state.metroRoom = e.target.checked;
+      if (audioCtx) ensureMetroBus(audioCtx);
+      saveState();
     });
     $('speedRatios').addEventListener('click', e => {
       const c = e.target.closest('.pill-chip'); if (!c) return;
-      $('speedRatios').querySelectorAll('.pill-chip').forEach(x => x.classList.remove('active'));
-      c.classList.add('active'); setBpm(state.baseBpm * Number(c.dataset.ratio), false);
+      setBpm(state.baseBpm * Number(c.dataset.ratio), false);
     });
     $('selTimeSig').addEventListener('change', e => {
       state.metroBeats = Number(e.target.value);
@@ -2270,8 +2799,10 @@ const TECHNIQUE_PLAYBOOK = [
       renderBeatMatrix(); saveState();
     });
     $('selSubdiv').addEventListener('change', e => { state.metroSubdiv = Number(e.target.value); saveState(); });
+    $('selSilentBar').addEventListener('change', e => { state.metroSilentBar = e.target.value; saveState(); });
+    $('selRamp').addEventListener('change', e => { state.metroRamp = Number(e.target.value) || 0; saveState(); });
 
-    // Restored Dual Customizable Counters
+    // Dual Customizable Counters (+ Keyboard Accessibility)
     function renderCounters() {
       const c = state.counters;
       $('inpNameA').value = c.nameA || '总遍数';
@@ -2287,12 +2818,16 @@ const TECHNIQUE_PLAYBOOK = [
     $('inpNameB').addEventListener('input', e => { state.counters.nameB = e.target.value; saveState(); });
     $('inpNameA').addEventListener('click', e => e.stopPropagation());
     $('inpNameB').addEventListener('click', e => e.stopPropagation());
-    $('counterBoxA').addEventListener('click', () => { state.counters.valA++; saveState(); renderCounters(); });
-    $('counterBoxB').addEventListener('click', () => {
+    const incCounterA = () => { state.counters.valA++; saveState(); renderCounters(); };
+    const incCounterB = () => {
       state.counters.valA++; state.counters.valB++;
       if (state.counters.valB >= state.counters.targetB) { playSoftChime(); showToast(`达成连续 ${state.counters.targetB} 遍零失误！`); }
       saveState(); renderCounters();
-    });
+    };
+    $('counterBoxA').addEventListener('click', incCounterA);
+    $('counterBoxB').addEventListener('click', incCounterB);
+    $('counterBoxA').addEventListener('keydown', e => { if (e.target === $('counterBoxA') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); incCounterA(); } });
+    $('counterBoxB').addEventListener('keydown', e => { if (e.target === $('counterBoxB') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); incCounterB(); } });
     $('btnStreakMistake').addEventListener('click', () => {
       state.counters.valA++; state.counters.valB = 0; saveState(); renderCounters();
       showToast('已清零连对并记入总遍数，放慢呼吸再来');
@@ -2387,9 +2922,14 @@ const TECHNIQUE_PLAYBOOK = [
     $('insightTagFilters').addEventListener('click', e => { const c = e.target.closest('[data-itag]'); if (!c) return; activeInsightTag = c.dataset.itag; renderInsights(); });
     $('insightSearch').addEventListener('input', renderInsights);
     $('btnClearDiag').addEventListener('click', () => { activeInsightTag = '全部'; $('insightSearch').value = ''; renderInsights(); });
+    let voiceDiagListening = false;
     $('btnVoiceDiag').addEventListener('click', () => {
       if (!SpeechRec) return showToast('当前浏览器不支持语音诊断，请直接输入症状关键词');
+      if (voiceDiagListening) return;
+      voiceDiagListening = true;
+      $('btnVoiceDiag').classList.add('btn-primary');
       const rec = new SpeechRec(); rec.lang = 'zh-CN'; rec.interimResults = false;
+      const done = () => { voiceDiagListening = false; $('btnVoiceDiag').classList.remove('btn-primary'); };
       rec.onresult = ev => {
         const spoken = ev.results[0][0].transcript;
         const kws = ['抢拍', '手僵', '发紧', '弱奏', '发飘', '踏板', '背谱', '节奏', '呼吸', '砸琴', '肖邦', '重音', '手腕', '溜神', '句尾'];
@@ -2397,9 +2937,11 @@ const TECHNIQUE_PLAYBOOK = [
         $('insightSearch').value = hits.length ? hits.join(' ') : spoken;
         activeInsightTag = '全部'; renderInsights();
         showToast(`语音诊断已匹配：${spoken}`);
+        done();
       };
-      rec.onerror = () => showToast('未识别到语音');
-      rec.start(); showToast('请说出当前练琴问题（如：有点抢拍、弱奏发飘）…');
+      rec.onerror = () => { showToast('未识别到语音'); done(); };
+      rec.onend = done;
+      try { rec.start(); showToast('请说出当前练琴问题（如：有点抢拍、弱奏发飘）…'); } catch (e) { done(); }
     });
     $('btnNextSpotlight').addEventListener('click', () => { state.spotlightIdx = (state.spotlightIdx + 1) % Math.max(1, state.insights.length); saveState(); renderInsights(); });
     $('insightList').addEventListener('click', e => {
@@ -2485,13 +3027,13 @@ const TECHNIQUE_PLAYBOOK = [
       else if (t === 'checkpoint') { drawCheckpoint(); $('checkpointScreen').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       else if (t === 'disrupt') fireDisruption();
       else if (t === 'rescue') $('btnTriggerRescue').click();
-      else if (t === 'silentBar') { switchTab('craft'); $('selSilentBar').value = '2,1'; if (!metroRunning) startMetro(); showToast('已开启 响 2 静 1 训练'); }
+      else if (t === 'silentBar') { switchTab('craft'); state.metroSilentBar = '2,1'; $('selSilentBar').value = '2,1'; saveState(); if (!metroRunning) startMetro(); showToast('已开启 响 2 静 1 训练'); }
       else if (t === 'darkroomHall') { switchTab('stage'); activeMirror = 'hall'; $('mirrorModes').querySelectorAll('.pill-chip').forEach(x => x.classList.toggle('active', x.dataset.mirror === 'hall')); applyMirrorLabel(); showToast('已切换音乐厅远场声镜'); }
       else if (t === 'logRescue') { state.rescuesTotal = (state.rescuesTotal || 0) + 1; saveState(); syncRescuePill(); showToast('已记录一次稳住救场'); }
     });
 
     // ===================================================================
-    // TAB 4: STAGE & ACOUSTIC DARKROOM (100% Parity, ZERO Fake Synth!)
+    // TAB 4: STAGE & ACOUSTIC DARKROOM (Cached Hall IR, Safe Ritual, Helium Audio Link)
     // ===================================================================
     let idb = null;
     function openIdb() {
@@ -2507,15 +3049,20 @@ const TECHNIQUE_PLAYBOOK = [
     const idbGet = async id => { const db = await openIdb(); if (!db) return null; return new Promise(r => { const tx = db.transaction(IDB_STORE, 'readonly'); const req = tx.objectStore(IDB_STORE).get(id); req.onsuccess = () => r(req.result?.blob || null); req.onerror = () => r(null); }); };
     const idbDel = async id => { const db = await openIdb(); if (!db) return; return new Promise(r => { const tx = db.transaction(IDB_STORE, 'readwrite'); tx.objectStore(IDB_STORE).delete(id); tx.oncomplete = r; tx.onerror = r; }); };
 
-    let mediaRecorder = null, recStream = null, recChunks = [], recRunning = false, recStartTs = 0, recTimer = null, vuRaf = null;
+    let mediaRecorder = null, recStream = null, recChunks = [], recRunning = false, recStartTs = 0, recTimer = null, vuRaf = null, ritualTimer = null;
     let currentTakeId = null, currentBuffer = null, srcNode = null, isPlaying = false, playOffset = 0, playStartCtx = 0, playRaf = null;
     let loopA = null, loopB = null, activeMirror = 'dry', stopAtSec = null;
-    let wavePeaks = [], rmsCurve = [], showCurve = true, curtainClosed = false;
+    let wavePeaks = [], rmsCurve = [], driftCurve = [], driftAnalysis = null, showCurve = true, showDrift = true, curtainClosed = false;
+    let hallIrCache = null;
 
     const MIRROR_LABELS = { dry: '原声直出', hall: '音乐厅远场', bass: '低音声部', melody: '旋律清晰', detail: '指尖细节放大' };
     function applyMirrorLabel() { $('mirrorLabel').textContent = MIRROR_LABELS[activeMirror] || '原声直出'; }
 
-    // Cold-Hand Random Piece Draw (Restored!)
+    function cancelRitualCountdown() {
+      if (ritualTimer) { clearInterval(ritualTimer); ritualTimer = null; }
+    }
+
+    // Cold-Hand Random Piece Draw
     $('btnStageDraw').addEventListener('click', () => {
       if (!state.repertoire.length) return;
       const pick = state.repertoire[Math.floor(Math.random() * state.repertoire.length)];
@@ -2523,15 +3070,15 @@ const TECHNIQUE_PLAYBOOK = [
       showToast(`冷手盲抽曲目：${pick.title}`);
     });
 
-    // Pure-Black Stage Immersion Mode (Restored!)
+    // Pure-Black Stage Immersion Mode
     $('btnImmersion').addEventListener('click', () => { $('stageImmersion').classList.add('open'); });
-    $('btnImmExit').addEventListener('click', () => { $('stageImmersion').classList.remove('open'); });
+    $('btnImmExit').addEventListener('click', () => { cancelRitualCountdown(); $('stageImmersion').classList.remove('open'); });
     $('btnImmRec').addEventListener('click', () => {
       if (recRunning) { stopRecording(); $('immRitual').textContent = '录制完成，已进入暗房。'; }
       else startRitualRec(3, true);
     });
 
-    // Blind-Listen Curtain (Restored!)
+    // Blind-Listen Curtain
     function setCurtain(closed) {
       curtainClosed = closed;
       $('blindCurtain').classList.toggle('closed', closed);
@@ -2545,6 +3092,128 @@ const TECHNIQUE_PLAYBOOK = [
       $('btnToggleCurve').classList.toggle('btn-brass', showCurve);
       drawCurveCanvas();
     });
+    $('btnToggleDrift')?.addEventListener('click', () => {
+      showDrift = !showDrift;
+      $('btnToggleDrift').textContent = `节奏漂移：${showDrift ? '开' : '关'}`;
+      $('btnToggleDrift').classList.toggle('btn-teal', showDrift);
+      drawCurveCanvas();
+    });
+
+    // Pure-frontend Piano Onset Detector + Local Tempo/BPM Drift Analyzer
+    function analyzeTempoDrift(buf) {
+      const ch = buf.getChannelData(0), sr = buf.sampleRate, dur = buf.duration;
+      const hop = Math.max(1, Math.floor(sr * 0.01));      // 10ms hop
+      const win = Math.max(2, Math.floor(sr * 0.02));      // 20ms frame
+      const nFrames = Math.floor((ch.length - win) / hop);
+      if (nFrames < 25 || dur < 1.0) {
+        return { curve: [], onsets: [], stability: null, rushSpots: [], dragSpots: [], label: '片段过短', summary: '录音过短，暂未提取局部节拍漂移' };
+      }
+      // Pre-emphasized transient energy emphasizes piano hammer attacks even under sustain pedal
+      const env = new Float32Array(nFrames);
+      for (let f = 0; f < nFrames; f++) {
+        let sum = 0;
+        const base = f * hop;
+        const st = Math.max(1, Math.floor(win / 96));
+        for (let i = 1; i < win; i += st) {
+          const diff = ch[base + i] - 0.85 * ch[base + i - 1];
+          sum += diff * diff;
+        }
+        env[f] = Math.sqrt(sum / Math.max(1, Math.floor(win / st)));
+      }
+      const flux = new Float32Array(nFrames);
+      let meanFlux = 0;
+      for (let f = 1; f < nFrames; f++) {
+        const d = env[f] - env[f - 1];
+        flux[f] = d > 0 ? d : 0;
+        meanFlux += flux[f];
+      }
+      meanFlux /= Math.max(1, nFrames);
+
+      // Adaptive local threshold peak picking with 110ms debounce
+      const onsets = [];
+      const minGapFrames = 11; // 110ms
+      let lastOnset = -minGapFrames;
+      for (let f = 2; f < nFrames - 2; f++) {
+        if (f - lastOnset < minGapFrames) continue;
+        if (flux[f] <= flux[f - 1] || flux[f] < flux[f + 1]) continue;
+        let locSum = 0, locCnt = 0;
+        for (let k = Math.max(0, f - 24); k <= Math.min(nFrames - 1, f + 24); k++) { locSum += flux[k]; locCnt++; }
+        const thr = Math.max(meanFlux * 1.45, (locSum / Math.max(1, locCnt)) * 1.85);
+        if (flux[f] > thr) {
+          onsets.push((f * hop) / sr);
+          lastOnset = f;
+        }
+      }
+      if (onsets.length < 5) {
+        return { curve: [], onsets, stability: null, rushSpots: [], dragSpots: [], label: '起音不足', summary: `仅检测到 ${onsets.length} 个有效起音，难以计算局部 BPM 漂移` };
+      }
+
+      // Compute valid inter-onset intervals (0.11s .. 1.6s) and robust median anchor
+      const rawPairs = [];
+      for (let i = 1; i < onsets.length; i++) {
+        const ioi = onsets[i] - onsets[i - 1];
+        if (ioi >= 0.11 && ioi <= 1.6) rawPairs.push({ t: (onsets[i] + onsets[i - 1]) * 0.5, ioi });
+      }
+      if (rawPairs.length < 4) {
+        return { curve: [], onsets, stability: null, rushSpots: [], dragSpots: [], label: '律动稀疏', summary: '有效音符间距不足，暂未计算速度漂移' };
+      }
+      const sortedIoi = rawPairs.map(p => p.ioi).sort((a, b) => a - b);
+      const baseIoi = sortedIoi[Math.floor(sortedIoi.length * 0.5)];
+      const anchorBpm = Math.round(Math.max(40, Math.min(200, 60 / baseIoi)));
+
+      // Fold octave multiples (e.g. half-note vs quarter-note) onto anchor pulse to isolate real rushing/dragging
+      const points = rawPairs.map(p => {
+        let folded = p.ioi;
+        while (folded > baseIoi * 1.42) folded *= 0.5;
+        while (folded < baseIoi * 0.70) folded *= 2.0;
+        const pct = Math.max(-28, Math.min(28, ((baseIoi / Math.max(0.05, folded)) - 1) * 100));
+        return { t: p.t, pct };
+      });
+      // Smooth local drift curve (5-point window)
+      const smoothPts = points.map((p, i) => {
+        let s = 0, c = 0;
+        for (let k = Math.max(0, i - 2); k <= Math.min(points.length - 1, i + 2); k++) { s += points[k].pct; c++; }
+        return { t: p.t, pct: s / c };
+      });
+
+      // Resample onto 120 uniform timeline bins for clean canvas rendering
+      const bins = 120;
+      const curve = new Array(bins).fill(0);
+      for (let b = 0; b < bins; b++) {
+        const tb = ((b + 0.5) / bins) * dur;
+        let best = smoothPts[0], bestD = Math.abs(tb - best.t);
+        for (let j = 1; j < smoothPts.length; j++) {
+          const d = Math.abs(tb - smoothPts[j].t);
+          if (d < bestD) { bestD = d; best = smoothPts[j]; }
+        }
+        curve[b] = bestD <= Math.max(1.2, dur * 0.14) ? best.pct : 0;
+      }
+
+      // Compute overall stability score (0..100) and top rush/drag hotspots (>= 7% deviation)
+      const absMean = smoothPts.reduce((a, p) => a + Math.abs(p.pct), 0) / smoothPts.length;
+      const stability = Math.max(25, Math.min(100, Math.round(100 - absMean * 3.1)));
+      const pickHotspots = (filterFn, sortDesc) => {
+        const cands = smoothPts.filter(filterFn).sort((a, b) => sortDesc ? (b.pct - a.pct) : (a.pct - b.pct));
+        const chosen = [];
+        for (const p of cands) {
+          if (chosen.every(c => Math.abs(c.t - p.t) >= Math.max(1.5, dur * 0.08))) chosen.push(p);
+          if (chosen.length >= 3) break;
+        }
+        return chosen.sort((a, b) => a.t - b.t);
+      };
+      const rushSpots = pickHotspots(p => p.pct >= 7, true);
+      const dragSpots = pickHotspots(p => p.pct <= -7, false);
+
+      const topRush = rushSpots[0];
+      const label = topRush
+        ? `${stability}/100 · 抢拍 +${Math.round(topRush.pct)}% @ ${fmtTime(topRush.t)}`
+        : (dragSpots[0] ? `${stability}/100 · 偏慢 ${Math.round(dragSpots[0].pct)}% @ ${fmtTime(dragSpots[0].t)}` : `${stability}/100 · 律动稳定`);
+      const parts = [`起音检测 ${onsets.length} 处（参考脉冲约 ${anchorBpm} BPM），局部节拍稳度 ${stability}/100`];
+      if (rushSpots.length) parts.push(`疑似抢拍热点：${rushSpots.map(r => `${fmtTime(r.t)}(+${Math.round(r.pct)}%)`).join('、')}`);
+      if (dragSpots.length) parts.push(`疑似拖拍/拉宽处：${dragSpots.map(d => `${fmtTime(d.t)}(${Math.round(d.pct)}%)`).join('、')}`);
+      if (!rushSpots.length && !dragSpots.length) parts.push('全段未出现超过 ±7% 的异常抢拍或拖拍，脉冲稳定度优秀');
+      return { curve, onsets, stability, anchorBpm, rushSpots, dragSpots, label, summary: parts.join('；') };
+    }
 
     function analyzeBuffer(buf) {
       const ch = buf.getChannelData(0);
@@ -2559,6 +3228,10 @@ const TECHNIQUE_PLAYBOOK = [
       $('metricRms').textContent = `${rmsDb.toFixed(1)} dB`;
       $('metricDyn').textContent = `${Math.max(0, peakDb - rmsDb).toFixed(1)} dB`;
 
+      driftAnalysis = analyzeTempoDrift(buf);
+      driftCurve = driftAnalysis.curve || [];
+      if ($('metricDrift')) $('metricDrift').textContent = driftAnalysis.label || '—';
+
       const bins = 240, block = Math.max(1, Math.floor(ch.length / bins));
       wavePeaks = new Array(bins).fill(0); rmsCurve = new Array(bins).fill(0);
       let maxRms = 0.001;
@@ -2571,7 +3244,6 @@ const TECHNIQUE_PLAYBOOK = [
         rmsCurve[b] = Math.sqrt(s2 / Math.max(1, c));
         if (rmsCurve[b] > maxRms) maxRms = rmsCurve[b];
       }
-      // Smooth dynamic tension curve (5-point moving average)
       rmsCurve = rmsCurve.map((_, i, arr) => {
         let sum = 0, cnt = 0;
         for (let k = -2; k <= 2; k++) { if (arr[i + k] !== undefined) { sum += arr[i + k]; cnt++; } }
@@ -2587,14 +3259,14 @@ const TECHNIQUE_PLAYBOOK = [
       const ctx = canvas.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0, 0, w, h);
       const dark = state.theme === 'glass-dark';
       if (!wavePeaks.length || !currentBuffer) {
-        ctx.fillStyle = dark ? 'rgba(255,255,255,0.40)' : 'rgba(13,18,28,0.42)';
+        ctx.fillStyle = dark ? 'rgba(255,255,255,0.44)' : 'rgba(11,18,32,0.46)';
         ctx.font = '13px -apple-system, "PingFang SC", sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('请先开始无压缩录制，或拖拽导入你的真实演奏音频文件', w / 2, h / 2 + 4);
         return;
       }
       if (loopA !== null && loopB !== null && loopB > loopA) {
         const ax = (loopA / currentBuffer.duration) * w, bx = (loopB / currentBuffer.duration) * w;
-        ctx.fillStyle = dark ? 'rgba(56,152,255,0.20)' : 'rgba(0,102,214,0.13)';
+        ctx.fillStyle = dark ? 'rgba(64,156,255,0.22)' : 'rgba(0,113,227,0.14)';
         ctx.fillRect(ax, 0, bx - ax, h);
       }
       const barW = w / wavePeaks.length, mid = h / 2, maxH = h * 0.40;
@@ -2602,10 +3274,9 @@ const TECHNIQUE_PLAYBOOK = [
       for (let i = 0; i < wavePeaks.length; i++) {
         const bh = Math.max(3, wavePeaks[i] * maxH * 2);
         const passed = i / wavePeaks.length <= prog;
-        ctx.fillStyle = passed ? (dark ? '#3898FF' : '#0066D6') : (dark ? 'rgba(255,255,255,0.22)' : 'rgba(13,18,28,0.18)');
+        ctx.fillStyle = passed ? (dark ? '#409CFF' : '#0071E3') : (dark ? 'rgba(255,255,255,0.22)' : 'rgba(11,18,32,0.18)');
         ctx.fillRect(i * barW + 0.5, mid - bh / 2, Math.max(1.4, barW - 1.5), bh);
       }
-      // Overlaid Smooth Dynamic Tension Curve (Restored!)
       if (showCurve && rmsCurve.length) {
         ctx.beginPath();
         rmsCurve.forEach((v, i) => {
@@ -2613,18 +3284,47 @@ const TECHNIQUE_PLAYBOOK = [
           const y = h - 14 - v * (h - 32);
           if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         });
-        ctx.strokeStyle = dark ? '#E6B964' : '#B07D22';
+        ctx.strokeStyle = dark ? '#E8BC68' : '#A06C10';
         ctx.lineWidth = 2; ctx.stroke();
       }
-      // Pins
+      // Local Tempo / BPM Drift Curve Overlay (above center = rushing, below = dragging)
+      if (showDrift && driftCurve.length > 2) {
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = dark ? 'rgba(90,200,250,0.34)' : 'rgba(11,122,138,0.26)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(w, mid); ctx.stroke();
+        ctx.setLineDash([]);
+        for (let i = 1; i < driftCurve.length; i++) {
+          const x0 = ((i - 1) / (driftCurve.length - 1)) * w;
+          const x1 = (i / (driftCurve.length - 1)) * w;
+          const v0 = driftCurve[i - 1], v1 = driftCurve[i];
+          const y0 = mid - (v0 / 28) * (h * 0.36);
+          const y1 = mid - (v1 / 28) * (h * 0.36);
+          const avg = (v0 + v1) * 0.5;
+          ctx.strokeStyle = avg >= 7
+            ? (dark ? '#FF5B52' : '#D93025')
+            : (avg <= -7 ? (dark ? '#FFB340' : '#A96206') : (dark ? '#5AC8FA' : '#0B7A8A'));
+          ctx.lineWidth = 2.1;
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        }
+        // Highlight detected rush hotspots
+        (driftAnalysis?.rushSpots || []).forEach(r => {
+          const rx = (r.t / currentBuffer.duration) * w;
+          const ry = mid - (r.pct / 28) * (h * 0.36);
+          ctx.fillStyle = dark ? '#FF5B52' : '#D93025';
+          ctx.beginPath(); ctx.arc(rx, ry, 3.8, 0, Math.PI * 2); ctx.fill();
+        });
+        ctx.restore();
+      }
       (state.pins[currentTakeId] || []).forEach(p => {
         const px = (p.time / currentBuffer.duration) * w;
-        ctx.fillStyle = p.type === 'H' ? (dark ? '#32D75E' : '#148344') : (dark ? '#FF554A' : '#C82C22');
+        ctx.fillStyle = p.type === 'H' ? (dark ? '#32D75E' : '#168046') : (dark ? '#FF5B52' : '#D93025');
         ctx.fillRect(px - 1, 0, 2, h);
         ctx.beginPath(); ctx.arc(px, 10, 4.5, 0, Math.PI * 2); ctx.fill();
       });
       const x = prog * w;
-      ctx.fillStyle = dark ? '#FFFFFF' : '#0D121C';
+      ctx.fillStyle = dark ? '#FFFFFF' : '#0B1220';
       ctx.fillRect(x - 1, 0, 2, h);
     }
 
@@ -2633,16 +3333,36 @@ const TECHNIQUE_PLAYBOOK = [
       isPlaying = false; stopAtSec = null; cancelAnimationFrame(playRaf);
       $('btnPlayToggle').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg><span>播放</span>`;
     }
+    function getHallIr(ctx) {
+      if (hallIrCache && hallIrCache.ctx === ctx) return hallIrCache.ir;
+      // Rich Vienna-shoebox concert hall IR with early lateral reflections + warm diffuse tail (cached!)
+      const sr = ctx.sampleRate, irLen = Math.floor(sr * 1.85), ir = ctx.createBuffer(2, irLen, sr);
+      const early = [[0.018, 0.52], [0.029, -0.44], [0.041, 0.36], [0.056, -0.28], [0.073, 0.22]];
+      for (let c = 0; c < 2; c++) {
+        const d = ir.getChannelData(c);
+        early.forEach(([t, a], idx) => {
+          const pos = Math.floor((t + (c ? 0.0045 * (idx + 1) : 0)) * sr);
+          if (pos < irLen) d[pos] += a * (c ? 0.92 : 1.0);
+        });
+        let lp = 0;
+        for (let i = Math.floor(sr * 0.025); i < irLen; i++) {
+          const env = Math.pow(1 - i / irLen, 2.75);
+          const w = (Math.random() * 2 - 1) * env;
+          lp = lp * 0.62 + w * 0.38;
+          d[i] += lp * 0.65;
+        }
+      }
+      hallIrCache = { ctx, ir };
+      return ir;
+    }
     function connectMirrorChain(ctx, source, mode) {
       if (mode === 'dry') { source.connect(ctx.destination); return; }
       if (mode === 'bass') { const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 340; const g = ctx.createGain(); g.gain.value = 1.65; source.connect(lp).connect(g).connect(ctx.destination); }
       else if (mode === 'melody') { const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 620; const pk = ctx.createBiquadFilter(); pk.type = 'peaking'; pk.frequency.value = 2100; pk.gain.value = 6; source.connect(hp).connect(pk).connect(ctx.destination); }
       else if (mode === 'detail') { const hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 180; const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -32; comp.ratio.value = 8; const g = ctx.createGain(); g.gain.value = 1.5; source.connect(hp).connect(comp).connect(g).connect(ctx.destination); }
       else if (mode === 'hall') {
-        const irLen = Math.floor(ctx.sampleRate * 1.9), ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
-        for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < irLen; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / irLen, 2.7); }
-        const conv = ctx.createConvolver(); conv.buffer = ir;
-        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200;
+        const conv = ctx.createConvolver(); conv.buffer = getHallIr(ctx);
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3400;
         const dryG = ctx.createGain(); dryG.gain.value = 0.58; const wetG = ctx.createGain(); wetG.gain.value = 0.44;
         source.connect(dryG).connect(ctx.destination); source.connect(lp).connect(conv).connect(wetG).connect(ctx.destination);
       }
@@ -2662,7 +3382,8 @@ const TECHNIQUE_PLAYBOOK = [
         if (!isPlaying) return;
         playOffset = startOff + (ctx.currentTime - playStartCtx) * speed;
         $('stageClock').textContent = fmtTime(playOffset);
-        if (loopA !== null && loopB !== null && loopB > loopA && playOffset >= loopB) { startPlayback(loopA); return; }
+        // Only apply A-B loop during normal playback (not during Jury 90s / Random 30s audition)
+        if (stopAtSec === null && loopA !== null && loopB !== null && loopB > loopA && playOffset >= loopB) { startPlayback(loopA); return; }
         if ((stopAtSec !== null && playOffset >= stopAtSec) || playOffset >= currentBuffer.duration) {
           stopPlayback(); drawCurveCanvas(); return;
         }
@@ -2673,7 +3394,6 @@ const TECHNIQUE_PLAYBOOK = [
     }
 
     $('btnPlayToggle').addEventListener('click', () => isPlaying ? (stopPlayback(), drawCurveCanvas()) : startPlayback(playOffset));
-    // Restored Jury First 90s & Random 30s Audition!
     $('btnPlay90').addEventListener('click', () => {
       if (!currentBuffer) return showToast('请先录制或导入音频');
       showToast('评委视角：试听前 90 秒'); startPlayback(0, 90);
@@ -2727,33 +3447,44 @@ const TECHNIQUE_PLAYBOOK = [
       else if (d) { state.pins[currentTakeId].splice(Number(d.dataset.pdel), 1); saveState(); renderPins(); drawCurveCanvas(); }
     });
 
-    async function saveAndLoadTake(blob, title, duration, isImport = false) {
+    async function saveAndLoadTake(blob, title, duration, isImport = false, preDecodedBuf = null) {
       const id = 'take_' + Date.now(); await idbPut(id, blob);
       const p = getSelectedPiece();
       state.takesMeta.unshift({ id, title: title || (p ? p.title : '现场录音'), createdAt: new Date().toLocaleString('zh-CN', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }), duration: duration || 0, isImport });
-      saveState(); await loadTake(id); renderTakes();
+      saveState(); await loadTake(id, preDecodedBuf); renderTakes();
     }
-    async function loadTake(id) {
-      stopPlayback(); const blob = await idbGet(id);
-      if (!blob) return showToast('未找到本地音频缓存');
-      try {
-        currentBuffer = await ensureAudioCtx().decodeAudioData(await blob.arrayBuffer());
-        currentTakeId = id; playOffset = 0; loopA = null; loopB = null;
-        analyzeBuffer(currentBuffer); $('stageClock').textContent = '00:00'; drawCurveCanvas(); renderPins(); renderTakes();
-      } catch (e) { showToast('音频解码失败，请使用 WAV/MP3/M4A'); }
+    async function loadTake(id, preDecodedBuf = null) {
+      stopPlayback();
+      let buf = preDecodedBuf;
+      if (!buf) {
+        const blob = await idbGet(id);
+        if (!blob) { showToast('未找到本地音频缓存（可能来自跨设备 JSON 备份）'); return false; }
+        try {
+          buf = await ensureAudioCtx().decodeAudioData(await blob.arrayBuffer());
+        } catch (e) { showToast('音频解码失败，请使用 WAV/MP3/M4A'); return false; }
+      }
+      currentBuffer = buf;
+      currentTakeId = id; playOffset = 0; loopA = null; loopB = null;
+      analyzeBuffer(currentBuffer); $('stageClock').textContent = '00:00'; drawCurveCanvas(); renderPins(); renderTakes();
+      if (typeof syncCoachTakesDropdown === 'function') syncCoachTakesDropdown();
+      return true;
     }
     function renderTakes() {
       $('badgeTakes').textContent = state.takesMeta.length;
       const box = $('takesList');
-      if (!state.takesMeta.length) { box.innerHTML = '<div style="padding:18px;font-size:13px;color:var(--ink-3);text-align:center;">暂无录音，点击上方开录或导入你的本地真实音频。</div>'; return; }
-      box.innerHTML = state.takesMeta.map(t => `
-        <div class="inset-row" style="${t.id === currentTakeId ? 'background:var(--accent-soft);' : ''}">
-          <div style="flex:1;min-width:0;cursor:pointer;" data-tload="${t.id}">
-            <div style="font-size:13.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title)}</div>
-            <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${esc(t.createdAt)} · ${t.isImport ? '本地导入' : '麦克风录制'} · ${fmtTime(t.duration)}</div>
-          </div>
-          <button class="btn btn-icon btn-xs" data-tdel="${t.id}" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-trash"/></svg></button>
-        </div>`).join('');
+      if (!state.takesMeta.length) {
+        box.innerHTML = '<div style="padding:18px;font-size:13px;color:var(--ink-3);text-align:center;">暂无录音，点击上方开录或导入你的本地真实音频。</div>';
+      } else {
+        box.innerHTML = state.takesMeta.map(t => `
+          <div class="inset-row" style="${t.id === currentTakeId ? 'background:var(--accent-soft);' : ''}">
+            <div style="flex:1;min-width:0;cursor:pointer;" data-tload="${t.id}">
+              <div style="font-size:13.5px;font-weight:620;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title)}</div>
+              <div style="font-size:11.5px;color:var(--ink-3);margin-top:2px;">${esc(t.createdAt)} · ${t.isImport ? '本地导入' : '麦克风录制'} · ${fmtTime(t.duration)}</div>
+            </div>
+            <button class="btn btn-icon btn-xs" data-tdel="${t.id}" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-trash"/></svg></button>
+          </div>`).join('');
+      }
+      if (typeof syncCoachTakesDropdown === 'function') syncCoachTakesDropdown();
     }
     $('takesList').addEventListener('click', async e => {
       const ld = e.target.closest('[data-tload]'), dl = e.target.closest('[data-tdel]');
@@ -2769,7 +3500,7 @@ const TECHNIQUE_PLAYBOOK = [
       if (state.takesMeta.length < 2) return showToast('至少需要两条录音才能 A/B 切换');
       const idx = state.takesMeta.findIndex(t => t.id === currentTakeId);
       const next = state.takesMeta[(idx + 1) % state.takesMeta.length];
-      loadTake(next.id).then(() => showToast(`已切至：${next.title}`));
+      loadTake(next.id).then(ok => { if (ok) showToast(`已切至：${next.title}`); });
     });
 
     function drawVu(analyser) {
@@ -2779,7 +3510,7 @@ const TECHNIQUE_PLAYBOOK = [
       const loop = () => {
         if (!recRunning) { ctx.clearRect(0, 0, w, h); return; }
         analyser.getByteFrequencyData(data); ctx.clearRect(0, 0, w, h);
-        const bars = 48, bw = w / bars; ctx.fillStyle = state.theme === 'glass-dark' ? '#FF554A' : '#C82C22';
+        const bars = 48, bw = w / bars; ctx.fillStyle = state.theme === 'glass-dark' ? '#FF5B52' : '#D93025';
         for (let i = 0; i < bars; i++) {
           const val = data[Math.floor((i / bars) * data.length * 0.6)] / 255, bh = Math.max(3, val * (h - 8));
           ctx.fillRect(i * bw + 1.5, (h - bh) / 2, Math.max(2, bw - 3), bh);
@@ -2789,6 +3520,7 @@ const TECHNIQUE_PLAYBOOK = [
       vuRaf = requestAnimationFrame(loop);
     }
     async function startRecording() {
+      cancelRitualCountdown();
       if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') return showToast('无麦克风权限，可直接导入本地真实音频');
       try {
         recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
@@ -2798,10 +3530,10 @@ const TECHNIQUE_PLAYBOOK = [
         mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
         mediaRecorder.onstop = async () => {
           const blob = new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
-          let dur = (Date.now() - recStartTs) / 1000;
-          try { dur = (await ensureAudioCtx().decodeAudioData(await blob.slice(0).arrayBuffer())).duration; } catch (e) {}
+          let dur = (Date.now() - recStartTs) / 1000, decoded = null;
+          try { decoded = await ensureAudioCtx().decodeAudioData(await blob.slice(0).arrayBuffer()); dur = decoded.duration; } catch (e) {}
           const p = getSelectedPiece();
-          await saveAndLoadTake(blob, p ? `${p.title} · 现场` : '现场录音', dur, false);
+          await saveAndLoadTake(blob, p ? `${p.title} · 现场` : '现场录音', dur, false, decoded);
           setCurtain(true); showToast('录音已入暗房，并自动拉上盲听幕布');
         };
         mediaRecorder.start(); recRunning = true; recStartTs = Date.now();
@@ -2815,6 +3547,7 @@ const TECHNIQUE_PLAYBOOK = [
       } catch (e) { showToast('麦克风未授权，可直接拖拽本地音频导入暗房'); }
     }
     function stopRecording() {
+      cancelRitualCountdown();
       if (!recRunning) return;
       recRunning = false; clearInterval(recTimer); cancelAnimationFrame(vuRaf);
       try { mediaRecorder.stop(); } catch (e) {}
@@ -2824,12 +3557,13 @@ const TECHNIQUE_PLAYBOOK = [
     }
     function startRitualRec(sec, inImm = false) {
       if (recRunning) return;
+      cancelRitualCountdown();
       let left = sec;
       const setMsg = m => { $('ritualBanner').textContent = m; if (inImm) $('immRitual').textContent = m; };
       setMsg(`落手仪式 ${left} 秒：双手放腿上，按偏沉速度默数两小节…`);
-      const iv = setInterval(() => {
+      ritualTimer = setInterval(() => {
         left--;
-        if (left <= 0) { clearInterval(iv); setMsg('允许小瑕疵，死守大结构——开始。'); startRecording(); }
+        if (left <= 0) { cancelRitualCountdown(); setMsg('允许小瑕疵，死守大结构——开始。'); startRecording(); }
         else setMsg(`落手仪式 ${left} 秒：沉肩吐气，稳住前 4–8 小节…`);
       }, 1000);
     }
@@ -2842,12 +3576,13 @@ const TECHNIQUE_PLAYBOOK = [
       showToast(`正在本地解码：${file.name}`);
       try {
         const decoded = await ensureAudioCtx().decodeAudioData(await file.slice(0).arrayBuffer());
-        await saveAndLoadTake(file, file.name.replace(/\.[^/.]+$/, ''), decoded.duration, true);
+        await saveAndLoadTake(file, file.name.replace(/\.[^/.]+$/, ''), decoded.duration, true, decoded);
         showToast('真实音频已导入暗房');
       } catch (e) { showToast('该音频暂不支持浏览器解码，请转为 WAV/MP3/M4A'); }
     }
     const dz = $('importDropzone');
     dz.addEventListener('click', () => $('audioFileInput').click());
+    dz.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('audioFileInput').click(); } });
     dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('dragover'); });
     dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
     dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('dragover'); handleAudioFile(e.dataTransfer?.files?.[0]); });
@@ -3043,10 +3778,538 @@ const TECHNIQUE_PLAYBOOK = [
       });
     }
 
+    // ===================================================================
+    // FREE GEMINI HELIUM AI PIANO COACH & MULTIMODAL RECORDING LISTENER
+    // ===================================================================
+    function hasSnapLiveAi() {
+      return state.aiProvider !== 'local' && Boolean((state.aiKey || '').trim());
+    }
+    function updateSnapAiBadges() {
+      const pill = $('snapAiPill'), badge = $('snapCoachModeBadge');
+      if (hasSnapLiveAi()) {
+        const name = state.aiProvider === 'gemini-helium' ? (state.aiModel || 'gemini-helium') : (state.aiModel || 'OpenAI');
+        if (pill) pill.textContent = 'Helium · 已连';
+        if (badge) badge.textContent = state.aiProvider === 'gemini-helium'
+          ? `已接入 ${name}（支持实时练琴重心审查 + 原生聆听暗房录音）`
+          : `已接入 ${name}（支持实时文本练琴审查与声学指标分析）`;
+      } else {
+        if (pill) pill.textContent = 'Helium 导师';
+        if (badge) badge.textContent = '本地演奏家诊断模式（设置中填免费 Google AI Studio Key 即刻解锁多模态听音）';
+      }
+    }
+
+    async function callSnapAi(systemPrompt, userParts, temp = 0.55) {
+      const key = (state.aiKey || '').trim();
+      if (!key || state.aiProvider === 'local') return null;
+
+      if (state.aiProvider === 'gemini-helium') {
+        const model = (state.aiModel || 'gemini-helium').trim();
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+        const parts = Array.isArray(userParts) ? userParts : [{ text: String(userParts || '') }];
+        const sendReq = async (includeThinking) => {
+          const genCfg = { temperature: temp, maxOutputTokens: 1600 };
+          if (includeThinking) genCfg.thinkingConfig = { thinkingLevel: state.thinkingLevel || 'medium' };
+          return fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+            body: JSON.stringify({
+              system_instruction: { parts: [{ text: systemPrompt }] },
+              contents: [{ role: 'user', parts }],
+              generationConfig: genCfg
+            })
+          });
+        };
+        let res = await sendReq(true);
+        if (!res.ok && res.status === 400) {
+          const errTxt = await res.text().catch(() => '');
+          if (/thinking/i.test(errTxt)) res = await sendReq(false);
+          else throw new Error(`Helium API 400: ${errTxt.slice(0, 140)}`);
+        }
+        if (!res.ok) {
+          const errTxt = await res.text().catch(() => '');
+          throw new Error(`Helium API ${res.status}: ${errTxt.slice(0, 140)}`);
+        }
+        const data = await res.json();
+        const text = (data.candidates?.[0]?.content?.parts || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+        if (!text) throw new Error('Gemini Helium 返回空内容');
+        return text;
+      } else {
+        const base = (state.aiBaseUrl || 'https://api.openai.com/v1').replace(/\/$/, '');
+        const model = (state.aiModel || 'gpt-4o-mini').trim();
+        const textOnly = (Array.isArray(userParts) ? userParts.filter(p => p.text).map(p => p.text).join('\n') : String(userParts || ''));
+        const res = await fetch(`${base}/chat/completions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+          body: JSON.stringify({
+            model, temperature: temp,
+            messages: [{ role: 'system', content: systemPrompt }, { role: 'user', content: textOnly }]
+          })
+        });
+        if (!res.ok) throw new Error(`API ${res.status}`);
+        const data = await res.json();
+        return data.choices?.[0]?.message?.content?.trim() || '';
+      }
+    }
+
+    // Encode AudioBuffer slice into compact 16kHz 16-bit mono WAV Base64 for real Gemini multimodal listening
+    function encodeMono16kWavBase64(audioBuf, startSec = 0, maxSec = 90) {
+      const srcSr = audioBuf.sampleRate;
+      const startSample = Math.max(0, Math.floor(startSec * srcSr));
+      const sliceDur = Math.min(maxSec, Math.max(0.2, audioBuf.duration - startSec));
+      const srcLen = Math.min(audioBuf.length - startSample, Math.floor(sliceDur * srcSr));
+      const dstSr = 16000;
+      const ratio = srcSr / dstSr;
+      const dstLen = Math.max(1, Math.floor(srcLen / ratio));
+      const chCount = audioBuf.numberOfChannels;
+      const chans = Array.from({ length: chCount }, (_, i) => audioBuf.getChannelData(i));
+      const bytes = dstLen * 2;
+      const ab = new ArrayBuffer(44 + bytes);
+      const dv = new DataView(ab);
+      const ws = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+      ws(0, 'RIFF'); dv.setUint32(4, 36 + bytes, true); ws(8, 'WAVE'); ws(12, 'fmt '); dv.setUint32(16, 16, true);
+      dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, dstSr, true); dv.setUint32(28, dstSr * 2, true);
+      dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); ws(36, 'data'); dv.setUint32(40, bytes, true);
+      let pos = 44;
+      for (let i = 0; i < dstLen; i++) {
+        const idx = Math.min(audioBuf.length - 1, startSample + Math.floor(i * ratio));
+        let sum = 0;
+        for (let c = 0; c < chCount; c++) sum += chans[c][idx];
+        const s = Math.max(-1, Math.min(1, sum / chCount));
+        dv.setInt16(pos, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+        pos += 2;
+      }
+      const u8 = new Uint8Array(ab);
+      let bin = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+      return {
+        base64: btoa(bin),
+        durationSec: sliceDur,
+        sizeKb: Math.round(ab.byteLength / 1024),
+        rangeLabel: `${fmtTime(startSec)} – ${fmtTime(startSec + sliceDur)}`
+      };
+    }
+
+    function analyzeTakeAcoustics(buf, meta, pins) {
+      const ch = buf.getChannelData(0), sr = buf.sampleRate;
+      let peak = 0, sq = 0, n = 0;
+      const step = Math.max(1, Math.floor(ch.length / 80000));
+      for (let i = 0; i < ch.length; i += step) { const a = Math.abs(ch[i]); if (a > peak) peak = a; sq += ch[i] * ch[i]; n++; }
+      const rms = Math.sqrt(sq / Math.max(1, n));
+      const peakDb = peak > 0 ? 20 * Math.log10(peak) : -90;
+      const rmsDb = rms > 0 ? 20 * Math.log10(rms) : -90;
+      const dynRange = Math.max(0, peakDb - rmsDb);
+      // 4-quarter structural energy profile (Opening / Development / Climax / Ending)
+      const qNames = ['开篇(0–25%)', '发展(25–50%)', '推进(50–75%)', '收束(75–100%)'];
+      const qLen = Math.max(1, Math.floor(ch.length / 4));
+      const qVals = [];
+      for (let q = 0; q < 4; q++) {
+        let qs = 0, qc = 0;
+        const st = Math.max(1, Math.floor(qLen / 4000));
+        for (let i = q * qLen; i < Math.min(ch.length, (q + 1) * qLen); i += st) { qs += ch[i] * ch[i]; qc++; }
+        qVals.push(Math.sqrt(qs / Math.max(1, qc)));
+      }
+      const qMax = Math.max(0.0001, ...qVals);
+      const qPct = qVals.map((v, i) => `${qNames[i]}:${Math.round((v / qMax) * 100)}%`);
+      // Detect brief low-energy breath/silence transitions
+      const frame = Math.max(1, Math.floor(sr * 0.25));
+      let quietFrames = 0, totalFrames = Math.floor(ch.length / frame);
+      for (let f = 0; f < totalFrames; f++) {
+        let fs = 0, cnt = 0;
+        const st = Math.max(1, Math.floor(frame / 120));
+        for (let i = f * frame; i < (f + 1) * frame; i += st) { fs += ch[i] * ch[i]; cnt++; }
+        if (Math.sqrt(fs / Math.max(1, cnt)) < rms * 0.22) quietFrames++;
+      }
+      const breathRatio = totalFrames ? Math.round((quietFrames / totalFrames) * 100) : 0;
+      const pinList = (pins || []).map(p => `${p.type}@${fmtTime(p.time)}(${p.note})`).join('、') || '暂无手动标记';
+      const drift = analyzeTempoDrift(buf);
+      return {
+        title: meta?.title || '当前录音',
+        durationSec: buf.duration,
+        peakDb: peakDb.toFixed(1),
+        rmsDb: rmsDb.toFixed(1),
+        dynRange: dynRange.toFixed(1),
+        qPct,
+        breathRatio,
+        driftLabel: drift.label,
+        driftSummary: drift.summary,
+        driftStability: drift.stability,
+        rushSpots: drift.rushSpots || [],
+        dragSpots: drift.dragSpots || [],
+        hCount: (pins || []).filter(p => p.type === 'H').length,
+        fCount: (pins || []).filter(p => p.type === 'F').length,
+        pinList
+      };
+    }
+
+    function buildPracticeContextSnapshot() {
+      const p = getSelectedPiece();
+      const todayMin = state.dailyLog[todayKey(0)] || 0;
+      const streak = computeStreak();
+      const cpStats = (p && p.cpStats) || {};
+      const weakCps = (p?.checkpoints || []).map(cp => ({ name: cp, ...(cpStats[cp] || { ok: 0, fail: 0 }) }))
+        .sort((a, b) => (b.fail - a.fail) || (a.ok - b.ok));
+      const routineDone = state.routine.filter(r => r.done).length;
+      const routineLeft = state.routine.filter(r => !r.done).map(r => r.title);
+      const topUrge = Object.entries(state.urgeStats || {}).sort((a, b) => b[1] - a[1])[0];
+      const pinnedIns = state.insights.filter(i => i.pinned).slice(0, 3).map(i => i.text);
+      const peakHr = state.heatmap24.reduce((best, v, h) => v > state.heatmap24[best] ? h : best, 0);
+      return {
+        pieceTitle: p?.title || '未选曲目',
+        pieceSection: p?.section || '',
+        pieceRole: p?.role || '',
+        currentBpm: p?.currentBpm || state.bpm,
+        targetBpm: p?.targetBpm || 112,
+        metroBpm: state.bpm,
+        todayMin,
+        sessionsToday: state.focusSessionsToday || 0,
+        streak,
+        intercepts: state.interceptsTotal || 0,
+        rescues: state.rescuesTotal || 0,
+        counterA: `${state.counters.nameA}=${state.counters.valA}`,
+        counterB: `${state.counters.nameB}=${state.counters.valB}/${state.counters.targetB}`,
+        routineDone,
+        routineTotal: state.routine.length,
+        routineLeft,
+        weakCps,
+        topUrge,
+        pinnedIns,
+        peakHr: state.heatmap24[peakHr] > 0 ? `${peakHr}:00` : '待积累',
+        takesCount: state.takesMeta.length
+      };
+    }
+
+    function formatContextForPrompt(ctx) {
+      const weakStr = ctx.weakCps.slice(0, 3).map(c => `${c.name}(稳${c.ok}/卡${c.fail})`).join('、') || '暂未记录';
+      return [
+        `当前练习曲目：${ctx.pieceTitle}（段落：${ctx.pieceSection || '全曲'}；舞台定位：${ctx.pieceRole || '未设'}）`,
+        `速度进度：当前 ${ctx.currentBpm} BPM / 目标 ${ctx.targetBpm} BPM（节拍器当前设在 ${ctx.metroBpm} BPM）`,
+        `歇脚点稳定度（按最薄弱排序）：${weakStr}`,
+        `今日专注：${ctx.todayMin} 分钟（完成 ${ctx.sessionsToday} 轮），连续练琴 ${ctx.streak} 天，最佳时段 ${ctx.peakHr}`,
+        `双计数器：${ctx.counterA}，${ctx.counterB}；回神拦截 ${ctx.intercepts} 次，1秒救场 ${ctx.rescues} 次`,
+        `流程清单：已完成 ${ctx.routineDone}/${ctx.routineTotal} 步；剩余：${ctx.routineLeft.slice(0, 3).join('；') || '全部完成'}`,
+        ctx.topUrge ? `最高频分心诱因：${ctx.topUrge[0]}（${ctx.topUrge[1]}次）` : '',
+        ctx.pinnedIns.length ? `置顶核心心得：${ctx.pinnedIns.join(' / ')}` : '',
+        `暗房录音数：${ctx.takesCount} 条`
+      ].filter(Boolean).join('\n');
+    }
+
+    function refreshCoachContext() {
+      const box = $('coachContextSummary'); if (!box) return;
+      const ctx = buildPracticeContextSnapshot();
+      const gap = Math.max(0, ctx.targetBpm - ctx.currentBpm);
+      const topWeak = ctx.weakCps[0]?.fail > 0 ? ` · 最薄弱歇脚点：${ctx.weakCps[0].name}` : '';
+      box.innerHTML = `<strong>当前上下文：</strong>${esc(ctx.pieceTitle)}（${ctx.currentBpm}/${ctx.targetBpm} BPM${gap > 0 ? `，差 ${gap}` : '，已达标'}）<br/>今日专注 ${ctx.todayMin} 分 · 清单 ${ctx.routineDone}/${ctx.routineTotal} · 录音 ${ctx.takesCount} 条${esc(topWeak)}`;
+    }
+
+    function syncCoachTakesDropdown() {
+      const sel = $('coachTakeSel'); if (!sel) return;
+      if (!state.takesMeta.length) {
+        sel.innerHTML = '<option value="">暗房暂无录音（请先在暗房录制或导入音频）</option>';
+        return;
+      }
+      sel.innerHTML = state.takesMeta.map(t => `<option value="${esc(t.id)}">${esc(t.title)} (${fmtTime(t.duration)})</option>`).join('');
+      if (currentTakeId && state.takesMeta.some(t => t.id === currentTakeId)) sel.value = currentTakeId;
+    }
+
+    let coachMsgs = [{
+      role: 'ai',
+      text: '你好！我是回神 SnapBack 的 Helium 练琴审查与听音导师。\n\n我可以读取你当前的曲目速度、歇脚点卡壳统计、专注数据，并直接聆听你在暗房录制/导入的钢琴音频。\n点击上方快捷按钮立即开始审查，或在右上角「设置」中填入免费 Google AI Studio Key（或一键同步 Cadence Key）开启原生多模态听音点评！'
+    }];
+    function renderCoachFeed() {
+      const feed = $('coachFeed'); if (!feed) return;
+      feed.innerHTML = coachMsgs.map(m => `
+        <div class="coach-bubble-row ${m.role}">
+          <div class="coach-bubble">${esc(m.text)}</div>
+        </div>`).join('');
+      feed.scrollTop = feed.scrollHeight;
+    }
+
+    function buildLocalPianoReview(kind, question = '', audio = null) {
+      const ctx = buildPracticeContextSnapshot();
+      if (audio) {
+        const dynAdvice = Number(audio.dynRange) < 10
+          ? '动态反差偏平（<10 dB），建议用 ×65% 速度拉大 pp 与 f 的呼吸对比，避免整首音量停在同一平面。'
+          : Number(audio.dynRange) > 22
+          ? '动态跨度极大（>22 dB），注意强奏高潮用背部重力“推深”而非高处砸键，同时稳住弱奏 pp 指尖第一关节。'
+          : '动态反差健康（10–22 dB），结构张力层次清晰，可重点检查乐句句尾收音与踏板换气干净度。';
+        const breathAdvice = audio.breathRatio < 4
+          ? '全段气口留白较少（<4%），容易给人“赶拍没喘息”的紧迫感——在段落衔接与和声拐点处刻意多给半拍气口。'
+          : '段落间有清晰的呼吸气口分布，建议在暗房切换「音乐厅远场」与「低音声部」声镜复听左手低音托底。';
+        const tempoAdvice = (audio.rushSpots && audio.rushSpots.length)
+          ? `检测到疑似抢拍热点（${audio.rushSpots.map(r => `${fmtTime(r.t)}(+${Math.round(r.pct)}%)`).join('、')}）——把 A–B 循环框定在热点前 2 秒，打开节拍器「响 2 静 1」与 -5% 急救踩实速度连过 5 遍。`
+          : (audio.dragSpots && audio.dragSpots.length)
+          ? `检测到局部偏慢/拖拍（${audio.dragSpots.map(d => `${fmtTime(d.t)}(${Math.round(d.pct)}%)`).join('、')}）——检查该处是否是技术难点前下意识减速，建议单练左手低音架子衔接。`
+          : '全段起音脉冲稳定，无明显异常抢拍或拖拍，可放手打磨乐句呼吸的弹性张力。';
+        return [
+          `【本地声学结构诊断 · ${audio.title}】`,
+          `• 时长 ${fmtTime(audio.durationSec)} ｜ 峰值 ${audio.peakDb} dB ｜ 均方根 ${audio.rmsDb} dB ｜ 动态反差 ${audio.dynRange} dB`,
+          `• 节拍漂移分析：${audio.driftSummary || '暂无'}`,
+          `• 四段张力能量分布：${audio.qPct.join(' → ')}`,
+          `• 手动标记：抓人(H) ${audio.hCount} 处 · 平了/气断(F) ${audio.fCount} 处（${audio.pinList}）`,
+          ``,
+          `【重心与解决办法】`,
+          `1. 节奏与稳度：${tempoAdvice}`,
+          `2. 动态与音色：${dynAdvice}`,
+          `3. 呼吸与 F 标记落地：${breathAdvice} 若盲听标了 F（气断/平了），把 A–B 循环框定在该处前后 4 小节，关踏板 ×50% 慢练左手低音骨架，再达成右侧「连续 5 遍全对」。`,
+          ``,
+          `提示：在设置中粘贴免费 Google AI Studio Key（gemini-helium），Helium 将真正“亲耳聆听”这段音频，精确指出抢拍、声部平衡、触键颗粒与踏板细节！`
+        ].join('\n');
+      }
+      const gap = Math.max(0, ctx.targetBpm - ctx.currentBpm);
+      const halfBpm = Math.max(36, Math.round(ctx.currentBpm * 0.5));
+      const sixtyFive = Math.max(36, Math.round(ctx.currentBpm * 0.65));
+      const weak = ctx.weakCps[0];
+      if (kind === 'fix') {
+        return [
+          `【本地演奏家处方 · 卡壳与薄弱点突破】`,
+          `当前曲目：${ctx.pieceTitle}`,
+          `1. 头号薄弱锚点：${weak ? `「${weak.name}」（稳 ${weak.ok} / 卡 ${weak.fail}）` : '请先在防崩页抽考歇脚点定位薄弱处'}`,
+          `2. 三步破惯性解法：`,
+          `   ① 切到节拍器 ×50%（约 ${halfBpm} BPM），完全不踩踏板，只盯左手低音与和声骨架背 2 遍；`,
+          `   ② 升到 ×65%（约 ${sixtyFive} BPM），故意改变呼吸与强弱，逼脑子比手早半拍想清走向；`,
+          `   ③ 用右侧双计数器完成「连续 ${state.counters.targetB} 遍全对」后，立刻去防崩页抽考半截起手。`,
+          `3. 若想针对具体小节/技术症状深度定制，点右上角齿轮配置免费 Helium Key 即可解锁实时对话！`
+        ].join('\n');
+      }
+      if (kind === 'stage') {
+        return [
+          `【本地上台防崩赛前检查 · ${ctx.pieceTitle}】`,
+          `总纲：${CORE_MANTRA}`,
+          `1. 落手前 3 秒仪式：双手放腿上，按偏沉 5%（约 ${Math.round(ctx.currentBpm * 0.95)} BPM）默数两小节再落键，守住前 4–8 小节绝不抢跑。`,
+          `2. 关键歇脚点护城河：${ctx.weakCps.slice(0, 4).map(c => c.name).join(' → ') || '先为曲目补充 4–6 个歇脚点'}`,
+          `3. 出错后 1 秒急救：立刻吐气松肩 → 下一拍沉重心进键底 → 微拉慢 5% 直奔下一个歇脚点，绝不回头挑刺。`,
+          `4. 演练动作：进入「暗房」开启纯黑舞台沉浸 + 3 秒仪式完整录一遍，拉上盲听幕布用评委前 90 秒视角自检！`
+        ].join('\n');
+      }
+      return [
+        `【本地练琴审查 · 今日练习重心与行动方案】`,
+        `当前曲目：${ctx.pieceTitle}（${ctx.currentBpm} / ${ctx.targetBpm} BPM${gap > 0 ? `，距目标差 ${gap} BPM` : '，已接近目标速'}）`,
+        ``,
+        `① 现在最核心的 3 个重心：`,
+        `• 重心 1（提速与控稳）：${gap > 16 ? `速度差值较大（-${gap} BPM），先别盲目硬顶原速！用 ×65%（${sixtyFive} BPM）配合「响 2 静 1」静音小节夯实内在律动。` : `速度已接近演出线，当前重心转为“破肌肉惯性”：用 ×50%（${halfBpm} BPM）无踏板背大架子，防止台上越弹越赶。`}`,
+        `• 重心 2（薄弱锚点）：${weak ? `优先攻克「${weak.name}」（稳 ${weak.ok} / 卡 ${weak.fail}），直接半截起手验证独立记忆。` : '在「复盘」页为曲目补充 4–6 个歇脚点，避免靠纯动作惯性链背谱。'}`,
+        `• 重心 3（流程与专注）：今日已专注 ${ctx.todayMin} 分钟，流程清单 ${ctx.routineDone}/${ctx.routineTotal} 步${ctx.routineLeft[0] ? `，下一步建议立刻做：「${ctx.routineLeft[0]}」` : '（已全数完成！）'}。${ctx.topUrge ? `\n  分心预警：你最容易因「${ctx.topUrge[0]}」中断，感觉手滑立刻点 5 秒回神门禁。` : ''}`,
+        question ? `\n② 关于你的提问「${question}」：\n建议先查「练琴 → 6 类瓶颈诊断决策树」与 25 条核心心得；配置免费 Gemini Helium Key 后即可获得一对一钢琴大师级深度定制解答。` : ''
+      ].filter(Boolean).join('\n');
+    }
+
+    async function sendCoachPrompt(userDisplay, promptText, kind = 'plan') {
+      coachMsgs.push({ role: 'user', text: userDisplay });
+      coachMsgs.push({ role: 'ai', text: hasSnapLiveAi() ? 'Gemini Helium 正在结合你的练琴数据深度审查中…' : '本地演奏家诊断引擎分析中…' });
+      renderCoachFeed();
+      const idx = coachMsgs.length - 1;
+      if (hasSnapLiveAi()) {
+        try {
+          const ctxText = formatContextForPrompt(buildPracticeContextSnapshot());
+          const sys = 'You are a world-class classical concert pianist, conservatory professor, and competition juror coaching the user inside their SnapBack practice studio. Respond in crisp, structured Chinese with concrete, actionable practice prescriptions (exact BPM/ratio, silent bars, dual-counter clean streak targets, touch/voicing/pedal mechanics, and mental anchors). Never give generic platitudes.';
+          const ans = await callSnapAi(sys, `${promptText}\n\n【用户当前真实练琴状态快照】\n${ctxText}`, 0.55);
+          coachMsgs[idx].text = ans;
+        } catch (err) {
+          coachMsgs[idx].text = `Helium 接口调用失败（${err.message}），已自动回退本地诊断：\n\n` + buildLocalPianoReview(kind, userDisplay);
+        }
+      } else {
+        coachMsgs[idx].text = buildLocalPianoReview(kind, userDisplay);
+      }
+      renderCoachFeed();
+    }
+
+    async function runCoachListenTake(targetTakeId = null) {
+      const tid = targetTakeId || $('coachTakeSel')?.value || currentTakeId || state.takesMeta[0]?.id;
+      if (!tid) {
+        showToast('暗房暂无录音，请先录制或导入本地演奏音频');
+        openCoachDrawer();
+        return;
+      }
+      openCoachDrawer();
+      if ($('coachTakeSel')) $('coachTakeSel').value = tid;
+      const meta = state.takesMeta.find(t => t.id === tid);
+      const pins = state.pins[tid] || [];
+
+      coachMsgs.push({ role: 'user', text: `请聆听并深度点评我的暗房录音：《${meta?.title || '演奏录音'}》` });
+      coachMsgs.push({ role: 'ai', text: '正在本地提取波形声学特征并准备音频片段…' });
+      renderCoachFeed();
+      const idx = coachMsgs.length - 1;
+
+      let buf = (tid === currentTakeId && currentBuffer) ? currentBuffer : null;
+      if (!buf) {
+        const blob = await idbGet(tid);
+        if (!blob) {
+          coachMsgs[idx].text = '未在当前浏览器的 IndexedDB 中找到这条录音的音频文件，请先重新导入或录制。';
+          renderCoachFeed();
+          return;
+        }
+        try {
+          buf = await ensureAudioCtx().decodeAudioData(await blob.arrayBuffer());
+        } catch (e) {
+          coachMsgs[idx].text = '音频解码失败，请使用 WAV / MP3 / M4A 格式重新导入。';
+          renderCoachFeed();
+          return;
+        }
+      }
+
+      const audioReport = analyzeTakeAcoustics(buf, meta, pins);
+
+      if (hasSnapLiveAi() && state.aiProvider === 'gemini-helium') {
+        try {
+          const useLoop = (tid === currentTakeId && loopA !== null && loopB !== null && loopB > loopA);
+          const startSec = useLoop ? loopA : 0;
+          const maxSec = useLoop ? Math.min(90, loopB - loopA) : 90;
+          const encoded = encodeMono16kWavBase64(buf, startSec, maxSec);
+          coachMsgs[idx].text = `正在将 ${encoded.rangeLabel}（16kHz 清晰单声道 WAV，约 ${encoded.sizeKb} KB）发送给 Gemini Helium 原生多模态听音评审…`;
+          renderCoachFeed();
+
+          const ctxText = formatContextForPrompt(buildPracticeContextSnapshot());
+          const sys = 'You are an international piano competition juror and conservatory master professor. You are ACTUALLY LISTENING to the pianist’s uploaded recording. Give honest, piercing, warm, conservatory-grade musical feedback in structured Chinese covering: 1) 整体听感与大结构弧线 2) 节奏稳定性、抢拍/拖拍与呼吸气口 3) 音色层次、声部平衡、触键清晰度与踏板干净度 4) 精确到时间点（结合用户 H/F 标记）的 3 条可立即在琴房落地的练琴解决办法。';
+          const userPrompt = [
+            `请认真聆听这段钢琴演奏录音并给出演奏家级点评与练琴处方：`,
+            `录音标题：${audioReport.title}（送审区间：${encoded.rangeLabel}，原总长 ${fmtTime(audioReport.durationSec)}）`,
+            `客观声学参数：峰值 ${audioReport.peakDb} dB，均方根 ${audioReport.rmsDb} dB，动态反差 ${audioReport.dynRange} dB，四段张力：${audioReport.qPct.join(' → ')}`,
+            `起音节奏漂移分析：${audioReport.driftSummary || '暂无'}`,
+            `演奏者盲听自标 H/F 时间点：${audioReport.pinList}`,
+            ``,
+            `【当前曲目与练琴背景】`,
+            ctxText
+          ].join('\n');
+
+          const aiReply = await callSnapAi(sys, [
+            { text: userPrompt },
+            { inline_data: { mime_type: 'audio/wav', data: encoded.base64 } }
+          ], 0.5);
+          coachMsgs[idx].text = `【Gemini Helium 多模态听音评审 · ${encoded.rangeLabel}】\n\n${aiReply}`;
+        } catch (err) {
+          coachMsgs[idx].text = `Helium 多模态听音调用失败（${err.message}），已为你生成本地声学结构诊断：\n\n` + buildLocalPianoReview('audio', '', audioReport);
+        }
+      } else if (hasSnapLiveAi()) {
+        // OpenAI-compatible text endpoint: send full acoustic metrics + structure profile
+        try {
+          coachMsgs[idx].text = '正在发送声学动态曲线与节奏漂移数据给 AI 导师分析（注：原生听音请切为 Google Gemini Helium）…';
+          renderCoachFeed();
+          const ctxText = formatContextForPrompt(buildPracticeContextSnapshot());
+          const ans = await callSnapAi(
+            'You are a conservatory piano professor analyzing a pianist’s recording telemetry, BPM drift hotspots, and H/F pins. Provide concise, concrete Chinese practice advice.',
+            `录音：${audioReport.title}，时长 ${fmtTime(audioReport.durationSec)}，动态反差 ${audioReport.dynRange} dB，四段能量 ${audioReport.qPct.join(' → ')}，节奏漂移：${audioReport.driftSummary || '暂无'}，呼吸留白率 ${audioReport.breathRatio}%，H/F标记：${audioReport.pinList}\n\n${ctxText}`,
+            0.55
+          );
+          coachMsgs[idx].text = `【AI 声学数据复盘（切换 Gemini Helium 可直接聆听原声）】\n\n${ans}`;
+        } catch (err) {
+          coachMsgs[idx].text = `接口提示：${err.message}\n\n` + buildLocalPianoReview('audio', '', audioReport);
+        }
+      } else {
+        coachMsgs[idx].text = buildLocalPianoReview('audio', '', audioReport);
+      }
+      renderCoachFeed();
+    }
+
+    function openCoachDrawer() {
+      refreshCoachContext();
+      syncCoachTakesDropdown();
+      updateSnapAiBadges();
+      renderCoachFeed();
+      $('coachBackdrop').classList.add('open');
+    }
+
+    $('btnOpenCoach')?.addEventListener('click', openCoachDrawer);
+    $('btnCloseCoach')?.addEventListener('click', () => $('coachBackdrop').classList.remove('open'));
+    $('coachBackdrop')?.addEventListener('click', e => { if (e.target === $('coachBackdrop')) $('coachBackdrop').classList.remove('open'); });
+    $('btnCoachSettings')?.addEventListener('click', () => { $('coachBackdrop').classList.remove('open'); $('sheetBackdrop').classList.add('open'); });
+    $('btnDarkroomHelium')?.addEventListener('click', () => runCoachListenTake(currentTakeId));
+    $('btnCoachListenTake')?.addEventListener('click', () => runCoachListenTake($('coachTakeSel')?.value));
+    $('btnCoachClear')?.addEventListener('click', () => {
+      coachMsgs = [{ role: 'ai', text: '对话已清空。随时告诉我你当前的练琴困扰，或点击上方让 Helium 审查重心 / 聆听暗房录音。' }];
+      renderCoachFeed();
+    });
+    const sendFreeCoach = () => {
+      const q = ($('coachInput')?.value || '').trim(); if (!q) return;
+      $('coachInput').value = '';
+      sendCoachPrompt(q, `用户提问：${q}\n请结合用户当前练琴数据，直接给出：1) 核心原因诊断 2) 具体分步练琴解决办法（含速度/小节/计数指标） 3) 上台防崩提醒。`, 'plan');
+    };
+    $('btnCoachSend')?.addEventListener('click', sendFreeCoach);
+    $('coachInput')?.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendFreeCoach(); } });
+
+    document.querySelectorAll('[data-cquick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const k = btn.dataset.cquick;
+        if (k === 'plan') sendCoachPrompt('审查我现在应该如何练习，重心放在哪里？', '请基于我当前的曲目速度差、歇脚点稳/卡记录、流程清单与专注分布，审查我现在最应该练什么：按优先级给出①今日前3个核心练习重心 ②精准练法处方（精确到倍速/静音小节/计数目标） ③防分心与心态锚点。', 'plan');
+        else if (k === 'fix') sendCoachPrompt('针对我当前的卡壳薄弱点，给出具体解决办法', '请针对我当前曲目最薄弱的歇脚点与速度瓶颈，给出 3 套具体可立刻在琴键上执行的拆解解决办法（触键、节奏变形、脱谱记忆与 1 秒急救衔接）。', 'fix');
+        else if (k === 'stage') sendCoachPrompt('为我生成上台防崩赛前检查清单', '请结合我的曲目舞台定位语、歇脚点与 4 条防崩链条（抢跑手僵/惯性锁死/小错雪崩/陌生琴心态），给我生成一份紧凑可执行的上台前 15 分钟防崩检查清单。', 'stage');
+        else if (k === 'review') sendCoachPrompt('综合复盘我今天的练琴与专注数据', '请综合复盘我今天的专注时长、24小时时段表现、回神拦截与双计数器数据，指出做得最稳的一点、一个隐患以及明天第一轮练琴的开场建议。', 'review');
+      });
+    });
+
+    // Settings Helium API Inputs + Test + 1-Click Sync from Cadence Studio
+    $('selSnapAiProvider')?.addEventListener('change', e => {
+      state.aiProvider = e.target.value;
+      if (state.aiProvider === 'gemini-helium' && !state.aiModel) { state.aiModel = 'gemini-helium'; $('inpSnapAiModel').value = 'gemini-helium'; }
+      saveState(); updateSnapAiBadges();
+    });
+    $('inpSnapAiKey')?.addEventListener('input', e => { state.aiKey = e.target.value.trim(); saveState(); updateSnapAiBadges(); });
+    $('inpSnapAiModel')?.addEventListener('input', e => { state.aiModel = e.target.value.trim(); saveState(); updateSnapAiBadges(); });
+    $('inpSnapAiBase')?.addEventListener('input', e => { state.aiBaseUrl = e.target.value.trim(); saveState(); });
+    $('selSnapThinking')?.addEventListener('change', e => { state.thinkingLevel = e.target.value; saveState(); });
+    $('btnSnapTestApi')?.addEventListener('click', async () => {
+      if (!hasSnapLiveAi()) { $('snapApiTestStatus').textContent = '请先粘贴 API Key'; return; }
+      $('snapApiTestStatus').textContent = '连接测试中…';
+      $('snapApiTestStatus').style.color = 'var(--ink-2)';
+      const t0 = performance.now();
+      try {
+        const reply = await callSnapAi('Reply with exactly: OK', 'Ping', 0.1);
+        const ms = Math.round(performance.now() - t0);
+        $('snapApiTestStatus').textContent = `连接成功 (${ms}ms)`;
+        $('snapApiTestStatus').style.color = 'var(--green)';
+        updateSnapAiBadges();
+        showToast(`Helium API 连接成功：${reply.slice(0, 24)}`);
+      } catch (err) {
+        $('snapApiTestStatus').textContent = '失败：' + err.message.slice(0, 56);
+        $('snapApiTestStatus').style.color = 'var(--red)';
+      }
+    });
+    $('btnSyncCadenceKey')?.addEventListener('click', () => {
+      try {
+        const raw = localStorage.getItem('cadence_crystalline_v5_state');
+        if (!raw) return showToast('未在同域浏览器找到 Cadence Studio 的已存 Key');
+        const cad = JSON.parse(raw);
+        if (!cad?.aiKey) return showToast('Cadence Studio 中尚未填写 API Key');
+        state.aiProvider = cad.aiProvider || 'gemini-helium';
+        state.aiKey = cad.aiKey;
+        state.aiModel = cad.aiModel || 'gemini-helium';
+        state.aiBaseUrl = cad.aiBaseUrl || '';
+        state.thinkingLevel = cad.thinkingLevel || 'medium';
+        $('selSnapAiProvider').value = state.aiProvider;
+        $('inpSnapAiKey').value = state.aiKey;
+        $('inpSnapAiModel').value = state.aiModel;
+        $('inpSnapAiBase').value = state.aiBaseUrl;
+        $('selSnapThinking').value = state.thinkingLevel;
+        saveState(); updateSnapAiBadges();
+        showToast('已从 Cadence Studio 同步 Helium API 配置');
+      } catch (e) { showToast('读取同步失败'); }
+    });
+
+    function updateSnapBackupNudge() {
+      const ref = state.lastBackupAt || state.firstSeenAt || Date.now();
+      const days = Math.floor((Date.now() - ref) / 86400000);
+      const overdue = days >= 7;
+      $('snapBackupDot')?.classList.toggle('hidden', !overdue);
+      const lbl = $('snapBackupStatus');
+      if (lbl) {
+        if (state.lastBackupAt) {
+          const d = new Date(state.lastBackupAt);
+          const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          lbl.textContent = overdue ? `已 ${days} 天未备份（上次 ${dateStr}），建议导出防丢` : `上次备份：${dateStr}（心得与曲目状态安全）`;
+          lbl.style.color = overdue ? 'var(--red)' : 'var(--ink-3)';
+        } else {
+          lbl.textContent = overdue ? `已使用 ${days} 天尚未备份，建议导出 JSON 留存` : '心得、曲目、热力记录与对照卡 · 建议每 7 天备份';
+          lbl.style.color = overdue ? 'var(--red)' : 'var(--ink-3)';
+        }
+      }
+    }
+
     $('btnExportJson').addEventListener('click', () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
       const a = document.createElement('a'); a.href = url; a.download = `snapback-backup-${todayKey(0)}.json`; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1000); showToast('已导出 JSON 备份');
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      state.lastBackupAt = Date.now(); saveState(); updateSnapBackupNudge();
+      showToast('已导出 JSON 备份');
     });
     $('btnImportJson').addEventListener('click', () => $('jsonImportInput').click());
     $('jsonImportInput').addEventListener('change', e => {
@@ -3058,12 +4321,38 @@ const TECHNIQUE_PLAYBOOK = [
 
     window.addEventListener('keydown', e => {
       const tag = (document.activeElement?.tagName || '').toLowerCase();
+      if (e.key === 'Escape') {
+        cancelRitualCountdown();
+        resetHoldGateModal();
+        $('breathBackdrop').classList.remove('open'); stopBreath();
+        $('slipBackdrop').classList.remove('open');
+        $('sheetBackdrop').classList.remove('open');
+        $('coachBackdrop')?.classList.remove('open');
+        $('stageImmersion').classList.remove('open');
+        closeModal();
+        return;
+      }
       if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-      if (e.key === 'Escape') { $('breathBackdrop').classList.remove('open'); stopBreath(); $('slipBackdrop').classList.remove('open'); $('sheetBackdrop').classList.remove('open'); $('stageImmersion').classList.remove('open'); closeModal(); }
-      else if (state.activeTab === 'stage' && e.code === 'Space') { e.preventDefault(); $('btnPlayToggle').click(); }
+      if (state.activeTab === 'stage' && e.code === 'Space') { e.preventDefault(); $('btnPlayToggle').click(); }
       else if (state.activeTab === 'stage' && (e.key === 'h' || e.key === 'H')) addPin('H');
       else if (state.activeTab === 'stage' && (e.key === 'f' || e.key === 'F')) addPin('F');
     });
+
+    // Subtle Apple Liquid Glass Specular Pointer Tracking
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let gleamRaf = null;
+      document.addEventListener('pointermove', e => {
+        if (state.theme === 'flat-light' || gleamRaf) return;
+        const card = e.target.closest?.('.glass-surface');
+        if (!card) return;
+        gleamRaf = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(((e.clientX - r.left) / Math.max(1, r.width)) * 100).toFixed(1)}%`);
+          card.style.setProperty('--my', `${(((e.clientY - r.top) / Math.max(1, r.height)) * 100).toFixed(1)}%`);
+          gleamRaf = null;
+        });
+      }, { passive: true });
+    }
 
     function initUI() {
       applyTheme(state.theme || 'glass-light');
@@ -3074,14 +4363,27 @@ const TECHNIQUE_PLAYBOOK = [
       setBpm(state.bpm, false); renderBeatMatrix();
       $('metroTones').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.tone === state.metroTone));
       $('selTimeSig').value = String(state.metroBeats); $('selSubdiv').value = String(state.metroSubdiv);
+      $('selSilentBar').value = state.metroSilentBar || '0,0';
+      $('selRamp').value = String(state.metroRamp || 0);
+      if ($('metroVol')) { $('metroVol').value = String(state.metroVol ?? 82); $('metroVolVal').textContent = `${state.metroVol ?? 82}%`; }
+      if ($('chkMetroRoom')) $('chkMetroRoom').checked = state.metroRoom !== false;
+      if ($('selSnapAiProvider')) $('selSnapAiProvider').value = state.aiProvider || 'gemini-helium';
+      if ($('inpSnapAiKey')) $('inpSnapAiKey').value = state.aiKey || '';
+      if ($('inpSnapAiModel')) $('inpSnapAiModel').value = state.aiModel || 'gemini-helium';
+      if ($('inpSnapAiBase')) $('inpSnapAiBase').value = state.aiBaseUrl || '';
+      if ($('selSnapThinking')) $('selSnapThinking').value = state.thinkingLevel || 'medium';
+      updateSnapAiBadges(); updateSnapBackupNudge(); renderCoachFeed(); refreshCoachContext();
       renderCounters(); renderRoutine(); renderPlaybook(); renderInsights(); renderChains(); syncRescuePill();
       renderTakes(); renderPins(); drawCurveCanvas(); renderHeatmap(); renderBars7d(); renderRepertoire(); renderRoles();
       switchTab(state.activeTab || 'focus');
       setTimeout(positionNavThumb, 80);
+      if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     }
     initUI();
 
-  })();
+})();
   </script>
 </body>
 </html>

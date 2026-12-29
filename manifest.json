@@ -1,9 +1,18 @@
 {
-  "name": "SnapBack & Cadence Studio",
+  "name": "SnapBack & Cadence Studio · 练琴与英文工坊",
   "short_name": "练琴英文工坊",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#CADAF0",
-  "theme_color": "#0066D6",
-  "lang": "zh-CN"
+  "background_color": "#C5D7EE",
+  "theme_color": "#0071E3",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 192 192%27%3E%3Crect width=%27192%27 height=%27192%27 rx=%2744%27 fill=%27%230071E3%27/%3E%3Cpath d=%27M62 126V60l66-12v72%27 fill=%27none%27 stroke=%27white%27 stroke-width=%2712%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Ccircle cx=%2750%27 cy=%27126%27 r=%2715%27 fill=%27white%27/%3E%3Ccircle cx=%27116%27 cy=%27114%27 r=%2715%27 fill=%27white%27/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

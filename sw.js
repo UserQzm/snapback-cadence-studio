@@ -1,5 +1,5 @@
-/* SnapBack & Cadence Studio · Offline-First PWA Service Worker */
-const CACHE_NAME = 'snapback-cadence-studio-v7';
+/* SnapBack & Cadence Studio · Network-First Offline-Capable PWA Service Worker */
+const CACHE_NAME = 'snapback-cadence-studio-v8';
 const APP_SHELL = [
   './',
   './index.html',
@@ -32,24 +32,21 @@ self.addEventListener('fetch', (event) => {
   // Never intercept external API calls (Gemini Helium, OpenAI, etc.)
   if (url.origin !== self.location.origin) return;
 
-  // Stale-while-revalidate for same-origin app shell: instant offline boot + auto-update online
+  // Network-first when online (always serves newest deployed HTML immediately),
+  // seamlessly falling back to local Cache when offline or in poor practice-room signal.
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
-      const cached = await cache.match(req, { ignoreSearch: true });
-      const netPromise = fetch(req).then((res) => {
-        if (res && res.ok && res.type === 'basic') {
-          cache.put(req, res.clone()).catch(() => {});
+      try {
+        const netRes = await fetch(req, { cache: 'no-cache' });
+        if (netRes && netRes.ok && netRes.type === 'basic') {
+          cache.put(req, netRes.clone()).catch(() => {});
         }
-        return res;
-      }).catch(() => null);
-
-      if (cached) {
-        event.waitUntil(netPromise);
-        return cached;
+        return netRes;
+      } catch (err) {
+        const cached = await cache.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+        return cache.match('./index.html');
       }
-      const netRes = await netPromise;
-      if (netRes) return netRes;
-      return cache.match('./index.html');
     })
   );
 });

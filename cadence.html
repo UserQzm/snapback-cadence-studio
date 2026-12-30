@@ -458,17 +458,60 @@ html, body {
 .writing-sheet:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-soft); }
 
 /* TAB 5: 3D-FLIP FSRS */
-.flip-stage { perspective: 1400px; max-width: 620px; margin: 14px auto 18px; }
-.flip-card { position: relative; width: 100%; min-height: 290px; transform-style: preserve-3d; transition: transform 0.56s var(--spring); cursor: pointer; }
+.flip-stage { perspective: 1400px; max-width: 640px; margin: 14px auto 18px; }
+.flip-card { position: relative; width: 100%; min-height: 356px; transform-style: preserve-3d; transition: transform 0.56s var(--spring); cursor: pointer; }
 .flip-card.flipped { transform: rotateY(180deg); }
 .flip-face {
   position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   border-radius: var(--r-sheet); background: var(--glass-strong); backdrop-filter: var(--blur-heavy); -webkit-backdrop-filter: var(--blur-heavy);
   border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
-  padding: 28px 32px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  padding: 24px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  overflow-y: auto;
 }
 .flip-back { transform: rotateY(180deg); }
-.fsrs-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 620px; margin: 0 auto; }
+.phrase-meta-wrap {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 500px;
+  margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--hairline);
+}
+.colloc-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+.colloc-chip {
+  font-size: 11.5px; font-weight: 560; padding: 3px 9px; border-radius: var(--r-pill);
+  background: var(--blue-soft); color: var(--blue); border: 0.5px solid rgba(0,113,227,0.16);
+}
+.phrase-note-line { font-size: 12px; color: var(--ink-2); line-height: 1.5; }
+.ai-vault-bar {
+  padding: 16px 18px; border-radius: var(--r-group); margin-bottom: 16px;
+  background: linear-gradient(145deg, rgba(0,113,227,0.08) 0%, rgba(11,122,138,0.07) 100%);
+  border: 0.5px solid rgba(0,113,227,0.20);
+  display: flex; flex-direction: column; gap: 10px;
+}
+[data-theme="glass-dark"] .ai-vault-bar {
+  background: linear-gradient(145deg, rgba(64,156,255,0.14) 0%, rgba(90,200,250,0.10) 100%);
+  border-color: rgba(90,200,250,0.26);
+}
+.ios-switch {
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  font-size: 12px; font-weight: 580; color: var(--ink-2); user-select: none;
+}
+.ios-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.switch-track {
+  position: relative; width: 38px; height: 22px; border-radius: 9999px;
+  background: var(--ink-4); transition: background 0.24s var(--spring); flex-shrink: 0;
+}
+.switch-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #FFF; box-shadow: 0 2px 5px rgba(0,0,0,0.22); transition: transform 0.24s var(--spring);
+}
+.ios-switch input:checked + .switch-track { background: var(--green); }
+.ios-switch input:checked + .switch-track::after { transform: translateX(16px); }
+.mastery-pill {
+  display: inline-flex; align-items: center; padding: 2px 7px; border-radius: var(--r-pill);
+  font-size: 10.5px; font-weight: 640; vertical-align: middle; margin-left: 4px;
+}
+.mastery-pill.new { background: var(--blue-soft); color: var(--blue); }
+.mastery-pill.learning { background: var(--amber-soft); color: var(--amber); }
+.mastery-pill.mastered { background: var(--green-soft); color: var(--green); }
+.fsrs-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 640px; margin: 0 auto; }
 .fsrs-btn {
   border: 0.5px solid var(--glass-border); border-radius: 18px; padding: 12px 8px;
   font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -1025,9 +1068,15 @@ html, body {
                 </div>
               </div>
               <div class="flip-face flip-back">
-                <div id="fcMeaning" style="font-size:21px;font-weight:680;margin-bottom:12px;"></div>
-                <div id="fcExample" style="font-family:var(--font-serif);font-size:16.5px;line-height:1.65;color:var(--ink-2);max-width:460px;"></div>
-                <button id="btnFcFlipBack" class="btn btn-xs" style="margin-top:16px;" type="button">翻回正面</button>
+                <div id="fcMeaning" style="font-size:20px;font-weight:680;margin-bottom:8px;"></div>
+                <div id="fcExample" style="font-family:var(--font-serif);font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:490px;"></div>
+                <div id="fcExampleZh" style="font-size:12.5px;color:var(--ink-3);margin-top:4px;max-width:490px;"></div>
+                <div id="fcMetaChips" class="phrase-meta-wrap hidden"></div>
+                <div style="margin-top:14px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;">
+                  <button id="btnFcSpeakEx" class="btn btn-xs" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-volume"/></svg><span>朗读例句</span></button>
+                  <button id="btnFcEnrich" class="btn btn-xs btn-helium" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-spark"/></svg><span>AI 完善词条</span></button>
+                  <button id="btnFcFlipBack" class="btn btn-xs" type="button">翻回正面</button>
+                </div>
               </div>
             </div>
           </div>
@@ -1042,8 +1091,40 @@ html, body {
       </div>
 
       <div id="deckVaultPane" class="hidden glass-surface">
+        <!-- AI Real-Time Phrase Learning & Bank Auto-Update Console -->
+        <div id="aiVaultBar" class="ai-vault-bar">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14px;font-weight:680;display:flex;align-items:center;gap:6px;">
+                <svg class="ico ico-sm" style="color:var(--blue);"><use href="#i-spark"/></svg>
+                <span>AI 实时更新与完善词组学记库</span>
+              </div>
+              <div id="vaultLiveStats" style="font-size:12px;color:var(--ink-2);margin-top:2px;">总词组 150 · 已掌握 0 · 今日待复习 0</div>
+            </div>
+            <label class="ios-switch" title="开启后，在口语实战、作文精批和 Helium 助教中会自动提取高分新词组沉淀进你的记忆库">
+              <input id="chkAutoHarvestPhrases" type="checkbox" checked />
+              <span class="switch-track"></span>
+              <span>实战自动沉淀新词组</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="inpAiPhraseTopic" class="input" type="text" placeholder="输入主题让 AI 实时生成地道词组入库，如：国际音乐比赛访谈、雅思高分衔接、日常动词短语…" style="flex:1;min-width:220px;" />
+            <button id="btnAiGenPhrases" class="btn btn-helium btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>AI 生成入库</span></button>
+            <button id="btnAiEnrichMissing" class="btn btn-sm" type="button" title="自动扫描并补全词库中缺少音标、例句、译文与高频搭配的词条">AI 完善残缺词条</button>
+          </div>
+
+          <div class="pill-row" id="aiPhraseQuickChips">
+            <button class="pill-chip" data-ptopic="国际钢琴比赛与大师课高频表达" type="button">+ 音乐赛事访谈</button>
+            <button class="pill-chip" data-ptopic="雅思 IELTS Band 8 论证与因果衔接词组" type="button">+ 雅思 8 分逻辑衔接</button>
+            <button class="pill-chip" data-ptopic="六级 CET-6 写作翻译高频固定搭配" type="button">+ 六级高频搭配</button>
+            <button class="pill-chip" data-ptopic="母语者高频地道动词短语 phrasal verbs" type="button">+ 地道动词短语</button>
+          </div>
+          <div id="aiVaultStatus" class="hidden" style="font-size:12px;color:var(--blue);font-weight:580;"></div>
+        </div>
+
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
-          <input id="vaultSearch" class="input" type="text" placeholder="搜索 150 条语块或中文释义…" style="flex:1;min-width:200px;border-radius:var(--r-pill);" />
+          <input id="vaultSearch" class="input" type="text" placeholder="搜索全部语块、中文释义、搭配或来源…" style="flex:1;min-width:200px;border-radius:var(--r-pill);" />
           <div class="segmented" id="vaultTrackFilter">
             <button class="seg-btn active" data-vt="all" type="button">全部</button>
             <button class="seg-btn" data-vt="competition" type="button">国际赛事</button>
@@ -2891,6 +2972,7 @@ const WEAK_WORDS_FULL = [
         aiModel: 'gemini-helium',
         aiBaseUrl: '',
         thinkingLevel: 'medium',
+        autoHarvestPhrases: true,
         firstSeenAt: Date.now(),
         lastBackupAt: 0
       };
@@ -2918,6 +3000,7 @@ const WEAK_WORDS_FULL = [
           if (!m.upgradeDrafts) m.upgradeDrafts = {};
           if (!m.writingDrafts) m.writingDrafts = {};
           if (typeof m.showZh !== 'boolean') m.showZh = true;
+          if (typeof m.autoHarvestPhrases !== 'boolean') m.autoHarvestPhrases = true;
           if (!m.firstSeenAt) m.firstSeenAt = Date.now();
           if (typeof m.lastBackupAt !== 'number') m.lastBackupAt = 0;
           return m;
@@ -3542,6 +3625,7 @@ const WEAK_WORDS_FULL = [
             q, 0.55
           );
           tutorMsgs[idx].text = ans;
+          if (typeof autoHarvestFromAiContext === 'function') autoHarvestFromAiContext('Helium 助教自动沉淀', `问题：${q}\n回答：${ans}`);
         } catch (err) {
           tutorMsgs[idx].text = `Helium API 调用失败（${err.message}）。请检查 Key 或网络。\n\n本地建议：重点抓取句中实词重音，功能词（to/of/for/and）弱读连滑。`;
         }
@@ -4106,13 +4190,17 @@ const WEAK_WORDS_FULL = [
         try {
           const histText = chatHist.slice(-6).map(m => `${m.role === 'ai' ? sc.role : 'Candidate'}: ${m.text}`).join('\n');
           const raw = await callByokAi(
-            `You are roleplaying as "${sc.role}" in scenario "${sc.title}". Return strict JSON with keys: "reply" (natural 1-2 sentence conversational follow-up in English), "band" (e.g. "7.5"), "upgrade" (a Band-8.5 native rewrite of the candidate's last sentence), "tip" (concise Chinese coaching note).`,
+            `You are roleplaying as "${sc.role}" in scenario "${sc.title}". Return strict JSON with keys: "reply" (natural 1-2 sentence conversational follow-up in English), "band" (e.g. "7.5"), "upgrade" (a Band-8.5 native rewrite of the candidate's last sentence), "tip" (concise Chinese coaching note), and "phrases" (array of 1-2 highest-value idiomatic English phrases from your upgrade/reply, each with keys "text","phonetic","meaning","example","exampleZh","collocations","pitfall").`,
             `Conversation:\n${histText}`, 0.65
           );
           const jsonMatch = raw.match(/\{[\s\S]*\}/);
           if (jsonMatch) {
             const obj = JSON.parse(jsonMatch[0]);
             $('coachBox').innerHTML = `<strong>Gemini Helium 教练 · 预估 Band ${esc(obj.band || local.band)}</strong><div style="margin-top:5px;"><strong>地道升格：</strong>${esc(obj.upgrade || '')}</div><div style="margin-top:4px;color:var(--ink-2);">${esc(obj.tip || '')}</div>`;
+            if (state.autoHarvestPhrases && Array.isArray(obj.phrases) && obj.phrases.length && typeof upsertPhraseItems === 'function') {
+              const res = upsertPhraseItems(obj.phrases.slice(0, 2), '口语实战自动沉淀');
+              if (res.added || res.updated) showToast(`✦ AI 已实时更新 ${res.added + res.updated} 条词组入记忆库`);
+            }
             const reply = obj.reply || sc.followups?.[turnIdx] || 'Thank you for that thoughtful perspective!';
             turnIdx++; chatHist.push({ role: 'ai', text: reply }); renderChat(); speakEn(reply, 0.96);
             return;
@@ -4497,6 +4585,7 @@ const WEAK_WORDS_FULL = [
             `Prompt: ${w.title} - ${w.instruction}\n\nStudent Draft:\n${txt}`, 0.45
           );
           $('wrFeedback').textContent = `【Gemini Helium 四维深度精批】\n${aiCrit}`;
+          if (typeof autoHarvestFromAiContext === 'function') autoHarvestFromAiContext('写作精批自动沉淀', `题目：${w.title}\n批改升格：${aiCrit}`);
         } catch (err) {
           $('wrFeedback').textContent += `\n（Helium 接口提示：${err.message}）`;
         }
@@ -4504,10 +4593,273 @@ const WEAK_WORDS_FULL = [
     });
 
     // ===================================================================
-    // TAB 5: 3D-FLIP FSRS + 150 PHRASE VAULT + 20 GRAMMAR TRAPS + FORECAST
+    // TAB 5: 3D-FLIP FSRS + ENRICHED PHRASE LEARNING + AI REAL-TIME PHRASE BANK
     // ===================================================================
     let curDeckSub = 'review', curRevMode = 'classic', reviewIdx = 0, flipped = false, vaultTrack = 'all';
     const nextDays = (st, r) => r === 1 ? 0 : r === 2 ? Math.max(1, Math.round(st * 1.2)) : r === 3 ? Math.max(3, Math.round(st * 2.4)) : Math.max(5, Math.round(st * 3.8));
+
+    // Curated offline high-band expansion phrase bank (used when no API key is configured)
+    const OFFLINE_BONUS_PHRASES = [
+      { text: 'draw the listener in', phonetic: '/drɔː ðə ˈlɪsənər ɪn/', meaning: '将听众自然引入音乐世界', example: 'Rather than forcing volume, a poised pianissimo can draw the listener in immediately.', exampleZh: '与其硬推音量，沉着笃定的极弱奏更能瞬间将听众带入音乐。', collocations: ['draw the audience in', 'quietly draw listeners in'], pitfall: '避免直译成 pull audience into music', track: 'competition' },
+      { text: 'give space to the phrase', phonetic: '/ɡɪv speɪs tə ðə freɪz/', meaning: '为乐句留出呼吸与舒展空间', example: 'In a reverberant hall, I consciously give space to the phrase before resolving the cadence.', exampleZh: '在混响充沛的音乐厅里，我会有意识地在终止式解决前给乐句留出呼吸空间。', collocations: ['give breathing room to', 'let the harmony settle'], pitfall: '不要说 give time to sentence', track: 'competition' },
+      { text: 'strike a chord with', phonetic: '/straɪk ə kɔːrd wɪð/', meaning: '引起……的深刻共鸣', example: 'The understated melancholy of the slow movement struck a chord with the jury.', exampleZh: '慢乐章克制而深沉的忧郁感深深打动了评委。', collocations: ['strike an emotional chord', 'resonate deeply with'], pitfall: '介词固定用 with，不用 to', track: 'competition' },
+      { text: 'hold the tension', phonetic: '/hoʊld ðə ˈtenʃən/', meaning: '绷住音乐内在张力（不提前泄气）', example: 'The real challenge in the development section is to hold the tension without rushing the pulse.', exampleZh: '展开部真正的难点是在不抢拍的前提下绷住内在张力。', collocations: ['sustain dramatic tension', 'release the tension gradually'], pitfall: '区分 keep nervous（人紧张）与 hold the tension（音乐张力）', track: 'competition' },
+      { text: 'project effortlessly', phonetic: '/prəˈdʒekt ˈefərtləsli/', meaning: '音色毫不费力地传到全场后排', example: 'With relaxed arm weight, even a delicate cantabile line projects effortlessly to the balcony.', exampleZh: '借助放松的手臂重量，哪怕细腻的歌唱线条也能轻松传到楼座。', collocations: ['project into the hall', 'carry across the auditorium'], pitfall: '不要用 sound very loud 形容传远度', track: 'competition' },
+      { text: 'by the same token', phonetic: '/baɪ ðə seɪm ˈtoʊkən/', meaning: '出于同样道理；同样地', example: 'Remote learning expands access; by the same token, it demands far greater self-discipline.', exampleZh: '远程学习扩大了获取渠道；同理，它对自律提出了高得多的要求。', collocations: ['by the same token, ...', 'in the same vein'], pitfall: '用于引出逻辑平行的另一面，勿与 however 混用', track: 'ielts' },
+      { text: 'a double-edged sword', phonetic: '/ə ˌdʌbəl edʒd sɔːrd/', meaning: '一把双刃剑（利弊并存）', example: 'Algorithmic curation has proven to be a double-edged sword for independent musicians.', exampleZh: '事实证明，算法推荐对独立音乐人而言是一把双刃剑。', collocations: ['prove to be a double-edged sword', 'cut both ways'], pitfall: '注意连字符及过去分词 edged', track: 'ielts' },
+      { text: 'tip the scales in favor of', phonetic: '/tɪp ðə skeɪlz ɪn ˈfeɪvər əv/', meaning: '使天平倒向……；令某方占据优势', example: 'Sustained public funding can tip the scales in favor of long-term cultural preservation.', exampleZh: '持续的公共资助能够让局面朝长期文化保护的方向倾斜。', collocations: ['tip the balance toward', 'tilt the scales'], pitfall: '美式 favor / 英式 favour，scales 常用复数', track: 'ielts' },
+      { text: 'stand the test of time', phonetic: '/stænd ðə test əv taɪm/', meaning: '经得起时间考验', example: 'Architectural spaces designed around human acoustics tend to stand the test of time.', exampleZh: '围绕人耳声学设计的建筑空间往往经得起时间考验。', collocations: ['withstand the test of time', 'enduring relevance'], pitfall: '动词用 stand / withstand，不用 pass', track: 'ielts' },
+      { text: 'pave the way for', phonetic: '/peɪv ðə weɪ fɔːr/', meaning: '为……铺平道路、创造条件', example: 'Early phonetic awareness paves the way for effortless listening comprehension later on.', exampleZh: '早期的语音连读意识为日后轻松听懂地道英语铺平道路。', collocations: ['pave the way for reform', 'lay the groundwork for'], pitfall: '介词固定用 for，后接名词或动名词', track: 'ielts' },
+      { text: 'give rise to', phonetic: '/ɡɪv raɪz tuː/', meaning: '引发、导致（现象或问题）', example: 'Rapid urban expansion has given rise to heightened concerns over noise pollution.', exampleZh: '城市快速扩张引发了人们对噪声污染的广泛担忧。', collocations: ['give rise to debate', 'give rise to unintended consequences'], pitfall: '正式书面因果表达，替代口语化的 make ... happen', track: 'cet6' },
+      { text: 'in light of', phonetic: '/ɪn laɪt əv/', meaning: '鉴于、考虑到（新信息或背景）', example: 'In light of recent acoustic measurements, the rehearsal schedule was adjusted.', exampleZh: '鉴于最新的声学测量结果，排练日程作出了相应调整。', collocations: ['in light of recent findings', 'in light of the fact that'], pitfall: '注意不要漏掉冠词或误写成 in the light of + 动词原形', track: 'cet6' },
+      { text: 'spare no effort to', phonetic: '/sper noʊ ˈefərt tuː/', meaning: '不遗余力地去做……', example: 'Conservationists spare no effort to restore historic concert venues faithfully.', exampleZh: '保护工作者不遗余力地原貌修复历史音乐厅。', collocations: ['spare no effort in doing', 'go to great lengths to'], pitfall: '注意 effort 用单数，to 后接动词原形', track: 'cet6' },
+      { text: 'fall short of expectations', phonetic: '/fɔːl ʃɔːrt əv ˌekspekˈteɪʃənz/', meaning: '未达到预期；令人失望', example: 'Without deliberate slow practice, rapid passages often fall short of expectations onstage.', exampleZh: '若缺乏有意识的慢练，快速跑动段在台上往往达不到预期。', collocations: ['fall far short of', 'live up to expectations'], pitfall: '不要写成 fail expectations', track: 'cet6' },
+      { text: 'take stock of', phonetic: '/teɪk stɑːk əv/', meaning: '全面盘点、冷静评估（现状）', example: 'After each mock run-through, I take stock of where my tempo drifted before touching the keys again.', exampleZh: '每次模拟过曲后，我都会先冷静盘点哪里速度漂移了，再重新上琴。', collocations: ['take stock of one’s progress', 'pause to take stock'], pitfall: 'stock 为不可数，不加复数 s', track: 'competition' },
+      { text: 'iron out the kinks', phonetic: '/ˈaɪərn aʊt ðə kɪŋks/', meaning: '理顺小毛病、打磨掉细节瑕疵', example: 'We spent the final dress rehearsal ironing out the kinks in the orchestral transitions.', exampleZh: '我们在最后一次彩排里把乐队衔接处的小瑕疵逐一理顺。', collocations: ['iron out subtle flaws', 'smooth out transitions'], pitfall: '地道口语短语，比 solve small problems 生动得多', track: 'competition' },
+      { text: 'boil down to', phonetic: '/bɔɪl daʊn tuː/', meaning: '归根结底在于……', example: 'Consistent stage poise ultimately boils down to trusting your structural memory.', exampleZh: '稳定的舞台定力归根结底在于信任你的结构记忆。', collocations: ['what it boils down to is', 'come down to'], pitfall: '后接名词/动名词/从句，不可直接接动词原形', track: 'ielts' },
+      { text: 'zero in on', phonetic: '/ˈzɪroʊ ɪn ɑːn/', meaning: '精准锁定、集中精力攻克', example: 'Instead of repeating the whole movement, zero in on the four measures that feel unsettled.', exampleZh: '别反复通弹整乐章，精准锁定那四个感觉不稳的小节攻克。', collocations: ['zero in on the root cause', 'hone in on'], pitfall: '两个介词 in on 缺一不可', track: 'competition' },
+      { text: 'pick up on', phonetic: '/pɪk ʌp ɑːn/', meaning: '敏锐察觉到、捕捉到（细微变化）', example: 'Experienced jurors immediately pick up on whether a pianist is truly listening in real time.', exampleZh: '经验丰富的评委能立刻察觉演奏者是否在实时用心聆听。', collocations: ['pick up on subtle cues', 'pick up on tension'], pitfall: '区别于 pick up（捡起/学会），加 on 表示“察觉/捕捉”', track: 'competition' },
+      { text: 'follow through on', phonetic: '/ˈfɑːloʊ θruː ɑːn/', meaning: '贯彻到底、把承诺/计划落到实处', example: 'Setting a practice plan is easy; following through on slow repetition takes real grit.', exampleZh: '定练琴计划很容易，真正把慢练贯彻到底才考验定力。', collocations: ['follow through on a commitment', 'carry through'], pitfall: '后接具体计划或承诺用介词 on/with', track: 'ielts' }
+    ];
+
+    const normalizePhraseKey = s => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+
+    function parseJsonLoose(raw) {
+      const cleaned = String(raw || '').replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+      const arrMatch = cleaned.match(/\[[\s\S]*\]/);
+      if (arrMatch) { try { return JSON.parse(arrMatch[0]); } catch (e) {} }
+      const objMatch = cleaned.match(/\{[\s\S]*\}/);
+      if (objMatch) { try { return JSON.parse(objMatch[0]); } catch (e) {} }
+      return null;
+    }
+
+    function isPhraseIncomplete(p) {
+      if (!p) return false;
+      const badMean = !p.meaning || /待补|待完善/.test(p.meaning);
+      const noPhon = !p.phonetic || !p.phonetic.trim();
+      const noEx = !p.example || p.example.trim().length < 12;
+      const noColloc = !Array.isArray(p.collocations) || !p.collocations.length;
+      return badMean || noPhon || noEx || noColloc;
+    }
+
+    function syncPhraseCounters() {
+      const due = duePhrases().length;
+      if ($('badgeDue')) $('badgeDue').textContent = due;
+      if ($('stPhraseCount')) $('stPhraseCount').textContent = state.phrases.length;
+      if ($('stDueCount')) $('stDueCount').textContent = due;
+      const vTab = $('deckSubTabs')?.querySelector('[data-dsub="vault"]');
+      if (vTab) vTab.textContent = `语块库 (${state.phrases.length})`;
+    }
+
+    function upsertPhraseItems(items, sourceLabel = 'AI 实时更新') {
+      if (!Array.isArray(items) || !items.length) return { added: 0, updated: 0, firstId: null };
+      let added = 0, updated = 0, firstId = null;
+      const now = Date.now();
+      items.forEach((raw, idx) => {
+        const text = String(raw?.text || '').replace(/\s+/g, ' ').trim();
+        if (!text || text.length < 2 || text.length > 90) return;
+        const key = normalizePhraseKey(text);
+        const collocArr = Array.isArray(raw.collocations)
+          ? raw.collocations.map(c => String(c || '').trim()).filter(Boolean).slice(0, 4)
+          : (typeof raw.collocations === 'string' ? raw.collocations.split(/[，,|/]/).map(s => s.trim()).filter(Boolean).slice(0, 4) : []);
+        const validTrack = ['competition', 'ielts', 'cet6'].includes(raw.track) ? raw.track : state.track;
+        const existing = state.phrases.find(p => normalizePhraseKey(p.text) === key);
+        if (existing) {
+          let touched = false;
+          if (raw.phonetic && !existing.phonetic) { existing.phonetic = String(raw.phonetic).trim(); touched = true; }
+          if (raw.meaning && (!existing.meaning || /待补|待完善/.test(existing.meaning))) { existing.meaning = String(raw.meaning).trim(); touched = true; }
+          if (raw.example && (!existing.example || existing.example.length < 12)) { existing.example = String(raw.example).trim(); touched = true; }
+          if (raw.exampleZh && !existing.exampleZh) { existing.exampleZh = String(raw.exampleZh).trim(); touched = true; }
+          if (collocArr.length && (!Array.isArray(existing.collocations) || !existing.collocations.length)) { existing.collocations = collocArr; touched = true; }
+          if (raw.pitfall && !existing.pitfall) { existing.pitfall = String(raw.pitfall).trim(); touched = true; }
+          if (raw.note && !existing.note) { existing.note = String(raw.note).trim(); touched = true; }
+          if (touched) { existing.updatedAt = now; updated++; if (!firstId) firstId = existing.id; }
+        } else {
+          const id = 'ph_ai_' + now + '_' + idx + '_' + Math.random().toString(36).slice(2, 5);
+          state.phrases.unshift({
+            id,
+            text,
+            phonetic: String(raw.phonetic || '').trim(),
+            meaning: String(raw.meaning || '').trim() || '高频地道表达',
+            example: String(raw.example || '').trim(),
+            exampleZh: String(raw.exampleZh || '').trim(),
+            collocations: collocArr,
+            pitfall: String(raw.pitfall || '').trim(),
+            note: String(raw.note || '').trim(),
+            source: sourceLabel,
+            track: validTrack,
+            stability: 1,
+            reps: 0,
+            dueAt: now - 1000,
+            status: 'new',
+            addedAt: now
+          });
+          added++;
+          if (!firstId) firstId = id;
+        }
+      });
+      if (added || updated) {
+        saveState();
+        syncPhraseCounters();
+        if (state.activeTab === 'deck') renderDeck();
+        else if (state.activeTab === 'today') renderToday();
+      }
+      return { added, updated, firstId };
+    }
+
+    function localEnrichPhraseObj(p) {
+      const words = String(p.text || '').trim().split(/\s+/).filter(Boolean);
+      const linked = words.length >= 2 ? words.join('_') : p.text;
+      const out = { text: p.text };
+      if (!p.phonetic) out.phonetic = `连读节奏：${linked}`;
+      if (!p.meaning || /待补|待完善/.test(p.meaning)) out.meaning = '高频实战语块（可配置 Helium Key 获取精确词典释义）';
+      if (!p.example || p.example.length < 12) out.example = `In practice, you can naturally weave "${p.text}" into a complete sentence with clear stress on content words.`;
+      if (!p.exampleZh) out.exampleZh = `实战记忆提示：将「${p.text}」作为整体意群一口气读出，实词加重、虚词弱读。`;
+      if (!Array.isArray(p.collocations) || !p.collocations.length) out.collocations = [`use "${p.text}" in context`, `${words[0] || p.text} + 核心实词`];
+      if (!p.pitfall && !p.note) out.pitfall = '建议先点「朗读」听清重音位置，再在「填空默写」里盲打一遍巩固提取。';
+      return out;
+    }
+
+    function setVaultStatus(msg, isError = false) {
+      const el = $('aiVaultStatus');
+      if (!el) return;
+      if (!msg) { el.classList.add('hidden'); return; }
+      el.classList.remove('hidden');
+      el.style.color = isError ? 'var(--coral)' : 'var(--blue)';
+      el.textContent = msg;
+    }
+
+    async function enrichSinglePhrase(phraseId, { silent = false } = {}) {
+      const p = state.phrases.find(x => x.id === phraseId);
+      if (!p) return;
+      if (!silent) setVaultStatus(`正在完善词组「${p.text}」的音标、例句与高频搭配…`);
+      if (hasLiveAi()) {
+        try {
+          const raw = await callByokAi(
+            'You are a lexicographer and IELTS Band 9 / conservatory English coach. Return ONLY a strict JSON object with keys: "text" (exact input phrase), "phonetic" (IPA string like /.../), "meaning" (concise accurate Chinese meaning), "example" (1 natural authentic Band-8.5 English sentence using the phrase), "exampleZh" (natural Chinese translation of the example), "collocations" (array of 2-3 high-frequency collocations), "pitfall" (1 concise Chinese usage or Chinglish pitfall tip).',
+            `Phrase: "${p.text}"\nCurrent meaning hint: "${p.meaning || ''}"\nTrack: ${p.track || state.track}`,
+            0.4
+          );
+          const obj = parseJsonLoose(raw);
+          if (obj && (obj.meaning || obj.example || obj.phonetic)) {
+            obj.text = p.text;
+            upsertPhraseItems([obj], p.source || 'AI 完善词条');
+            setVaultStatus(`✦ Gemini Helium 已完善「${p.text}」的音标、地道例句、译文与搭配`);
+            if (!silent) showToast(`已完善词组：${p.text}`);
+            return;
+          }
+        } catch (err) {
+          setVaultStatus(`Helium 接口暂不可用（${err.message}），已用本地规则补齐学习框架`, true);
+        }
+      }
+      upsertPhraseItems([localEnrichPhraseObj(p)], p.source || '本地完善');
+      if (!hasLiveAi()) setVaultStatus(`已本地补全「${p.text}」记忆框架（配置免费 Helium Key 可实时生成专业音标、例句与避坑解析）`);
+      if (!silent) showToast(`已完善学习卡片：${p.text}`);
+    }
+
+    async function aiGeneratePhrasesByTopic(rawTopic) {
+      const topic = String(rawTopic || $('inpAiPhraseTopic')?.value || '').trim();
+      if (!topic) return showToast('请先输入想扩充的词组主题或点击下方快捷主题');
+      if ($('btnAiGenPhrases')) $('btnAiGenPhrases').disabled = true;
+      setVaultStatus(hasLiveAi() ? `✦ Gemini Helium 正在按「${topic}」实时生成高分词组并写入记忆库…` : `正在从内置精选扩充库按「${topic}」匹配新词组…`);
+      try {
+        if (hasLiveAi()) {
+          const existingSample = state.phrases.slice(0, 60).map(p => p.text).join(', ');
+          const raw = await callByokAi(
+            'You are an elite English vocabulary & phrase coach for IELTS Band 8+, CET-6, and international classical music competitions. Return ONLY a strict JSON array of 6 idiomatic, high-value English phrases (2-6 words each) that are NOT in the existing list. Each item MUST have: "text", "phonetic" (IPA), "meaning" (concise Chinese), "example" (authentic English sentence), "exampleZh" (Chinese translation), "collocations" (array of 2-3 strings), "pitfall" (1 concise Chinese usage/Chinglish warning), "track" ("competition" | "ielts" | "cet6").',
+            `Target topic: ${topic}\nUser track preference: ${state.track}\nAvoid duplicating these existing phrases: ${existingSample}`,
+            0.65
+          );
+          const parsed = parseJsonLoose(raw);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.phrases) ? parsed.phrases : []);
+          if (!arr.length) throw new Error('返回格式未解析出词组数组');
+          const res = upsertPhraseItems(arr, `AI 主题生成 · ${topic.slice(0, 12)}`);
+          setVaultStatus(`✦ 已通过 Gemini Helium 实时入库 ${res.added} 条新词组（完善 ${res.updated} 条），均已加入今日 FSRS 复习队列！`);
+          showToast(`✦ 新增 ${res.added} 条词组入记忆库`);
+          return;
+        }
+        // Offline curated expansion pool match
+        const existingKeys = new Set(state.phrases.map(p => normalizePhraseKey(p.text)));
+        const wantTrack = /赛事|钢琴|音乐|舞台|大师/.test(topic) ? 'competition' : (/雅思|ielts|论证|因果/i.test(topic) ? 'ielts' : (/六级|cet|翻译/i.test(topic) ? 'cet6' : 'all'));
+        const ranked = OFFLINE_BONUS_PHRASES
+          .filter(x => !existingKeys.has(normalizePhraseKey(x.text)))
+          .sort((a, b) => (a.track === wantTrack ? -1 : 1) - (b.track === wantTrack ? -1 : 1));
+        const pick = ranked.slice(0, 5);
+        if (!pick.length) {
+          setVaultStatus('内置离线扩充词组已全部加入！粘贴免费 Google AI Studio Key（gemini-helium）即可按任意主题无限实时生成新词组。');
+          showToast('离线精选词组已全部入库，配置 Helium Key 解锁无限生成');
+          return;
+        }
+        const res = upsertPhraseItems(pick, `精选扩充 · ${topic.slice(0, 10)}`);
+        setVaultStatus(`已为「${topic}」入库 ${res.added} 条完整词组（含音标、例句、译文、搭配与避坑）并排入今日复习。配置 Helium Key 可按任意主题无限实时生成！`);
+        showToast(`已新增 ${res.added} 条词组入记忆库`);
+      } catch (err) {
+        setVaultStatus(`AI 生成失败（${err.message}），请检查 API Key 或稍后重试`, true);
+        showToast('AI 生成词组失败');
+      } finally {
+        if ($('btnAiGenPhrases')) $('btnAiGenPhrases').disabled = false;
+      }
+    }
+
+    async function aiEnrichMissingPhrases() {
+      const targets = state.phrases.filter(isPhraseIncomplete).slice(0, 8);
+      if (!targets.length) {
+        setVaultStatus('当前词组库所有词条均已完整（含音标、释义、例句与高频搭配）！');
+        return showToast('词组库已非常完整，暂无残缺词条');
+      }
+      if ($('btnAiEnrichMissing')) $('btnAiEnrichMissing').disabled = true;
+      setVaultStatus(`正在批量完善 ${targets.length} 条待补全词组…`);
+      try {
+        if (hasLiveAi()) {
+          const payload = targets.map(p => ({ text: p.text, meaning: p.meaning || '' }));
+          const raw = await callByokAi(
+            'You are an English lexicographer. For each input phrase, return ONLY a strict JSON array of objects with exact keys: "text" (must match input), "phonetic" (IPA), "meaning" (concise accurate Chinese), "example" (natural English sentence), "exampleZh" (Chinese translation), "collocations" (array of 2-3 strings), "pitfall" (1 concise Chinese usage/Chinglish tip).',
+            `Complete these ${targets.length} phrases:\n${JSON.stringify(payload)}`,
+            0.4
+          );
+          const parsed = parseJsonLoose(raw);
+          const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.phrases) ? parsed.phrases : []);
+          if (arr.length) {
+            const res = upsertPhraseItems(arr, 'AI 批量完善');
+            setVaultStatus(`✦ Gemini Helium 已批量完善 ${res.updated} 条词组（剩余待完善 ${state.phrases.filter(isPhraseIncomplete).length} 条）`);
+            showToast(`✦ 已完善 ${res.updated} 条词组详情`);
+            return;
+          }
+        }
+        const localBatch = targets.map(localEnrichPhraseObj);
+        const res = upsertPhraseItems(localBatch, '本地批量补全');
+        setVaultStatus(`已本地补齐 ${res.updated} 条词组学习框架（配置免费 Helium Key 可升级为专业词典级音标与原创例句）`);
+        showToast(`已补齐 ${res.updated} 条词组`);
+      } catch (err) {
+        setVaultStatus(`批量完善失败（${err.message}）`, true);
+      } finally {
+        if ($('btnAiEnrichMissing')) $('btnAiEnrichMissing').disabled = false;
+      }
+    }
+
+    let autoHarvestBusy = false;
+    async function autoHarvestFromAiContext(sourceLabel, contextText) {
+      if (!state.autoHarvestPhrases || !hasLiveAi() || autoHarvestBusy) return;
+      if (!contextText || contextText.length < 30) return;
+      autoHarvestBusy = true;
+      try {
+        const existingRecent = state.phrases.slice(0, 40).map(p => p.text).join(', ');
+        const raw = await callByokAi(
+          'Extract 1-2 highest-value idiomatic English phrases (2-5 words) from the coaching text that are NOT already in the existing list. Return ONLY a strict JSON array where each item has: "text","phonetic","meaning","example","exampleZh","collocations" (2 strings),"pitfall","track" ("competition"|"ielts"|"cet6"). Return [] if none worth saving.',
+          `Source: ${sourceLabel}\nExisting sample: ${existingRecent}\n\nText:\n${contextText.slice(0, 1500)}`,
+          0.3
+        );
+        const parsed = parseJsonLoose(raw);
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.phrases) ? parsed.phrases : []);
+        if (arr.length) {
+          const res = upsertPhraseItems(arr.slice(0, 2), sourceLabel);
+          if (res.added || res.updated) showToast(`✦ AI 已实时沉淀 ${res.added + res.updated} 条词组入记忆库`);
+        }
+      } catch (e) {
+      } finally {
+        autoHarvestBusy = false;
+      }
+    }
 
     function renderDeck() {
       $('deckSubTabs').querySelectorAll('.seg-btn').forEach(b => b.classList.toggle('active', b.dataset.dsub === curDeckSub));
@@ -4515,14 +4867,15 @@ const WEAK_WORDS_FULL = [
       $('deckVaultPane').classList.toggle('hidden', curDeckSub !== 'vault');
       $('deckTrapsPane').classList.toggle('hidden', curDeckSub !== 'traps');
       $('deckCurvePane').classList.toggle('hidden', curDeckSub !== 'curve');
-      const due = duePhrases(); $('badgeDue').textContent = due.length;
+      syncPhraseCounters();
+      const due = duePhrases();
 
       if (curDeckSub === 'review') {
         $('reviewQueueLabel').textContent = `待复习 ${due.length}`;
         if (!due.length) { $('reviewEmpty').classList.remove('hidden'); $('reviewStage').classList.add('hidden'); return; }
         $('reviewEmpty').classList.add('hidden'); $('reviewStage').classList.remove('hidden');
         const p = due[reviewIdx % due.length]; flipped = false; $('flipCard').classList.remove('flipped');
-        $('fcTrack').textContent = TRACK_META[p.track]?.short || p.track;
+        $('fcTrack').textContent = `${TRACK_META[p.track]?.short || p.track}${p.source ? ' · ' + p.source : ''}`;
         if (curRevMode === 'cloze') {
           $('fcFrontText').textContent = p.meaning || '回忆对应英文表达';
           $('fcPhonetic').textContent = '';
@@ -4534,7 +4887,23 @@ const WEAK_WORDS_FULL = [
           $('fcPhonetic').textContent = p.phonetic || '';
           $('fcClozeWrap').classList.add('hidden');
         }
-        $('fcMeaning').textContent = `${p.text} — ${p.meaning || ''}`; $('fcExample').textContent = p.example || '';
+        $('fcMeaning').textContent = `${p.text} — ${p.meaning || ''}`;
+        $('fcExample').textContent = p.example || '';
+        if ($('fcExampleZh')) $('fcExampleZh').textContent = p.exampleZh || '';
+        const metaBox = $('fcMetaChips');
+        if (metaBox) {
+          const hasColloc = Array.isArray(p.collocations) && p.collocations.length > 0;
+          const noteTxt = p.pitfall || p.note || '';
+          if (hasColloc || noteTxt) {
+            metaBox.classList.remove('hidden');
+            metaBox.innerHTML =
+              (hasColloc ? `<div class="colloc-row">${p.collocations.map(c => `<span class="colloc-chip">${esc(c)}</span>`).join('')}</div>` : '')
+              + (noteTxt ? `<div class="phrase-note-line">💡 ${esc(noteTxt)}</div>` : '');
+          } else {
+            metaBox.classList.add('hidden');
+            metaBox.innerHTML = '';
+          }
+        }
         const st = p.stability || 1;
         $('iv1').textContent = '10 分钟'; $('iv2').textContent = `${nextDays(st, 2)} 天`; $('iv3').textContent = `${nextDays(st, 3)} 天`; $('iv4').textContent = `${nextDays(st, 4)} 天`;
       } else if (curDeckSub === 'vault') renderVault();
@@ -4575,24 +4944,54 @@ const WEAK_WORDS_FULL = [
       const d = nextDays(real.stability || 1, rating);
       real.reps = (real.reps || 0) + 1; real.stability = rating === 1 ? 1 : Math.max(1.2, d * 0.75);
       real.dueAt = rating === 1 ? Date.now() + 600000 : Date.now() + d * 86400000;
-      real.status = rating === 1 ? 'learning' : 'review';
+      real.status = rating === 1 ? 'learning' : (real.stability >= 6 ? 'mastered' : 'review');
       state.daily.deck = (state.daily.deck || 0) + 1; saveState(); renderDeck();
     }
 
     function renderVault() {
+      syncPhraseCounters();
+      const masteredCnt = state.phrases.filter(p => (p.stability || 0) >= 6 || p.status === 'mastered').length;
+      const dueCnt = duePhrases().length;
+      const missingCnt = state.phrases.filter(isPhraseIncomplete).length;
+      if ($('vaultLiveStats')) {
+        $('vaultLiveStats').textContent = `总词组 ${state.phrases.length} · 已掌握 ${masteredCnt} · 今日待复习 ${dueCnt} · 待完善 ${missingCnt}`;
+      }
       const q = $('vaultSearch').value.trim().toLowerCase();
-      const list = state.phrases.filter(p => (vaultTrack === 'all' || p.track === vaultTrack) && (!q || p.text.toLowerCase().includes(q) || (p.meaning || '').includes(q)));
-      $('vaultList').innerHTML = list.map(p => `
-        <div class="inset-row">
+      const list = state.phrases.filter(p => {
+        if (vaultTrack !== 'all' && p.track !== vaultTrack) return false;
+        if (!q) return true;
+        const hay = `${p.text} ${p.meaning || ''} ${p.example || ''} ${(p.collocations || []).join(' ')} ${p.pitfall || ''} ${p.source || ''}`.toLowerCase();
+        return hay.includes(q);
+      });
+      $('vaultList').innerHTML = list.map(p => {
+        const mCls = (p.stability || 0) >= 6 || p.status === 'mastered' ? 'mastered' : ((p.reps || 0) > 0 ? 'learning' : 'new');
+        const mLbl = mCls === 'mastered' ? '已掌握' : (mCls === 'learning' ? `巩固中·${p.reps}次` : '新学');
+        const colHtml = Array.isArray(p.collocations) && p.collocations.length
+          ? `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">${p.collocations.map(c => `<span class="colloc-chip">${esc(c)}</span>`).join('')}</div>` : '';
+        const exHtml = p.example
+          ? `<div style="font-size:12px;color:var(--ink-2);margin-top:4px;font-family:var(--font-serif);">${esc(p.example)}${p.exampleZh ? ` <span style="font-family:var(--font-ui);color:var(--ink-3);">（${esc(p.exampleZh)}）</span>` : ''}</div>` : '';
+        const noteHtml = (p.pitfall || p.note)
+          ? `<div style="font-size:11.5px;color:var(--amber);margin-top:3px;">💡 ${esc(p.pitfall || p.note)}</div>` : '';
+        const srcTag = p.source ? `<span style="font-size:10.5px;color:var(--ink-3);margin-left:6px;">· ${esc(p.source)}</span>` : '';
+        return `
+        <div class="inset-row" style="align-items:flex-start;">
           <div style="flex:1;min-width:0;">
-            <div style="font-size:14px;font-weight:640;">${esc(p.text)} <span style="font-family:var(--font-mono);font-size:11px;color:var(--teal);font-weight:400;">${esc(p.phonetic || '')}</span></div>
-            <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">${esc(p.meaning || '')}</div>
+            <div style="font-size:14px;font-weight:640;">
+              ${esc(p.text)}
+              <span style="font-family:var(--font-mono);font-size:11px;color:var(--teal);font-weight:400;">${esc(p.phonetic || '')}</span>
+              <span class="mastery-pill ${mCls}">${mLbl}</span>${srcTag}
+            </div>
+            <div style="font-size:12.5px;color:var(--ink-2);margin-top:2px;">${esc(p.meaning || '')}</div>
+            ${exHtml}${colHtml}${noteHtml}
           </div>
-          <div style="display:flex;gap:5px;">
+          <div style="display:flex;gap:5px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end;">
             <button class="btn btn-xs" data-vspeak="${esc(p.text)}" type="button">读</button>
+            <button class="btn btn-xs btn-helium" data-venrich="${esc(p.id)}" type="button" title="用 AI 完善音标、例句、译文、搭配与避坑">完善</button>
+            <button class="btn btn-xs btn-green" data-vstudy="${esc(p.id)}" type="button" title="立刻加入今日复习队首进行记忆">立即学</button>
             <button class="btn btn-icon btn-xs" data-vdel="${esc(p.id)}" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-trash"/></svg></button>
           </div>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
     function renderTraps() {
       $('trapsList').innerHTML = GRAMMAR_TRAPS.map((g, i) => `
@@ -4632,19 +5031,101 @@ const WEAK_WORDS_FULL = [
     $('btnFcFlipBack').addEventListener('click', e => { e.stopPropagation(); flipped = false; $('flipCard').classList.remove('flipped'); });
     $('flipCard').addEventListener('click', e => { if (e.target.closest('button') || e.target.closest('input') || e.target.closest('#fcClozeWrap')) return; flipped = !flipped; $('flipCard').classList.toggle('flipped', flipped); });
     $('btnFcSpeak').addEventListener('click', e => { e.stopPropagation(); const due = duePhrases(); if (due.length) speakEn(due[reviewIdx % due.length].text, 0.94); });
+    $('btnFcSpeakEx')?.addEventListener('click', e => {
+      e.stopPropagation();
+      const due = duePhrases(); if (!due.length) return;
+      const ex = due[reviewIdx % due.length].example || due[reviewIdx % due.length].text;
+      speakEn(ex, 0.94);
+    });
+    $('btnFcEnrich')?.addEventListener('click', async e => {
+      e.stopPropagation();
+      const due = duePhrases(); if (!due.length) return;
+      const p = due[reviewIdx % due.length];
+      await enrichSinglePhrase(p.id);
+      flipped = true; $('flipCard').classList.add('flipped');
+    });
+    $('chkAutoHarvestPhrases')?.addEventListener('change', e => {
+      state.autoHarvestPhrases = e.target.checked; saveState();
+      showToast(state.autoHarvestPhrases ? '已开启：口语/写作/助教实战将自动沉淀新词组入库' : '已关闭实战自动沉淀');
+    });
+    $('btnAiGenPhrases')?.addEventListener('click', () => aiGeneratePhrasesByTopic($('inpAiPhraseTopic')?.value));
+    $('inpAiPhraseTopic')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); aiGeneratePhrasesByTopic($('inpAiPhraseTopic')?.value); } });
+    $('aiPhraseQuickChips')?.addEventListener('click', e => {
+      const b = e.target.closest('[data-ptopic]'); if (!b) return;
+      if ($('inpAiPhraseTopic')) $('inpAiPhraseTopic').value = b.dataset.ptopic;
+      aiGeneratePhrasesByTopic(b.dataset.ptopic);
+    });
+    $('btnAiEnrichMissing')?.addEventListener('click', aiEnrichMissingPhrases);
     document.querySelectorAll('.fsrs-btn').forEach(b => b.addEventListener('click', () => rateCard(Number(b.dataset.rate))));
-    $('btnPracticeAll').addEventListener('click', () => { state.phrases.forEach(p => { p.dueAt = Date.now() - 1000; }); saveState(); renderDeck(); showToast('已重排全部 150 条语块供温习'); });
+    $('btnPracticeAll').addEventListener('click', () => { state.phrases.forEach(p => { p.dueAt = Date.now() - 1000; }); saveState(); renderDeck(); showToast(`已重排全部 ${state.phrases.length} 条语块供温习`); });
     $('vaultSearch').addEventListener('input', renderVault);
-    $('vaultList').addEventListener('click', e => { const s = e.target.closest('[data-vspeak]'), d = e.target.closest('[data-vdel]'); if (s) speakEn(s.dataset.vspeak, 0.94); else if (d) { state.phrases = state.phrases.filter(p => p.id !== d.dataset.vdel); saveState(); renderVault(); } });
+    $('vaultList').addEventListener('click', e => {
+      const s = e.target.closest('[data-vspeak]'), d = e.target.closest('[data-vdel]');
+      const enr = e.target.closest('[data-venrich]'), st = e.target.closest('[data-vstudy]');
+      if (s) speakEn(s.dataset.vspeak, 0.94);
+      else if (enr) enrichSinglePhrase(enr.dataset.venrich);
+      else if (st) {
+        const idx = state.phrases.findIndex(p => p.id === st.dataset.vstudy);
+        if (idx >= 0) {
+          const [picked] = state.phrases.splice(idx, 1);
+          picked.dueAt = Date.now() - 2000;
+          state.phrases.unshift(picked);
+          reviewIdx = 0; curDeckSub = 'review';
+          saveState(); renderDeck();
+          showToast(`已将「${picked.text}」置顶进入今日复习`);
+        }
+      } else if (d) { state.phrases = state.phrases.filter(p => p.id !== d.dataset.vdel); saveState(); renderVault(); }
+    });
     $('btnAddPhrase').addEventListener('click', () => {
-      openGenModal('新增语块', `
-        <input id="gpTxt" class="input" type="text" placeholder="英文语块" />
+      openGenModal('新增词组语块（支持 AI 一键补全）', `
+        <div style="display:flex;gap:6px;">
+          <input id="gpTxt" class="input" type="text" placeholder="英文词组（如 strike a chord with）" style="flex:1;" />
+          <button id="btnGpAiFill" class="btn btn-helium btn-sm" type="button" style="white-space:nowrap;">✦ AI 补全</button>
+        </div>
+        <input id="gpPhon" class="input" type="text" placeholder="音标 / 连读提示（可选，AI 可自动生成）" />
         <input id="gpMean" class="input" type="text" placeholder="中文释义" />
-        <input id="gpEx" class="input" type="text" placeholder="例句" />
+        <input id="gpEx" class="input" type="text" placeholder="地道英文例句" />
+        <input id="gpColloc" class="input" type="text" placeholder="高频搭配（逗号分隔，可选）" />
+        <input id="gpNote" class="input" type="text" placeholder="用法 / 避坑提示（可选）" />
       `, () => {
         const text = $('gpTxt').value.trim(); if (!text) return;
-        state.phrases.unshift({ id: 'ph_' + Date.now(), text, phonetic: '', meaning: $('gpMean').value.trim(), example: $('gpEx').value.trim(), track: state.track, stability: 1, reps: 0, dueAt: Date.now() - 1000, status: 'new' });
-        saveState(); renderDeck(); showToast('已添加语块');
+        const collocs = ($('gpColloc')?.value || '').split(/[，,|/]/).map(s => s.trim()).filter(Boolean);
+        upsertPhraseItems([{
+          text,
+          phonetic: $('gpPhon')?.value.trim() || '',
+          meaning: $('gpMean').value.trim() || '自定义语块',
+          example: $('gpEx').value.trim(),
+          collocations: collocs,
+          pitfall: $('gpNote')?.value.trim() || '',
+          track: state.track
+        }], '手动添加');
+        showToast('已添加词组并排入今日复习');
+      });
+      $('btnGpAiFill')?.addEventListener('click', async () => {
+        const txt = $('gpTxt')?.value.trim();
+        if (!txt) return showToast('请先输入英文词组');
+        $('btnGpAiFill').disabled = true; $('btnGpAiFill').textContent = '补全中…';
+        try {
+          let obj = null;
+          if (hasLiveAi()) {
+            const raw = await callByokAi(
+              'Return ONLY a strict JSON object with keys: "phonetic","meaning","example","exampleZh","collocations" (array of 2-3),"pitfall" for the given English phrase.',
+              `Phrase: "${txt}"`, 0.4
+            );
+            obj = parseJsonLoose(raw);
+          }
+          if (!obj) obj = localEnrichPhraseObj({ text: txt });
+          if ($('gpPhon') && obj.phonetic) $('gpPhon').value = obj.phonetic;
+          if ($('gpMean') && obj.meaning) $('gpMean').value = obj.meaning;
+          if ($('gpEx') && obj.example) $('gpEx').value = obj.example;
+          if ($('gpColloc') && Array.isArray(obj.collocations)) $('gpColloc').value = obj.collocations.join(' / ');
+          if ($('gpNote') && (obj.pitfall || obj.note)) $('gpNote').value = obj.pitfall || obj.note;
+          showToast(hasLiveAi() ? '✦ Gemini Helium 已自动补全词条详情' : '已本地补齐词条框架');
+        } catch (err) {
+          showToast('AI 补全失败：' + err.message.slice(0, 36));
+        } finally {
+          if ($('btnGpAiFill')) { $('btnGpAiFill').disabled = false; $('btnGpAiFill').textContent = '✦ AI 补全'; }
+        }
       });
     });
 
@@ -4739,7 +5220,8 @@ const WEAK_WORDS_FULL = [
       $('inpAiModel').value = state.aiModel || 'gemini-helium';
       $('inpAiBase').value = state.aiBaseUrl || '';
       $('selThinking').value = state.thinkingLevel || 'medium';
-      loadVoices(); updateEngineBadge(); refreshTtsCacheInfo(); updateBackupNudge(); renderToday();
+      if ($('chkAutoHarvestPhrases')) $('chkAutoHarvestPhrases').checked = state.autoHarvestPhrases !== false;
+      loadVoices(); updateEngineBadge(); refreshTtsCacheInfo(); updateBackupNudge(); syncPhraseCounters(); renderToday();
       switchTab(state.activeTab || 'today');
       setTimeout(positionNavThumb, 80);
       if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) {

@@ -287,6 +287,37 @@ def run_all():
 
             check("PIANO", "Tab 4 Darkroom Onset BPM Drift + Helium Audio Review", test_piano_tab4_onset_drift_and_helium)
 
+            def test_piano_replay_after_end():
+                # Synthesize a crisp 0.7s WAV, play until natural end, then verify 1-click replay works!
+                short_wav = tempfile.NamedTemporaryFile(suffix=".wav", delete=False)
+                short_wav.close()
+                try:
+                    sr = 16000
+                    n = int(sr * 0.7)
+                    with wave.open(short_wav.name, "wb") as wf:
+                        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(sr)
+                        wf.writeframes(b"".join(struct.pack("<h", int(0.35 * math.sin(2 * math.pi * 440 * i / sr) * 32767)) for i in range(n)))
+                    page.set_input_files("#audioFileInput", short_wav.name)
+                    page.wait_for_timeout(450)
+                    # 1st full playback -> let it reach natural completion
+                    page.click("#btnPlayToggle")
+                    assert "暂停" in (page.text_content("#btnPlayToggle") or ""), "1st play did not start"
+                    page.wait_for_timeout(1150)
+                    assert "播放" in (page.text_content("#btnPlayToggle") or ""), "Playback did not finish cleanly"
+                    assert (page.text_content("#stageClock") or "").strip() == "00:00", f"Clock did not reset to 00:00 after finish: {page.text_content('#stageClock')}"
+                    # 2nd playback (replay!) -> must start playing cleanly from 00:00 instead of getting stuck at end!
+                    page.click("#btnPlayToggle")
+                    page.wait_for_timeout(180)
+                    assert "暂停" in (page.text_content("#btnPlayToggle") or ""), "Replay after natural end failed!"
+                    page.wait_for_timeout(900)
+                    assert "播放" in (page.text_content("#btnPlayToggle") or ""), "2nd replay did not finish cleanly"
+                    return "0.7s WAV played to end -> auto-rewound to 00:00 -> replayed cleanly on 2nd click"
+                finally:
+                    if os.path.exists(short_wav.name):
+                        os.remove(short_wav.name)
+
+            check("PIANO", "Darkroom Recording Replay After Natural End Fix", test_piano_replay_after_end)
+
             def test_piano_backup_nudge():
                 # Simulate 8 days without backup -> red dot must appear, then clear on Export JSON!
                 page.evaluate("""() => {
@@ -359,13 +390,66 @@ def run_all():
                     )
                 else:
                     multimodal_requests.append({"url": url, "body": body})
+                    sys_txt = (body.get("system_instruction", {}).get("parts", [{}])[0].get("text", "") or "").lower()
+                    if "json array of 6 idiomatic" in sys_txt:
+                        reply_text = json.dumps([
+                            {
+                                "text": "sculpt the phrasing",
+                                "phonetic": "/skʌlpt ðə ˈfreɪzɪŋ/",
+                                "meaning": "精雕细琢乐句线条",
+                                "example": "A mature pianist knows how to sculpt the phrasing without exaggerating rubato.",
+                                "exampleZh": "成熟的钢琴家懂得在不夸张自由速度的前提下精雕乐句线条。",
+                                "collocations": ["sculpt a lyrical line", "sculpt the dynamic arc"],
+                                "pitfall": "比 make phrasing good 地道得多，sculpt 强调立体层次感",
+                                "track": "competition"
+                            },
+                            {
+                                "text": "breathe life into",
+                                "phonetic": "/briːð laɪf ˈɪntuː/",
+                                "meaning": "赋予……鲜活生命力",
+                                "example": "Subtle inner voicing can breathe life into a familiar classical sonata.",
+                                "exampleZh": "微妙的内声部线条能让耳熟能详的古典奏鸣曲焕发生命力。",
+                                "collocations": ["breathe fresh life into", "breathe life into a score"],
+                                "pitfall": "注意动词 breathe 结尾带 e（名词 breath 不带 e）",
+                                "track": "competition"
+                            }
+                        ])
+                    elif "roleplaying as" in sys_txt:
+                        reply_text = json.dumps({
+                            "reply": "That nuance in voicing really comes across in a live hall. How do you adapt to unfamiliar acoustics?",
+                            "band": "8.0",
+                            "upgrade": "I prioritize voicing clarity so the melody carries effortlessly across any hall.",
+                            "tip": "表达自然流畅，善用 acoustic phrasing 词汇。",
+                            "phrases": [{
+                                "text": "carry effortlessly across",
+                                "phonetic": "/ˈkæri ˈefərtləsli əˈkrɔːs/",
+                                "meaning": "音色轻松传遍（整个音乐厅）",
+                                "example": "Warm tone allows a cantabile line to carry effortlessly across the hall.",
+                                "exampleZh": "温润的音色能让歌唱线条轻松传遍全场。",
+                                "collocations": ["carry across the auditorium", "carry into the balcony"],
+                                "pitfall": "比 go far in the hall 更专业地道",
+                                "track": "competition"
+                            }]
+                        })
+                    elif "complete these" in (body.get("contents", [{}])[0].get("parts", [{}])[0].get("text", "") or "").lower():
+                        reply_text = json.dumps([{
+                            "text": "strike a delicate balance",
+                            "phonetic": "/straɪk ə ˈdelɪkət ˈbæləns/",
+                            "meaning": "达成微妙的平衡",
+                            "example": "Performers constantly strike a delicate balance between structural rigor and spontaneity.",
+                            "exampleZh": "演奏家总是在结构严谨与即兴呼吸之间寻求微妙平衡。",
+                            "collocations": ["strike a delicate balance between A and B", "maintain a fine balance"],
+                            "pitfall": "动词用 strike，不要说 make a balance"
+                        }])
+                    else:
+                        reply_text = "1) 元音清晰，连读自然；2) 预估 Band 7.5；3) 句尾降调可再稳半拍。"
                     route.fulfill(
                         status=200,
                         content_type="application/json",
                         body=json.dumps({
                             "candidates": [{
                                 "content": {
-                                    "parts": [{"text": "1) 元音清晰，连读自然；2) 预估 Band 7.5；3) 句尾降调可再稳半拍。"}]
+                                    "parts": [{"text": reply_text}]
                                 }
                             }]
                         })
@@ -472,6 +556,43 @@ def run_all():
                 return f"16kHz WAV inline_data ({len(audio_part['inline_data']['data'])//1024} KB b64) sent to Helium + prosody report rendered"
 
             check("CADENCE", "Multimodal Speaking WAV Audio Review (Cue Card + Imitation)", test_cadence_multimodal_speaking_ui)
+
+            def test_cadence_ai_phrase_bank_and_learning():
+                # 1. Real-time auto-harvest during Speaking Roleplay (live AI key still set!)
+                page.click('#mainNav [data-tab="speaking"]')
+                page.click('#speakSubTabs [data-ssub="roleplay"]')
+                page.fill("#chatInput", "I focus on clear voicing so every line sings.")
+                page.click("#btnChatSend")
+                page.wait_for_timeout(400)
+                # 2. Switch to Deck -> Vault: verify auto-harvested phrase + live AI topic generation!
+                page.click('#mainNav [data-tab="deck"]')
+                page.click('#deckSubTabs [data-dsub="vault"]')
+                page.wait_for_timeout(180)
+                vault_txt_1 = page.text_content("#vaultList") or ""
+                assert "carry effortlessly across" in vault_txt_1, "Roleplay auto-harvested phrase not found in vault!"
+                before_cnt = page.locator("#vaultList > *").count()
+                page.fill("#inpAiPhraseTopic", "国际钢琴比赛大师课")
+                page.click("#btnAiGenPhrases")
+                page.wait_for_timeout(450)
+                after_cnt = page.locator("#vaultList > *").count()
+                assert after_cnt >= before_cnt + 2, f"AI phrase generation did not add phrases: {before_cnt} -> {after_cnt}"
+                vault_txt_2 = page.text_content("#vaultList") or ""
+                assert "sculpt the phrasing" in vault_txt_2 and "精雕细琢乐句线条" in vault_txt_2
+                assert f"({after_cnt})" in (page.text_content('#deckSubTabs [data-dsub="vault"]') or "")
+                snap(page, "cadence_ai_phrase_vault.png")
+
+                # 3. Click "立即学" on newly generated enriched phrase -> jumps straight to FSRS review with collocations & Chinese translation!
+                page.locator("#vaultList [data-vstudy]").first.click()
+                page.wait_for_timeout(200)
+                page.click("#btnFcFlip")
+                page.wait_for_timeout(250)
+                ex_zh = (page.text_content("#fcExampleZh") or "").strip()
+                meta_txt = (page.text_content("#fcMetaChips") or "").strip()
+                assert len(ex_zh) > 4 and len(meta_txt) > 4, f"Enriched flashcard back missing details: exZh={ex_zh!r}, meta={meta_txt!r}"
+                snap(page, "cadence_enriched_flashcard.png")
+                return f"auto-harvest (+1) + AI topic gen (+{after_cnt - before_cnt}, total {after_cnt}) + enriched FSRS card verified"
+
+            check("CADENCE", "AI Real-Time Phrase Bank Update & Enriched Phrase Learning", test_cadence_ai_phrase_bank_and_learning)
 
             def test_cadence_core_regressions():
                 # Clear mock key so remaining tests run cleanly offline

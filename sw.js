@@ -1,5 +1,5 @@
 /* SnapBack & Cadence Studio · Offline-First PWA Service Worker */
-const CACHE_NAME = 'snapback-cadence-studio-v6';
+const CACHE_NAME = 'snapback-cadence-studio-v7';
 const APP_SHELL = [
   './',
   './index.html',

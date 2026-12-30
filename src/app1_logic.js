@@ -1466,8 +1466,10 @@
     }
 
     function stopPlayback() {
-      if (srcNode) { try { srcNode.stop(); srcNode.disconnect(); } catch (e) {} srcNode = null; }
+      const node = srcNode;
+      srcNode = null;
       isPlaying = false; stopAtSec = null; cancelAnimationFrame(playRaf);
+      if (node) { try { node.onended = null; node.stop(); node.disconnect(); } catch (e) {} }
       $('btnPlayToggle').innerHTML = `<svg class="ico ico-sm"><use href="#i-play"/></svg><span>播放</span>`;
     }
     function getHallIr(ctx) {
@@ -1508,20 +1510,50 @@
       if (!currentBuffer) return showToast('请先录制或导入本地真实音频');
       stopPlayback();
       const ctx = ensureAudioCtx(), speed = Number($('selPlaySpeed').value) || 1;
-      playOffset = Math.max(0, Math.min(currentBuffer.duration - 0.05, fromSec));
-      stopAtSec = limitSec ? Math.min(currentBuffer.duration, playOffset + limitSec) : null;
-      srcNode = ctx.createBufferSource(); srcNode.buffer = currentBuffer; srcNode.playbackRate.value = speed;
-      connectMirrorChain(ctx, srcNode, activeMirror);
-      playStartCtx = ctx.currentTime; const startOff = playOffset;
-      srcNode.start(0, startOff); isPlaying = true;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      const dur = currentBuffer.duration;
+      let startSec = Number.isFinite(fromSec) ? fromSec : 0;
+      // Auto-rewind cleanly when replaying after finishing the track or reaching A-B loop end
+      if (limitSec === null && loopA !== null && loopB !== null && loopB > loopA && (startSec >= loopB - 0.08 || startSec >= dur - 0.08)) {
+        startSec = loopA;
+      } else if (startSec >= dur - 0.08 || startSec < 0) {
+        startSec = 0;
+      }
+      playOffset = Math.max(0, Math.min(Math.max(0, dur - 0.02), startSec));
+      stopAtSec = limitSec ? Math.min(dur, playOffset + limitSec) : null;
+      const node = ctx.createBufferSource();
+      node.buffer = currentBuffer;
+      node.playbackRate.value = speed;
+      connectMirrorChain(ctx, node, activeMirror);
+      srcNode = node;
+      playStartCtx = ctx.currentTime;
+      const startOff = playOffset;
+      isPlaying = true;
+      // Reliable end handler even if tab is backgrounded and requestAnimationFrame pauses
+      node.onended = () => {
+        if (srcNode !== node || !isPlaying) return;
+        const resetTo = (stopAtSec === null && loopA !== null && loopB !== null && loopB > loopA) ? loopA : 0;
+        playOffset = resetTo;
+        $('stageClock').textContent = fmtTime(resetTo);
+        stopPlayback();
+        drawCurveCanvas();
+      };
+      node.start(0, startOff);
       $('btnPlayToggle').innerHTML = `<svg class="ico ico-sm"><use href="#i-pause"/></svg><span>暂停</span>`;
       const tick = () => {
-        if (!isPlaying) return;
+        if (!isPlaying || srcNode !== node) return;
         playOffset = startOff + (ctx.currentTime - playStartCtx) * speed;
-        $('stageClock').textContent = fmtTime(playOffset);
+        $('stageClock').textContent = fmtTime(Math.min(dur, playOffset));
         // Only apply A-B loop during normal playback (not during Jury 90s / Random 30s audition)
         if (stopAtSec === null && loopA !== null && loopB !== null && loopB > loopA && playOffset >= loopB) { startPlayback(loopA); return; }
-        if ((stopAtSec !== null && playOffset >= stopAtSec) || playOffset >= currentBuffer.duration) {
+        if (stopAtSec !== null && playOffset >= stopAtSec) {
+          playOffset = playOffset >= dur - 0.08 ? 0 : stopAtSec;
+          $('stageClock').textContent = fmtTime(playOffset);
+          stopPlayback(); drawCurveCanvas(); return;
+        }
+        if (playOffset >= dur) {
+          playOffset = 0;
+          $('stageClock').textContent = fmtTime(0);
           stopPlayback(); drawCurveCanvas(); return;
         }
         drawCurveCanvas();
@@ -1530,7 +1562,11 @@
       playRaf = requestAnimationFrame(tick);
     }
 
-    $('btnPlayToggle').addEventListener('click', () => isPlaying ? (stopPlayback(), drawCurveCanvas()) : startPlayback(playOffset));
+    $('btnPlayToggle').addEventListener('click', () => {
+      if (isPlaying) { stopPlayback(); drawCurveCanvas(); return; }
+      const atEnd = currentBuffer && playOffset >= currentBuffer.duration - 0.08;
+      startPlayback(atEnd ? 0 : playOffset);
+    });
     $('btnPlay90').addEventListener('click', () => {
       if (!currentBuffer) return showToast('请先录制或导入音频');
       showToast('评委视角：试听前 90 秒'); startPlayback(0, 90);

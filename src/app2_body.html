@@ -499,9 +499,15 @@
                 </div>
               </div>
               <div class="flip-face flip-back">
-                <div id="fcMeaning" style="font-size:21px;font-weight:680;margin-bottom:12px;"></div>
-                <div id="fcExample" style="font-family:var(--font-serif);font-size:16.5px;line-height:1.65;color:var(--ink-2);max-width:460px;"></div>
-                <button id="btnFcFlipBack" class="btn btn-xs" style="margin-top:16px;" type="button">翻回正面</button>
+                <div id="fcMeaning" style="font-size:20px;font-weight:680;margin-bottom:8px;"></div>
+                <div id="fcExample" style="font-family:var(--font-serif);font-size:15.5px;line-height:1.6;color:var(--ink-2);max-width:490px;"></div>
+                <div id="fcExampleZh" style="font-size:12.5px;color:var(--ink-3);margin-top:4px;max-width:490px;"></div>
+                <div id="fcMetaChips" class="phrase-meta-wrap hidden"></div>
+                <div style="margin-top:14px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;">
+                  <button id="btnFcSpeakEx" class="btn btn-xs" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-volume"/></svg><span>朗读例句</span></button>
+                  <button id="btnFcEnrich" class="btn btn-xs btn-helium" type="button"><svg class="ico ico-sm" style="width:12px;height:12px;"><use href="#i-spark"/></svg><span>AI 完善词条</span></button>
+                  <button id="btnFcFlipBack" class="btn btn-xs" type="button">翻回正面</button>
+                </div>
               </div>
             </div>
           </div>
@@ -516,8 +522,40 @@
       </div>
 
       <div id="deckVaultPane" class="hidden glass-surface">
+        <!-- AI Real-Time Phrase Learning & Bank Auto-Update Console -->
+        <div id="aiVaultBar" class="ai-vault-bar">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <div style="font-size:14px;font-weight:680;display:flex;align-items:center;gap:6px;">
+                <svg class="ico ico-sm" style="color:var(--blue);"><use href="#i-spark"/></svg>
+                <span>AI 实时更新与完善词组学记库</span>
+              </div>
+              <div id="vaultLiveStats" style="font-size:12px;color:var(--ink-2);margin-top:2px;">总词组 150 · 已掌握 0 · 今日待复习 0</div>
+            </div>
+            <label class="ios-switch" title="开启后，在口语实战、作文精批和 Helium 助教中会自动提取高分新词组沉淀进你的记忆库">
+              <input id="chkAutoHarvestPhrases" type="checkbox" checked />
+              <span class="switch-track"></span>
+              <span>实战自动沉淀新词组</span>
+            </label>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input id="inpAiPhraseTopic" class="input" type="text" placeholder="输入主题让 AI 实时生成地道词组入库，如：国际音乐比赛访谈、雅思高分衔接、日常动词短语…" style="flex:1;min-width:220px;" />
+            <button id="btnAiGenPhrases" class="btn btn-helium btn-sm" type="button"><svg class="ico ico-sm"><use href="#i-spark"/></svg><span>AI 生成入库</span></button>
+            <button id="btnAiEnrichMissing" class="btn btn-sm" type="button" title="自动扫描并补全词库中缺少音标、例句、译文与高频搭配的词条">AI 完善残缺词条</button>
+          </div>
+
+          <div class="pill-row" id="aiPhraseQuickChips">
+            <button class="pill-chip" data-ptopic="国际钢琴比赛与大师课高频表达" type="button">+ 音乐赛事访谈</button>
+            <button class="pill-chip" data-ptopic="雅思 IELTS Band 8 论证与因果衔接词组" type="button">+ 雅思 8 分逻辑衔接</button>
+            <button class="pill-chip" data-ptopic="六级 CET-6 写作翻译高频固定搭配" type="button">+ 六级高频搭配</button>
+            <button class="pill-chip" data-ptopic="母语者高频地道动词短语 phrasal verbs" type="button">+ 地道动词短语</button>
+          </div>
+          <div id="aiVaultStatus" class="hidden" style="font-size:12px;color:var(--blue);font-weight:580;"></div>
+        </div>
+
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;">
-          <input id="vaultSearch" class="input" type="text" placeholder="搜索 150 条语块或中文释义…" style="flex:1;min-width:200px;border-radius:var(--r-pill);" />
+          <input id="vaultSearch" class="input" type="text" placeholder="搜索全部语块、中文释义、搭配或来源…" style="flex:1;min-width:200px;border-radius:var(--r-pill);" />
           <div class="segmented" id="vaultTrackFilter">
             <button class="seg-btn active" data-vt="all" type="button">全部</button>
             <button class="seg-btn" data-vt="competition" type="button">国际赛事</button>
